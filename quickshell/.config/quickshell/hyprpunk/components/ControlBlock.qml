@@ -10,6 +10,8 @@ Item {
     readonly property alias hovered: blockHover.hovered
     // The same few pixels for every block, whatever its size.
     property real zoom: hovered ? 1 + 6 / Math.max(width, 1) : 1
+    // Its icons draw as pictures, which zoom without thickening (Icon).
+    readonly property bool zoomsContent: true
     property real pressScale: 1
 
     function bounce() {

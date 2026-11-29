@@ -59,8 +59,7 @@ ControlBlock {
             // Lit in the accent while on, plain glass while off.
             GlassSurface {
                 radius: parent.radius
-                hovered: iconHover.hovered
-                backgroundColor: Colors.alpha(Colors.primary, !tile.active ? 0 : iconHover.hovered ? 0.95 : 0.8)
+                backgroundColor: Colors.alpha(Colors.primary, tile.active ? 0.8 : 0)
                 lit: true
 
                 ColorFade on backgroundColor {
@@ -81,8 +80,6 @@ ControlBlock {
             }
 
             HoverHandler {
-                id: iconHover
-
                 cursorShape: Qt.PointingHandCursor
             }
 
@@ -158,11 +155,16 @@ ControlBlock {
 
         }
 
+        // Lit while you're on the tile, like the blocks' headers.
         Icon {
             visible: tile.expandable
             text: "keyboard_arrow_right"
-            color: Colors.secondary
-            size: Metrics.text.title
+            color: tile.hovered ? Colors.primary : Colors.secondary
+            size: Metrics.text.emphasis
+
+            ColorFade on color {
+                token: Motion.color.small
+            }
 
             TapHandler {
                 gesturePolicy: TapHandler.ReleaseWithinBounds

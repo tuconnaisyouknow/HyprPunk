@@ -21,12 +21,27 @@ Item {
     property alias styleColor: face.styleColor
     property alias horizontalAlignment: face.horizontalAlignment
     readonly property alias font: face.font
+    // Inside something that zooms its content (a ControlBlock under the pointer), the
+    // glyph is drawn twice as large into a picture shown at half. A glyph alone stays on
+    // whole pixels: scaled a little, its stroke thickens, and moving slowly it steps. The
+    // picture zooms and glides, and from twice the pixels it stays as fine as the glyph.
+    readonly property bool picture: findZoomer() !== null
+    readonly property int sharpness: picture ? 2 : 1
     // The icon last asked for, which a change sets off from.
     property string shown
 
-    implicitWidth: face.implicitWidth
-    implicitHeight: face.implicitHeight
-    baselineOffset: face.baselineOffset
+    function findZoomer() {
+        for (let item = parent; item; item = item.parent) {
+            if (item.zoomsContent === true)
+                return item;
+
+        }
+        return null;
+    }
+
+    implicitWidth: face.implicitWidth / sharpness
+    implicitHeight: face.implicitHeight / sharpness
+    baselineOffset: face.baselineOffset / sharpness
     onTextChanged: {
         const family = Icons.family[text];
         if (morph.item && text !== shown && family !== undefined && family === Icons.family[shown])
@@ -36,44 +51,56 @@ Item {
         shown = text;
     }
 
-    Text {
-        id: face
+    // The icon as drawn: the glyph, or its picture scaled back into the icon's box.
+    Item {
+        width: icon.width * icon.sharpness
+        height: icon.height * icon.sharpness
+        scale: 1 / icon.sharpness
+        transformOrigin: Item.TopLeft
+        layer.enabled: icon.picture
+        layer.smooth: true
+        layer.mipmap: true
 
-        anchors.fill: parent
-        // Hidden while the icon is on its way to it.
-        visible: !(morph.item?.running ?? false)
-        text: icon.text
-        color: icon.color
-        font.family: Metrics.iconFont
-        font.pixelSize: icon.size * 24 / 20
-        // Each fill is a font of its own that Qt rasterizes and keeps: in tenths, the fill
-        // stays smooth and the fonts few. The grade stays the font's own: off it, a filled
-        // icon's patch no longer covers the hollow it fills, and leaves a sliver open. The
-        // few icons Material only draws as meant once filled always are: that's their
-        // drawing, not a state.
-        font.variableAxes: ({
-            "FILL": Icons.solid.includes(text) ? 1 : Math.round(icon.fill * 10) / 10,
-            "opsz": Math.max(20, Math.min(48, icon.size * 24 / 20)),
-            "wght": 400
-        })
-        // Rasterized by FreeType, unhinted. A filled icon is outlines laid over each other:
-        // the distance field leaves holes where they overlap, hinting snaps each edge apart
-        // and leaves seams, and the curve renderer frays the edges.
-        renderType: Text.NativeRendering
-        font.hintingPreference: Font.PreferNoHinting
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-    }
+        Text {
+            id: face
 
-    // Only for the icons that can change into another.
-    Loader {
-        id: morph
+            anchors.fill: parent
+            // Hidden while the icon is on its way to it.
+            visible: !(morph.item?.running ?? false)
+            text: icon.text
+            color: icon.color
+            font.family: Metrics.iconFont
+            font.pixelSize: Math.round(icon.size * 24 / 20) * icon.sharpness
+            // Each fill is a font of its own that Qt rasterizes and keeps: in tenths, the fill
+            // stays smooth and the fonts few. The grade stays the font's own: off it, a filled
+            // icon's patch no longer covers the hollow it fills, and leaves a sliver open. The
+            // few icons Material only draws as meant once filled always are: that's their
+            // drawing, not a state.
+            font.variableAxes: ({
+                "FILL": Icons.solid.includes(text) ? 1 : Math.round(icon.fill * 10) / 10,
+                "opsz": Math.max(20, Math.min(48, icon.size * 24 / 20)),
+                "wght": 400
+            })
+            // Rasterized by FreeType, unhinted. A filled icon is outlines laid over each other:
+            // the distance field leaves holes where they overlap, hinting snaps each edge apart
+            // and leaves seams, and the curve renderer frays the edges.
+            renderType: Text.NativeRendering
+            font.hintingPreference: Font.PreferNoHinting
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
 
-        active: Icons.family[icon.text] !== undefined
+        // Only for the icons that can change into another.
+        Loader {
+            id: morph
 
-        sourceComponent: IconMorph {
-            glyph: face
-            fill: Math.round(icon.fill * 10) / 10
+            active: Icons.family[icon.text] !== undefined
+
+            sourceComponent: IconMorph {
+                glyph: face
+                fill: Math.round(icon.fill * 10) / 10
+            }
+
         }
 
     }
