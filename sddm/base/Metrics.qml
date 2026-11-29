@@ -16,7 +16,7 @@ QtObject {
     // windows: the pills sit where the shell's do, as far from the top as from the
     // windows under the strip.
     readonly property int barMargin: 10
-    readonly property int barHeight: 52
+    readonly property int barHeight: 66
     readonly property int barTop: (barHeight + barMargin - pillHeight) / 2
     readonly property int pillHeight: 46
     // Room on each side of a pill's content.

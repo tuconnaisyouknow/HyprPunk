@@ -23,7 +23,7 @@ Singleton {
     // both alike), and its gaps_out then sets the windows apart from it like from any
     // edge. The pills sit as far from the screen's top as from the windows under them,
     // in either layout.
-    readonly property int barHeight: 52
+    readonly property int barHeight: 66
     readonly property int barTop: (barHeight + barMargin - pillHeight) / 2
     // The bar's pills, as far from the screen's top and sides as from the windows. Every
     // card keeps its pill's round ends as it grows.
