@@ -243,9 +243,9 @@ WlSessionLockSurface {
     // Locking's moves the other way: the screen clears while the pills move (the blur's
     // long, unseen tail would hold back the desktop and its wave, which only come back
     // once the screens unlock), and the clock flies home into the time's place. It becomes
-    // the island's time as it lands. The island gives under it and springs back, and goes
-    // to the bar once it rests: nothing can move through the lock going, which stalls
-    // the shell a moment.
+    // the island's time as it lands. The blow lifts the island, which falls back into
+    // place, and goes to the bar once it rests: nothing can move through the lock
+    // going, which stalls the shell a moment.
     SequentialAnimation {
         id: revealOut
 
@@ -309,7 +309,7 @@ WlSessionLockSurface {
     }
 
     // Without the animation, only the island plays its way out: the time comes back in
-    // the padlock's place, and the island gives under it and springs back.
+    // the padlock's place, and the blow lifts the island, which falls back into place.
     SequentialAnimation {
         id: stillOut
 
@@ -377,8 +377,9 @@ WlSessionLockSurface {
     }
 
     // The wallpaper as Hyprland blurs it under the bar (looknfeel.lua's blur, matched
-    // against recordings of the bar), seen through the island: over the plain
-    // wallpaper, its see-through glass would change the moment the lock takes over.
+    // against recordings of the island as the lock hands it over, within a level), seen
+    // through the island: its see-through glass would otherwise change the moment the
+    // lock takes over or goes.
     MultiEffect {
         id: barBlur
 
@@ -388,9 +389,9 @@ WlSessionLockSurface {
         autoPaddingEnabled: false
         blurEnabled: true
         blur: 1
-        blurMax: 24
-        brightness: -0.015
-        saturation: 0.2
+        blurMax: 48
+        brightness: -0.025
+        saturation: -0.2
     }
 
     // None without the animation: nothing blurs out of the screen as it was.
@@ -553,8 +554,7 @@ WlSessionLockSurface {
             readonly property real dim: surface.stage(0, 0.55)
             readonly property real wall: wallpaper.status === Image.Ready ? surface.smooth(surface.stage(0.25, 1)) : 0
             readonly property real zoom: 1.04 - 0.04 * surface.stage(0.25, 1)
-            // Giving too, around its middle, as the time lands.
-            readonly property vector4d pill: Qt.vector4d(island.x + island.width * (1 - island.scale) / 2, island.y + island.height * (1 - island.scale) / 2, island.width * island.scale, island.height * island.scale)
+            readonly property vector4d pill: Qt.vector4d(island.x, island.y, island.width, island.height)
             readonly property real pillOpacity: island.visible ? island.opacity : 0
             readonly property var sharp: sharpLevel
             readonly property var soft: softLevel
@@ -657,7 +657,7 @@ WlSessionLockSurface {
 
                 readonly property real startCenter: surface.from !== null ? surface.from.island.x + surface.from.island.width / 2 : surface.width / 2
                 property real shake: 0
-                // How far along it is in giving under the time landing back, from 0 to 1
+                // How far along it is in taking the time's landing, from 0 to 1
                 // (Motion.impact).
                 property real impact: 0
 
@@ -665,12 +665,12 @@ WlSessionLockSurface {
                 // same pixels. Its height the same way.
                 height: 2 * Math.round(implicitHeight / 2)
                 x: surface.between(startCenter, surface.width / 2) - width / 2 + shake
-                // Hung from the bar's line, like the bar's island: it grows downwards.
-                y: Metrics.barTop
+                // Hung from the bar's line, like the bar's island: it grows downwards. The
+                // time landing lifts it off a moment.
+                y: Metrics.barTop - Motion.impact.height * Motion.impact.lift(impact)
                 visible: surface.bar !== null
                 horizontalPadding: 0
                 implicitHeight: islandView.item !== null ? islandView.item.implicitHeight : Metrics.pillHeight
-                scale: 1 - (1 - Motion.squeeze(width)) * Motion.impact.give(impact)
 
                 Loader {
                     id: islandView

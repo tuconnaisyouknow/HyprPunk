@@ -116,15 +116,17 @@ Singleton {
         "duration": clockTravel,
         "easing": Easing.InQuad
     })
-    // The island under the time as it lands: it gives by as much as under a press and
-    // springs back a touch too far, in one move. No finger holds it at the bottom, so it
-    // turns back there without stopping, and comes to rest by itself.
+    // The island under the time as it lands from below: a heavy blow lifts it, and it
+    // falls back a touch past its place and settles, in one move. Nothing holds it at the
+    // top, so it turns back there without stopping.
     readonly property QtObject impact: QtObject {
         readonly property int duration: 450
+        // How far up the blow sends it, in pixels.
+        readonly property real height: 6
 
-        // How far it has given along the way: 1 at its deepest, below 0 past its size,
-        // 0 at rest.
-        function give(progress) {
+        // How far up it is along the way: 1 at its highest, below 0 past its place, 0 at
+        // rest.
+        function lift(progress) {
             return Math.sin(2 * Math.PI * progress) * (1 - progress) / 0.766;
         }
 
