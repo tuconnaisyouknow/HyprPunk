@@ -73,6 +73,9 @@ Item {
     readonly property Item content: barContent
     // Only the island: the pills fly away, and the island holds what they opened.
     readonly property bool islandOnly: BarSettings.island
+    // The updates then have no pill of their own: the island shows them as a chip, the
+    // lock's too, which lets them go with the time and brings them back with it.
+    readonly property bool islandUpdates: islandOnly && BarSettings.shows("updates")
     // The island and the control pill themselves, for the cards that show their content
     // while they cover them (PillContent).
     readonly property alias islandItem: island

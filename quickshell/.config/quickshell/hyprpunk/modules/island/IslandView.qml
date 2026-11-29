@@ -32,7 +32,7 @@ Item {
     property bool interactive: true
     property date date
     // The time, gone while the lock has it, and its chips: the notifications leave with
-    // it, the privacy dot and the recording stay until the lock goes.
+    // it with the updates, the privacy dot and the recording stay until the lock goes.
     property bool timeShown: true
     property bool chipsShown: timeShown
     // The music's cover and equalizer, while a player runs. They leave with the time: the
@@ -73,7 +73,7 @@ Item {
     readonly property bool unfolded: open || openingWidth.running || opening.running
     // An OSD while the island is open: in the time's place, the island staying open.
     property bool osdInside: false
-    // The update packages waiting, as a chip (Bar.islandOnly).
+    // The update packages waiting, as a chip (Bar.islandUpdates).
     property bool updatesShown: false
     // The ends may open for a glance: at rest on the time, nothing over it (IslandPill, the
     // lock). One that comes meanwhile is gone, as an OSD that couldn't show.
@@ -601,7 +601,7 @@ Item {
             bar: view.bar
             shown: view.chipsShown && !view.osdInside
             notificationsShown: view.chipsShown && view.timeShown && !view.osdInside
-            updatesShown: view.updatesShown && !view.osdInside
+            updatesShown: view.updatesShown && view.timeShown && !view.osdInside
             animated: view.animated
             interactive: view.interactive && clockFace.shown
             // Under the date, nothing before them to part them from.

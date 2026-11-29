@@ -20,12 +20,12 @@ import qs.theme
 // frame (the first comes late, while the shell builds it and Hyprland shows it), the time
 // leaves the island and grows into the clock in the middle, the bar's other pills leave,
 // the island moves to the middle, and everything blurs into the wallpaper. A padlock
-// opens in the island in the time's place, the notifications leave with the time, the
-// privacy dot and the recording stay, and your password comes as squares in the
-// padlock's place. Unlocking plays it all backwards: the padlock gives the time its place
-// back, the clock flies home into it and becomes the island's time again, and the lock
-// hands the island over to a relay that shows it as the lock goes (Lock.relay). With the
-// animation off, only the island moves.
+// opens in the island in the time's place, the notifications and the updates leave with
+// the time, the privacy dot and the recording stay, and your password comes as squares
+// in the padlock's place. Unlocking plays it all backwards: the padlock gives the time
+// its place back, the clock flies home into it and becomes the island's time again, and
+// the lock hands the island over to a relay that shows it as the lock goes (Lock.relay).
+// With the animation off, only the island moves.
 WlSessionLockSurface {
     id: surface
 
@@ -648,10 +648,10 @@ WlSessionLockSurface {
             }
 
             // The island, the bar's as it was: the time leaves it for the clock with the
-            // notifications and a padlock takes its place, the privacy dot and the recording
-            // stay, and your password replaces the padlock as squares, or an OSD takes it over.
-            // It moves to the middle and back with the other pills, and shakes its head at a
-            // wrong password.
+            // notifications and the updates, and a padlock takes its place, the privacy dot
+            // and the recording stay, and your password replaces the padlock as squares, or an
+            // OSD takes it over. It moves to the middle and back with the other pills, and
+            // shakes its head at a wrong password.
             Pill {
                 id: island
 
@@ -687,6 +687,7 @@ WlSessionLockSurface {
                         // Its place opens again as you're let in, the clock flying home to it.
                         timeShown: !surface.timeAway || Lock.unlocking
                         chipsShown: true
+                        updatesShown: surface.bar.islandUpdates
                         padlock: surface.timeAway && !Lock.unlocking && Lock.password === "" && !Lock.authenticating
                         // The clock carries it out, but without the animation.
                         timeLifted: surface.timeAway && !Lock.still

@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.components
-import qs.config
 import qs.modules.island
 import qs.services
 import qs.theme
@@ -138,7 +137,7 @@ Pill {
         controlsLifted: clockPill.covered && clockPill.bar.islandFrame.lastOwner !== null ? clockPill.bar.islandFrame.lastOwner.carriedIcons : []
         date: clock.date
         open: clockPill.open
-        updatesShown: clockPill.bar.islandOnly && BarSettings.shows("updates")
+        updatesShown: clockPill.bar.islandUpdates
         onTimeClicked: clockPill.calendar.togglePinned()
         onOsdClicked: clockPill.openShot()
         osdInside: clockPill.open && clockPill.bar.islandOsdShown
