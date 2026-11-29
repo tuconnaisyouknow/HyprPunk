@@ -113,6 +113,9 @@ The applications themed and configured by these dotfiles.
 
 - 🪟 **Hyprland** as the main Wayland environment.
 - 🧊 **Quickshell** for the bar, the dynamic island panels (launcher, clipboard, emoji, wallpapers, themes, session), the control center, the notifications (popping out of the island), the OSD, the lock screen (with the player and its lyrics), and screenshots (annotated in place) and screen recordings.
+- 🌦️ The weather over the calendar, from [Open-Meteo](https://open-meteo.com): now, today's low and high, and the
+  next hours. It follows where your connection comes from (looked up by your IP on ipinfo.io), or the city you type
+  in the settings (`Super + I`, Keyboard and region) or with `hyprpunk weather set city Lyon`.
 - 🔋 A battery charge limit set in the settings, on laptops whose battery driver supports one.
 - 🪫 Battery warnings at the levels you choose in the settings, and the computer sleeping or shutting down when
   it stays critical.

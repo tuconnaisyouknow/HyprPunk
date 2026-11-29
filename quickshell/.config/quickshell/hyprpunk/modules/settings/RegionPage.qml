@@ -4,12 +4,13 @@ import Quickshell
 import Quickshell.Io
 import qs.components
 import qs.config
+import qs.services
 import qs.theme
 
 // The settings' keyboard and region page: the keyboard layout, any Latin one, where the
-// Vim keys sit on it, and the regional formats, any locale glibc has. The interface itself
-// is in English, so there's no language to pick. The scripts apply them (keyboard-layoutctl.sh,
-// locale-profilectl.sh).
+// Vim keys sit on it, the regional formats, any locale glibc has, and where the weather is
+// for. The interface itself is in English, so there's no language to pick. The scripts
+// apply them (keyboard-layoutctl.sh, locale-profilectl.sh, weatherctl.sh).
 SettingsPage {
     id: page
 
@@ -39,6 +40,9 @@ SettingsPage {
     readonly property int currentLayout: Math.max(0, layouts.findIndex((entry) => {
         return entry.layout === Session.keyboardLayout && entry.variant === Session.keyboardVariant;
     }))
+
+    // Why the city you last typed wasn't saved, until you type another.
+    property string cityError: ""
 
     function keysLabel(keys) {
         return keys.map((key) => {
@@ -128,6 +132,55 @@ SettingsPage {
 
         }
 
+    }
+
+    SettingRow {
+        Layout.fillWidth: true
+        icon: "partly_cloudy_day"
+        title: "Weather"
+        description: {
+            if (page.cityError !== "")
+                return page.cityError;
+
+            if (WeatherSettings.city !== "")
+                return "The calendar shows the weather in " + WeatherSettings.city + ". Empty the field to follow where you connect from.";
+
+            return "The calendar shows the weather where you connect from" + (Weather.place !== "" ? ", " + Weather.place + " now" : "") + ". Type a city and press Enter to keep it there.";
+        }
+
+        // Found by weatherctl.sh, which writes the city back by its own name.
+        FormField {
+            id: cityField
+
+            width: parent.width
+            placeholder: "Where you connect from"
+            onAccepted: {
+                page.cityError = "";
+                citySetter.command = [Session.scripts + "/weatherctl.sh", "set", "city", text.trim()];
+                citySetter.running = true;
+            }
+
+            // The city really saved, changed from here or from a terminal.
+            Binding {
+                target: cityField
+                property: "text"
+                value: WeatherSettings.city
+                when: !cityField.input.activeFocus && !citySetter.running
+            }
+
+        }
+
+    }
+
+    Process {
+        id: citySetter
+
+        onExited: (exitCode) => {
+            if (exitCode === 1)
+                page.cityError = "No place called " + command[3] + ". Try its name in English, or a bigger town nearby.";
+            else if (exitCode !== 0)
+                page.cityError = "The weather service can't be reached. Try again once you're online.";
+        }
     }
 
     Process {

@@ -25,6 +25,7 @@
 #   hyprpunk launcher ...  the launcher's pinned and hidden apps (launcherctl.sh)
 #   hyprpunk battery ...   the battery's warnings and what a critical one does (batteryctl.sh)
 #   hyprpunk updates ...   the update notification and the package count (updatesctl.sh)
+#   hyprpunk weather ...   where the calendar's weather is for (weatherctl.sh)
 set -euo pipefail
 
 LIB_DIR="$HOME/.local/lib/hyprpunk"
@@ -55,6 +56,7 @@ Usage: hyprpunk <command> [arguments]
   launcher   get, pin|unpin|hide|show <desktop entry>
   battery    get, set <low|critical> <percent>, set action <none|suspend|poweroff>
   updates    get, set <hyprpunk|packages|interval> <value>
+  weather    get, set city <name|"">, fetch
 EOF
 }
 
@@ -83,6 +85,7 @@ apps) exec "$LIB_DIR/appsctl.sh" "$@" ;;
 launcher) exec "$LIB_DIR/launcherctl.sh" "$@" ;;
 battery) exec "$LIB_DIR/batteryctl.sh" "$@" ;;
 updates) exec "$LIB_DIR/updatesctl.sh" "$@" ;;
+weather) exec "$LIB_DIR/weatherctl.sh" "$@" ;;
 "" | help | -h | --help) usage ;;
 *)
   usage >&2

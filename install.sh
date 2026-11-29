@@ -637,6 +637,10 @@ configure_osd() {
   "$LIB_DIR/osdctl.sh" ensure
 }
 
+configure_weather() {
+  "$LIB_DIR/weatherctl.sh" ensure
+}
+
 configure_apps() {
   "$LIB_DIR/appsctl.sh" ensure
 }
@@ -928,6 +932,7 @@ converge() {
   run_step "Configuring the music's players, equalizer and wave" configure_music
   run_step "Configuring the bar's layout and pills" configure_bar
   run_step "Configuring the island's OSD" configure_osd
+  run_step "Configuring the weather's place" configure_weather
   run_step "Configuring the default apps" configure_apps
   run_step "Configuring the launcher" configure_launcher
   run_step "Configuring the update checks" configure_updates

@@ -8,10 +8,10 @@ import qs.services
 import qs.state
 import qs.theme
 
-// The island's card: the calendar, with the notifications beside it. It grows
-// out of the island, in the shape all the island's cards share (IslandFrame), holding
-// the island like a panel (ScreenState). Every month is drawn as six full weeks, the
-// days of the months around it filling the ends, so the card keeps one shape. The
+// The island's card: the weather over the calendar, with the notifications beside them.
+// It grows out of the island, in the shape all the island's cards share (IslandFrame),
+// holding the island like a panel (ScreenState). Every month is drawn as six full weeks,
+// the days of the months around it filling the ends, so the card keeps one shape. The
 // chevrons beside its name and the wheel go through the months.
 PillPopup {
     id: calendarPopup
@@ -105,8 +105,22 @@ PillPopup {
             spacing: Metrics.spacing.large
             opacity: calendarPopup.showing ? 1 : 0
 
-            // As tall as a button, like the notifications' header, so the two read as one
-            // line. The chevrons stand over the first and last columns, each a day wide.
+            WeatherView {
+                Layout.fillWidth: true
+                now: calendarPopup.currentDate
+                columnGap: calendarPopup.dayGap
+                shown: calendarPopup.showing
+            }
+
+            // Like the line between the calendar and the notifications.
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: Metrics.stroke
+                color: Colors.surface1
+            }
+
+            // As tall as a button, like the notifications' header. The chevrons stand over
+            // the first and last columns, each a day wide.
             RowLayout {
                 Layout.fillWidth: true
                 spacing: calendarPopup.dayGap

@@ -55,6 +55,8 @@ Singleton {
         readonly property int emphasis: 15
         readonly property int title: 17
         readonly property int heading: 21
+        // The weather's temperature now, the one figure a card puts above its headings.
+        readonly property int figure: 32
     }
 
     // What the bar's pills hold, drawn for 42 px pills and grown with them, so the pills'
