@@ -43,6 +43,16 @@ SettingsPage {
 
     // Why the city you last typed wasn't saved, until you type another.
     property string cityError: ""
+    // The towns called what you typed, when there's more than one to pick from.
+    property var cityMatches: []
+
+    // Done typing: the field lets go, to show the town as it's saved.
+    function setCity(match) {
+        page.cityMatches = [];
+        cityField.input.focus = false;
+        citySetter.command = [Session.scripts + "/weatherctl.sh", "set", "city", match.name, match.region, match.country, match.latitude, match.longitude];
+        citySetter.running = true;
+    }
 
     function keysLabel(keys) {
         return keys.map((key) => {
@@ -142,45 +152,147 @@ SettingsPage {
             if (page.cityError !== "")
                 return page.cityError;
 
-            if (WeatherSettings.city !== "")
-                return "The calendar shows the weather in " + WeatherSettings.city + ". Empty the field to follow where you connect from.";
+            if (weatherMode.shownValue === "auto")
+                return "The calendar shows the weather where you connect from" + (Weather.place !== "" ? ", " + Weather.place + " now" : "") + ". It can be a city away when your provider routes you through it.";
 
-            return "The calendar shows the weather where you connect from" + (Weather.place !== "" ? ", " + Weather.place + " now" : "") + ". Type a city and press Enter to keep it there.";
+            if (page.cityMatches.length > 0)
+                return "Several towns go by that name: pick yours.";
+
+            if (WeatherSettings.city === "")
+                return "Type a city and press Enter.";
+
+            return "The calendar shows the weather in " + WeatherSettings.place + ". Type another city and press Enter to move it.";
         }
 
-        // Found by weatherctl.sh, which writes the city back by its own name.
-        FormField {
-            id: cityField
-
+        Column {
             width: parent.width
-            placeholder: "Where you connect from"
-            onAccepted: {
-                page.cityError = "";
-                citySetter.command = [Session.scripts + "/weatherctl.sh", "set", "city", text.trim()];
-                citySetter.running = true;
+            spacing: Metrics.spacing.normal
+
+            SegmentedControl {
+                id: weatherMode
+
+                width: parent.width
+                compact: true
+                options: [{
+                    "value": "auto",
+                    "icon": "my_location",
+                    "label": "Where you connect from"
+                }, {
+                    "value": "city",
+                    "icon": "location_city",
+                    "label": "A city"
+                }]
+                value: WeatherSettings.mode
+                onSelected: (value) => {
+                    page.cityError = "";
+                    page.cityMatches = [];
+                    WeatherSettings.setMode(value);
+                    // Nothing typed yet: straight to the field
+                    if (value === "city" && WeatherSettings.city === "")
+                        cityField.input.forceActiveFocus();
+
+                }
             }
 
-            // The city really saved, changed from here or from a terminal.
-            Binding {
-                target: cityField
-                property: "text"
-                value: WeatherSettings.city
-                when: !cityField.input.activeFocus && !citySetter.running
+            // Looked up by weatherctl.sh, which writes the city back by its own name. Kept
+            // while you follow your connection, ready for when you come back to it.
+            FormField {
+                id: cityField
+
+                width: parent.width
+                enabled: weatherMode.shownValue === "city"
+                placeholder: "Type a city"
+                // What you're typing isn't what the towns below were found for any more
+                onTextChanged: page.cityMatches = []
+                onAccepted: {
+                    if (text.trim() === "")
+                        return ;
+
+                    page.cityError = "";
+                    citySearch.command = [Session.scripts + "/weatherctl.sh", "search", text.trim()];
+                    citySearch.running = true;
+                }
+
+                // The city really saved, changed from here or from a terminal.
+                Binding {
+                    target: cityField
+                    property: "text"
+                    value: WeatherSettings.city
+                    when: !cityField.input.activeFocus && !citySetter.running && page.cityMatches.length === 0
+                }
+
+            }
+
+            // Yours first: the country you connect from, then the biggest.
+            Fold {
+                width: parent.width
+                open: page.cityMatches.length > 0
+
+                Column {
+                    width: parent.width
+                    spacing: Metrics.spacing.hairline
+
+                    Repeater {
+                        model: page.cityMatches
+
+                        ActionRow {
+                            required property var modelData
+
+                            width: parent.width
+                            icon: "location_on"
+                            label: modelData.name + (modelData.region !== "" ? ", " + modelData.region : "")
+                            detail: modelData.country
+                            onTriggered: page.setCity(modelData)
+                        }
+
+                    }
+
+                }
+
             }
 
         }
 
     }
 
+    // One town goes straight in, several wait for you to pick.
     Process {
-        id: citySetter
+        id: citySearch
+
+        stdout: StdioCollector {
+            id: citySearchOutput
+        }
 
         onExited: (exitCode) => {
-            if (exitCode === 1)
-                page.cityError = "No place called " + command[3] + ". Try its name in English, or a bigger town nearby.";
-            else if (exitCode !== 0)
+            if (exitCode === 1) {
+                page.cityError = "No place called " + command[2] + ". Try its name in English, or a bigger town nearby.";
+                return ;
+            }
+            if (exitCode !== 0) {
                 page.cityError = "The weather service can't be reached. Try again once you're online.";
+                return ;
+            }
+            const matches = citySearchOutput.text.split("\n").filter((line) => {
+                return line !== "";
+            }).map((line) => {
+                const parts = line.split("\t");
+                return {
+                    "name": parts[0],
+                    "region": parts[1],
+                    "country": parts[2],
+                    "latitude": parts[3],
+                    "longitude": parts[4]
+                };
+            });
+            if (matches.length === 1)
+                page.setCity(matches[0]);
+            else
+                page.cityMatches = matches;
         }
+    }
+
+    Process {
+        id: citySetter
     }
 
     Process {

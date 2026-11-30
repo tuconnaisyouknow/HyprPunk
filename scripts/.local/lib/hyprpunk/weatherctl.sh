@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# The calendar's weather: where it's for, and the forecast itself. The place is the city
-# you typed, or where your connection comes from when you left it empty. The forecast
-# comes from Open-Meteo, in metric (the shell converts it), and lands in a cache the
-# shell watches (Weather.qml), so the last one shows at once after a restart.
-#   weatherctl.sh get                   every setting, as key=value
-#   weatherctl.sh set city <name|"">    finds the city and fetches its weather, "" follows your connection
-#   weatherctl.sh fetch                 the forecast, into ~/.cache/hyprpunk/weather.json
-#   weatherctl.sh ensure                fills in what's missing (install.sh)
+# The calendar's weather: where it's for, and the forecast itself. The place is where
+# your connection comes from, or the city you typed, kept while you follow your
+# connection so it's there when you come back to it. The forecast comes from Open-Meteo,
+# in metric (the shell converts it), and lands in a cache the shell watches
+# (Weather.qml), so the last one shows at once after a restart.
+#   weatherctl.sh get                    every setting, as key=value
+#   weatherctl.sh set mode <auto|city>   follows your connection or the city, and fetches its weather
+#   weatherctl.sh search <name>          the towns called that, as name, region, country, lat, lon
+#   weatherctl.sh set city <name> [<region> <country> <lat> <lon>]
+#                                        keeps the weather in that town (a line of the search, or its first), and fetches it
+#   weatherctl.sh fetch                  the forecast, into ~/.cache/hyprpunk/weather.json
+#   weatherctl.sh ensure                 fills in what's missing (install.sh)
 set -euo pipefail
 
 script_dir=$(dirname "$(readlink -f "$0")")
@@ -16,17 +20,21 @@ source "$script_dir/lib/settings.sh"
 STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/hyprpunk/weather.conf"
 CACHE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/hyprpunk/weather.json"
 
-# Empty: where your connection comes from
+# Where your connection comes from, until you choose a city
 declare -A DEFAULTS=(
+  [mode]=auto
   [city]=""
+  [region]=""
+  [country]=""
   [latitude]=""
   [longitude]=""
 )
-KEYS=(city latitude longitude)
+KEYS=(mode city region country latitude longitude)
 
 valid() {
   case "$1" in
-  city) [[ "$2" != *$'\n'* ]] ;;
+  mode) [[ "$2" == auto || "$2" == city ]] ;;
+  city | region | country) [[ "$2" != *$'\n'* && "$2" != *$'\t'* ]] ;;
   latitude | longitude) [[ -z "$2" || "$2" =~ ^-?[0-9]+(\.[0-9]+)?$ ]] ;;
   esac
 }
@@ -36,34 +44,47 @@ get() {
   curl -fsS --max-time 10 "$@"
 }
 
-# The city's name as Open-Meteo knows it and where it is. Fails with 1 when there's no
-# such place, 2 when Open-Meteo can't be reached.
-set_city() {
-  settings_load
-  if [[ -z "$1" ]]; then
-    SETTINGS[city]="" SETTINGS[latitude]="" SETTINGS[longitude]=""
-  else
-    local found place name latitude longitude
-    found=$(get -G https://geocoding-api.open-meteo.com/v1/search \
-      --data-urlencode "name=$1" -d count=1 -d language=en -d format=json) || {
-      echo "Can't reach Open-Meteo" >&2
-      return 2
-    }
-    place=$(jq -r '.results[0] // empty | [.name, .latitude, .longitude] | @tsv' <<<"$found")
-    if [[ -z "$place" ]]; then
-      echo "No place called $1" >&2
-      return 1
-    fi
-    IFS=$'\t' read -r name latitude longitude <<<"$place"
-    SETTINGS[city]="$name" SETTINGS[latitude]="$latitude" SETTINGS[longitude]="$longitude"
+# The towns called that, as name, region, country, latitude and longitude, those in the
+# country you connect from first, then by size: from France, Laval is Mayenne's before
+# Quebec's. Fails with 1 when there's no such place, 2 when Open-Meteo can't be reached.
+search() {
+  local found country places
+  found=$(get -G https://geocoding-api.open-meteo.com/v1/search \
+    --data-urlencode "name=$1" -d count=10 -d language=en -d format=json) || {
+    echo "Can't reach Open-Meteo" >&2
+    return 2
+  }
+  country=$(get https://ipinfo.io/json | jq -r '.country // ""') || country=""
+  places=$(jq -r --arg country "$country" '.results // [] |
+    map(select(.country_code == $country)) + map(select(.country_code != $country)) | .[] |
+    [.name, .admin1 // "", .country // "", .latitude, .longitude] | @tsv' <<<"$found")
+  if [[ -z "$places" ]]; then
+    echo "No place called $1" >&2
+    return 1
   fi
+  printf '%s\n' "$places"
+}
+
+# The town you picked from the search, or its first match, said so you know which. Its
+# region and country are kept to tell it from the others with its name.
+set_city() {
+  local name="$1" region="${2:-}" country="${3:-}" latitude="${4:-}" longitude="${5:-}" places
+  if [[ -z "$latitude" ]]; then
+    places=$(search "$1") || return
+    IFS=$'\t' read -r name region country latitude longitude <<<"${places%%$'\n'*}"
+    echo "$name, $region, $country"
+  fi
+  settings_load
+  SETTINGS[mode]=city SETTINGS[city]="$name" SETTINGS[region]="$region" SETTINGS[country]="$country"
+  SETTINGS[latitude]="$latitude" SETTINGS[longitude]="$longitude"
   settings_save
 }
 
 fetch() {
   settings_load
   local city="${SETTINGS[city]}" latitude="${SETTINGS[latitude]}" longitude="${SETTINGS[longitude]}"
-  if [[ -z "$latitude" ]]; then
+  # A city chosen before any was typed has nowhere to go yet: your connection meanwhile
+  if [[ "${SETTINGS[mode]}" == auto || -z "$latitude" ]]; then
     local located location
     located=$(get https://ipinfo.io/json | jq -r '[.city // "", .loc // ""] | @tsv')
     IFS=$'\t' read -r city location <<<"$located"
@@ -110,14 +131,26 @@ fetch() {
 
 case "${1:-}" in
 set)
-  if [[ $# -eq 3 && "$2" == "city" ]] && valid city "$3"; then
-    set_city "$3"
-    # Saved either way: offline, the shell fetches it once the network is back
-    fetch || true
+  if [[ "${2:-}" == city ]]; then
+    if ! [[ ($# -eq 3 || $# -eq 7) && -n "$3" ]] || ! valid city "$3" ||
+      { [[ $# -eq 7 ]] && ! { valid region "$4" && valid country "$5" && [[ -n "$6" ]] &&
+        valid latitude "$6" && valid longitude "$7"; }; }; then
+      settings_usage >&2
+      exit 1
+    fi
+    set_city "${@:3}"
   else
+    settings_main "$@"
+  fi
+  # Saved either way: offline, the shell fetches it once the network is back
+  fetch || true
+  ;;
+search)
+  if [[ $# -ne 2 || -z "$2" ]]; then
     settings_usage >&2
     exit 1
   fi
+  search "$2"
   ;;
 fetch) fetch ;;
 *) settings_main "$@" ;;
