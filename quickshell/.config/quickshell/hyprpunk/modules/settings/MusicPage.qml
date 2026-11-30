@@ -97,7 +97,7 @@ SettingsPage {
         Layout.fillWidth: true
         icon: "equalizer"
         title: "Equalizer"
-        description: "The bars at the island's end, dancing while the music plays. Moving, they keep the screen redrawing, which costs a laptop's battery and smoothness. Off, they stand still."
+        description: "The bars at the island's end, dancing while the music plays. Moving, they keep the screen redrawing, which costs a laptop's battery and smoothness. Off, the island shows whether it plays or is paused instead, and the player's bars hold still."
         checkable: true
         checked: MusicSettings.equalizer
         onToggled: MusicSettings.set("equalizer", !checked)

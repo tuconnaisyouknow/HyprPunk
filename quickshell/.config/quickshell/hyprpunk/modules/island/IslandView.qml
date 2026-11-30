@@ -144,7 +144,7 @@ Item {
     readonly property real equalizerX: clockFace.x + equalizer.x
     readonly property real equalizerY: clockFace.y + equalizer.y
     // Where the equalizer's bars sit in its slot.
-    readonly property real equalizerInset: equalizer.slack
+    readonly property real equalizerInset: equalizer.barsX
     // The pointer is on a chip with its own click (the recording, the updates).
     readonly property bool chipHovered: chips.chipHovered
     // The pointer is on the cover or the equalizer, where a click opens the player.

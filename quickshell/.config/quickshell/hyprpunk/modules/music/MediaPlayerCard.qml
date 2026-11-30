@@ -400,7 +400,8 @@ Rectangle {
         anchors.verticalCenter: artwork.verticalCenter
         visible: card.equalizerVisible
         playing: card.playing
-        running: card.active && card.equalizerVisible && MusicSettings.equalizer
+        running: card.active && visible
+        dances: MusicSettings.equalizer
     }
 
     Item {

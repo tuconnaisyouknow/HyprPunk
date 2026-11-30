@@ -9,7 +9,9 @@ import qs.theme
 // its shortcut, grows it out of the island in the shape the island's cards share
 // (IslandFrame). The cover flies from the island's left end to the artwork's place,
 // squaring off as it grows, and the equalizer from the right end to its place in the
-// card; folding back, both land in the island's ends.
+// card; folding back, both land in the island's ends. While the equalizer doesn't dance,
+// the island's end shows whether the music plays instead, which becomes the equalizer
+// as it flies.
 PillPopup {
     id: playerPopup
 
@@ -147,8 +149,23 @@ PillPopup {
             roundness: 1 - playerPopup.flight
             // From the island's tighter bars to the player's, a whole pixel at a time.
             spacing: Math.round(Metrics.spacing.hairline + (Metrics.spacing.small - Metrics.spacing.hairline) * playerPopup.flight)
+            // Out of the music's state, when that's what the island shows.
+            opacity: MusicSettings.equalizer ? 1 : playerPopup.flight
             playing: Music.playing
-            running: playerPopup.mapped && MusicSettings.equalizer
+            running: playerPopup.mapped
+            dances: MusicSettings.equalizer
+        }
+
+        // The music's state, from the island's end, fading into the equalizer on the way.
+        MusicState {
+            readonly property real size: playerPopup.slotSize
+
+            x: playerPopup.flyX(playerPopup.island.equalizerX, musicPlayerCard.equalizerCenter.x, size) + (size - width) / 2
+            y: playerPopup.flyY(playerPopup.island.equalizerY, musicPlayerCard.equalizerCenter.y, size) + (size - height) / 2
+            scale: playerPopup.zoomY * (1 - 0.5 * playerPopup.flight)
+            visible: !MusicSettings.equalizer && opacity > 0
+            opacity: (1 - playerPopup.flight) * (1 - playerPopup.flight)
+            playing: Music.playing
         }
 
     }
