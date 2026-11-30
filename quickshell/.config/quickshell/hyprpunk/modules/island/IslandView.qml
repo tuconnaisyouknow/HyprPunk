@@ -12,8 +12,10 @@ import qs.theme
 // Alone in the bar, it opens under the pointer (open), and the time stays: it grows a
 // little over the date between two sides as wide as each other, so it stays in the middle
 // (IslandSide). On its left your workspaces over the wallpaper and its theme, on its right
-// the control center's icons over the machine's load. The music's ends make way, the chips
-// move under the date, and an OSD takes the time's place there rather than closing it.
+// the control center's icons over the machine's load, and across the bottom what plays,
+// while a player runs: the music's cover and equalizer glide down from the round ends to
+// its ends. The chips move under the date, and an OSD takes the time's place there rather
+// than closing it.
 // A change you only need to glance at opens it at both ends for a moment, around the time
 // (glance): the workspace you go to, its number on the left and its app on the right, or a
 // switch you turn (the microphone, Caps Lock...), its icon on the left and on or off on
@@ -64,11 +66,12 @@ Item {
     property bool open: false
     property real openWidthShare: open ? 1 : 0
     property real openness: open ? 1 : 0
-    // How far the chips have gone from their place in the row to theirs under the date,
-    // across and down, never past either: the island going past its size doesn't move
-    // the time they sit under.
-    readonly property real chipsAcross: Math.max(0, Math.min(1, openWidthShare))
-    readonly property real chipsDown: Math.max(0, Math.min(1, openness))
+    // How far the island has opened, across and down, never past either: what moves from
+    // its place in the row to its place in the open island (the chips under the date, the
+    // music's ends down to its line) follows the time and the sides, not the island going
+    // past its size.
+    readonly property real openAcross: Math.max(0, Math.min(1, openWidthShare))
+    readonly property real openDown: Math.max(0, Math.min(1, openness))
     // Open, or on its way open or closed.
     readonly property bool unfolded: open || openingWidth.running || opening.running
     // An OSD while the island is open: in the time's place, the island staying open.
@@ -85,12 +88,20 @@ Item {
     })
     property bool glancing: false
     readonly property bool glanceShown: glancing && glances
-    // Each side of the open time: room for the workspaces and the icons, and for a title
-    // under them.
-    readonly property real sideWidth: 2 * Math.ceil(Math.max(200, workspaceSwitcher.fullWidth + 2 * Metrics.spacing.large, controlBlock.implicitWidth) / 2)
+    // Each side of the open time: room for the workspaces and the icons, and for the
+    // wallpaper's title beside its theme under them.
+    readonly property real sideWidth: 2 * Math.ceil(Math.max(240, workspaceSwitcher.fullWidth + 2 * Metrics.spacing.large, controlBlock.implicitWidth) / 2)
     // The cover's and the equalizer's slot, and the cover as it grows in or shrinks away.
     readonly property real musicSlot: Metrics.pillHeight - 2 * Metrics.islandMusicInset
     readonly property real coverSize: musicSlot * coverPart.arrival
+    // The room the open island makes for the music's line, while a player runs. Not
+    // weighed by the openness here: a height reading it twice, once through this, was
+    // worked out twice a frame, the bar and the blur around the island with it.
+    readonly property real musicHeight: coverPart.arrival * Metrics.islandMusicHeight
+    // Its corners: round ends at rest, a card's open. Worked out from the openness alone,
+    // like its height, so they change once a frame: the glass and its rim are drawn again
+    // each time they do.
+    readonly property real radius: (1 - openness) * heightAt(openness) / 2 + openness * Metrics.cardRadius
     // How much bigger the time is, open.
     readonly property real timeScale: 1 + openness * (Metrics.pill.openTime / Metrics.pill.label - 1)
     // The time's place at rest, even, eased as the minutes change its ink. Open, its block
@@ -99,8 +110,15 @@ Item {
     readonly property real openTimeWidth: 2 * Math.ceil(Math.max(timeInk.tightBoundingRect.width * Metrics.pill.openTime / Metrics.pill.label, dateLabel.implicitWidth, chips.width) / 2) + 2 * Metrics.spacing.large
 
     signal timeClicked()
+    // A click on the music's line in the open island.
+    signal musicClicked()
     // A click on the screenshot an OSD shows in the open island.
     signal osdClicked()
+
+    // The island's height, as open as given.
+    function heightAt(openness) {
+        return Metrics.pillHeight + openness * (Metrics.islandOpenHeight + musicHeight - Metrics.pillHeight);
+    }
 
     // Another glance while the ends are out takes their place, and their time starts again.
     function showGlance(content, duration) {
@@ -118,27 +136,30 @@ Item {
     readonly property bool swapping: clockFace.moving || osdFace.moving || openingWidth.running || opening.running
     // Where the time starts, from the view's left edge.
     readonly property real timeX: clockFace.x + timePart.placeX
-    // Where the cover and the equalizer's slot are in the island's ends, from the view's
-    // corner, and the cover's corners.
-    readonly property real coverX: clockFace.x + clockRow.x + coverPart.placeX + (coverPart.presence * musicSlot - coverSize) / 2
-    readonly property real coverY: clockFace.y + clockRow.y + (clockRow.height - coverSize) / 2
+    // Where the cover and the equalizer's slot are, in the island's ends or the music's
+    // line, from the view's corner, and the cover's corners.
+    readonly property real coverX: clockFace.x + cover.x + (musicSlot - coverSize) / 2
+    readonly property real coverY: clockFace.y + cover.y + (musicSlot - coverSize) / 2
     readonly property real coverRadius: coverSize / 2
-    readonly property real equalizerX: clockFace.x + clockRow.x + equalizerPart.placeX + (equalizerPart.presence - 1) * musicSlot / 2
-    readonly property real equalizerY: clockFace.y + clockRow.y + (clockRow.height - musicSlot) / 2
+    readonly property real equalizerX: clockFace.x + equalizer.x
+    readonly property real equalizerY: clockFace.y + equalizer.y
     // Where the equalizer's bars sit in its slot.
-    readonly property real equalizerInset: equalizerPart.slack
+    readonly property real equalizerInset: equalizer.slack
     // The pointer is on a chip with its own click (the recording, the updates).
     readonly property bool chipHovered: chips.chipHovered
     // The pointer is on the cover or the equalizer, where a click opens the player.
     readonly property bool musicHovered: coverHover.hovered || equalizerHover.hovered
     readonly property real presence: clockFace.presence + osdFace.presence
 
-    // Each face's size, weighed by how much it's there. The width grows two pixels at a
-    // time, the one thing rounded here: centred on the island's middle, a whole pixel, it
-    // stays on whole pixels, and the faces inside follow their exact place.
-    implicitWidth: 2 * Math.round((clockFace.presence * clockFace.islandWidth + osdFace.presence * osdFace.islandWidth) / Math.max(presence, 0.001) / 2)
-    implicitHeight: (clockFace.presence * clockFace.islandHeight + osdFace.presence * osdFace.islandHeight) / Math.max(presence, 0.001)
+    // Each face's size, weighed by how much it's there, and the height before it's rounded.
+    readonly property real exactHeight: (clockFace.presence * clockFace.islandHeight + osdFace.presence * osdFace.islandHeight) / Math.max(presence, 0.001)
 
+    // The island's size grows two pixels at a time, the one thing rounded here: centred on
+    // the bar and hung from its top, it stays on whole pixels. The faces inside follow
+    // their exact place (IslandFace), never the rounded size: centred on it, they stepped
+    // a pixel back and forth as the island grew.
+    implicitWidth: 2 * Math.round((clockFace.presence * clockFace.islandWidth + osdFace.presence * osdFace.islandWidth) / Math.max(presence, 0.001) / 2)
+    implicitHeight: 2 * Math.round(exactHeight / 2)
 
     Timer {
         id: glanceTime
@@ -193,28 +214,29 @@ Item {
         shown: view.face === "clock"
         animated: view.animated
         contentWidth: clockRow.implicitWidth
-        contentHeight: clockRow.implicitHeight
+        contentHeight: clockRow.implicitHeight + view.openness * view.musicHeight
         // The cover and the equalizer hug the round ends, as near to the edge as to the
         // top and the bottom.
         padding: Metrics.pillPadding - (Metrics.pillPadding - Metrics.islandMusicInset) * coverPart.presence
-        islandHeight: Metrics.pillHeight + view.openness * (Metrics.islandOpenHeight - Metrics.pillHeight)
+        islandHeight: view.heightAt(view.openness)
 
         // Each part opens in the place of the one before it closes: the padlock in the
         // time's, the squares in the padlock's. Each parts itself from what's before it by as
         // much as something is open there, so the island stays centred on what's left: the
         // same gap between any two, from what one draws to what the next does.
+        // At the top of the face, the music's line under it once open.
         Row {
             id: clockRow
 
-            anchors.centerIn: parent
-
-            IslandCover {
+            // The cover's place: the cover itself glides out of it as the island opens.
+            IslandPart {
                 id: coverPart
 
                 shown: view.musicShown
                 room: 1 - view.openWidthShare
                 animated: view.animated
-                lifted: view.musicLifted
+                openWidth: view.musicSlot
+                openHeight: view.musicSlot
                 gap: 0
 
                 HoverHandler {
@@ -328,12 +350,25 @@ Item {
 
                     }
                 }
-                lower: IslandWallpaperLine {
-                    width: view.sideWidth
-                    height: Metrics.islandBlockHeight
-                    interactive: view.interactive && view.open
-                    onClicked: view.bar.screenState.toggle("wallpaper")
-                }
+                lower: [
+                    IslandWallpaperLine {
+                        width: view.sideWidth - (themeBlock.visible ? themeBlock.width + Metrics.spacing.small : 0)
+                        height: Metrics.islandBlockHeight
+                        interactive: view.interactive && view.open
+                        onClicked: view.bar.screenState.toggle("wallpaper")
+                    },
+                    // None without a wallpaper the picker knows: the wallpaper's line says so.
+                    IslandThemeBlock {
+                        id: themeBlock
+
+                        x: view.sideWidth - width
+                        width: implicitWidth
+                        height: Metrics.islandBlockHeight
+                        visible: Wallpapers.theme !== ""
+                        interactive: view.interactive && view.open
+                        onClicked: view.bar.screenState.toggle("theme")
+                    }
+                ]
             }
 
             IslandPart {
@@ -469,9 +504,9 @@ Item {
             Item {
                 id: chipsPlace
 
-                readonly property real presence: chips.presence * (1 - view.chipsAcross)
+                readonly property real presence: chips.presence * (1 - view.openAcross)
 
-                width: chips.width * (1 - view.chipsAcross)
+                width: chips.width * (1 - view.openAcross)
                 height: chips.height
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -555,15 +590,16 @@ Item {
 
             }
 
-            IslandEqualizer {
+            // The equalizer's place, which it glides out of like the cover.
+            IslandPart {
                 id: equalizerPart
 
                 shown: view.musicShown
                 room: 1 - view.openWidthShare
                 animated: view.animated
-                lifted: view.musicLifted
-                live: view.live
-                gap: (Metrics.spacing.normal - slack) * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence)
+                openWidth: view.musicSlot
+                openHeight: view.musicSlot
+                gap: (Metrics.spacing.normal - equalizer.slack) * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence)
 
                 HoverHandler {
                     id: equalizerHover
@@ -596,8 +632,8 @@ Item {
             readonly property real openX: clockRow.x + (clockRow.width - width) / 2
             readonly property real openY: clockRow.y + timePart.y + timeLabel.implicitHeight * view.timeScale + dateLabel.implicitHeight + Metrics.spacing.small
 
-            x: restX + (openX - restX) * view.chipsAcross
-            y: restY + (openY - restY) * view.chipsDown
+            x: restX + (openX - restX) * view.openAcross
+            y: restY + (openY - restY) * view.openDown
             bar: view.bar
             shown: view.chipsShown && !view.osdInside
             notificationsShown: view.chipsShown && view.timeShown && !view.osdInside
@@ -605,7 +641,64 @@ Item {
             animated: view.animated
             interactive: view.interactive && clockFace.shown
             // Under the date, nothing before them to part them from.
-            lead: Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence) * (1 - view.chipsAcross)
+            lead: Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence) * (1 - view.openAcross)
+        }
+
+        // Under the sides, as wide as the open island's row: its ends are where the cover and
+        // the equalizer land. Always that wide, centred on the row: following the row as it
+        // widens, its words were laid out again at every frame.
+        IslandMusicLine {
+            id: musicLine
+
+            // How much of its room the island has made, as it opens and as a player comes.
+            readonly property real reveal: view.openDown * coverPart.arrival
+
+            // Its room is the strip the island grows by at its bottom edge, and it grows out
+            // of that strip's middle at the same rate, like the island's parts: placed where
+            // it rests once open, it hung out of the island, then over the sides.
+            x: clockRow.x + (clockRow.width - width) / 2
+            y: (view.exactHeight + clockFace.height) / 2 - reveal * (Metrics.spacing.normal + height / 2) - height / 2
+            width: 2 * view.sideWidth + view.openTimeWidth + 2 * Metrics.spacing.normal
+            height: Metrics.islandBlockHeight
+            scale: reveal
+            opacity: reveal * reveal
+            visible: opacity > 0
+            interactive: view.interactive && view.open && view.musicShown
+            onClicked: view.musicClicked()
+        }
+
+        // The cover and the equalizer, from their places in the row to the music line's ends,
+        // across and down with the island, like the chips. They come and go with their places.
+        // The line's ends are taken from the row's as it widens, the line being as wide as the
+        // row once open: taken from the line, they lay outside the island all through its
+        // opening, cut away, then stuck to its edge.
+        IslandCover {
+            id: cover
+
+            readonly property real restX: clockRow.x + coverPart.placeX + coverPart.presence * view.musicSlot / 2
+            readonly property real openX: clockRow.x + musicLine.inset + view.musicSlot / 2
+
+            x: restX + (openX - restX) * view.openAcross - width / 2
+            // Level with the equalizer: the two ends go down together.
+            y: equalizer.y
+            arrival: coverPart.arrival
+            animated: view.animated
+            lifted: view.musicLifted
+        }
+
+        IslandEqualizer {
+            id: equalizer
+
+            readonly property real restX: clockRow.x + equalizerPart.placeX + equalizerPart.presence * view.musicSlot / 2
+            readonly property real openX: clockRow.x + clockRow.width - musicLine.inset - view.musicSlot / 2
+            readonly property real restY: clockRow.y + clockRow.height / 2
+            readonly property real openY: musicLine.y + musicLine.height / 2
+
+            x: restX + (openX - restX) * view.openAcross - width / 2
+            y: restY + (openY - restY) * view.openDown - height / 2
+            arrival: equalizerPart.arrival
+            lifted: view.musicLifted
+            live: view.live
         }
 
     }

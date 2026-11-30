@@ -186,9 +186,9 @@ Item {
     // The bar's own cards, for the screen to watch.
     readonly property var ownCards: [workspaces.popup, monitor.popup, calendar, player]
 
-    // Down to the island at its tallest, open or showing an OSD, which overhangs the
-    // bar's strip.
-    implicitHeight: Metrics.barTop + Math.max(Metrics.islandOsdHeight, Metrics.islandOpenHeight)
+    // Down to the island at its tallest, open with the music's line or showing an OSD,
+    // which overhangs the bar's strip.
+    implicitHeight: Metrics.barTop + Math.max(Metrics.islandOsdHeight, Metrics.islandOpenHeight + Metrics.islandMusicHeight)
 
     Item {
         id: barContent

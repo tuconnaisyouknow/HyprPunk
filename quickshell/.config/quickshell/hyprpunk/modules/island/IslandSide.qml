@@ -3,7 +3,7 @@ import qs.theme
 
 // One side of the open island (IslandView): one block over another, a faint rule between
 // them. Both sides alike, so the time stays in the middle: your workspaces over the
-// wallpaper, the control center's icons over the machine's load.
+// wallpaper and its theme, the control center's icons over the machine's load.
 IslandPart {
     id: side
 

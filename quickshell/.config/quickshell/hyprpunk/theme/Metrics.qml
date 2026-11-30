@@ -40,8 +40,9 @@ Singleton {
     readonly property int islandOsdPadding: spacing.huge
     // The island alone opens under the pointer (IslandView.open): the time a little bigger
     // over the date, between two sides of two lines each (IslandSide), every line as tall
-    // as the inside of a pill.
+    // as the inside of a pill, and the music's line under them while a player runs.
     readonly property int islandOpenHeight: 2 * islandBlockHeight + 3 * spacing.normal
+    readonly property int islandMusicHeight: islandBlockHeight + spacing.normal
     readonly property int islandBlockHeight: pillHeight - 2 * spacing.small
     readonly property real cardRadius: pillHeight / 2
     // A button in a card (GlassButton): shorter than the bar's pills, so a card's

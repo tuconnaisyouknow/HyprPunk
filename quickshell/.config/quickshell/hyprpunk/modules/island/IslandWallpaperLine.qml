@@ -4,9 +4,9 @@ import qs.components
 import qs.services
 import qs.theme
 
-// The wallpaper and its theme, in the open island under your workspaces (IslandView): its
-// picture, its title over the theme's name and the colors the whole desktop takes from
-// it. A click opens the wallpaper picker.
+// The wallpaper, in the open island under your workspaces, its theme beside it
+// (IslandView): its picture, its title over the colors the whole desktop takes from it,
+// as the picker shows them. A click opens the wallpaper picker.
 IslandBlock {
     id: line
 
@@ -37,6 +37,7 @@ IslandBlock {
         x: line.slot + Metrics.spacing.normal
         y: (line.height - height) / 2
         width: line.width - x - Metrics.spacing.normal
+        spacing: Metrics.spacing.small
         visible: Wallpapers.current !== ""
 
         // Scrolls round when it's too long, while you see it.
@@ -50,40 +51,22 @@ IslandBlock {
             font.weight: Font.DemiBold
         }
 
-        // The theme, and the colors the whole desktop takes from the wallpaper, as the
-        // picker shows them. The surface would vanish on the island without its faint
-        // outline.
+        // The surface would vanish on the island without its faint outline.
         Row {
-            spacing: Metrics.spacing.normal
+            spacing: Metrics.spacing.small
 
-            Text {
-                id: themeName
+            Repeater {
+                model: line.entry?.colors ?? []
 
-                text: Wallpapers.theme.charAt(0).toUpperCase() + Wallpapers.theme.slice(1)
-                color: Colors.secondary
-                font.family: Metrics.font
-                font.pixelSize: Metrics.text.small
-                font.weight: Font.DemiBold
-            }
+                Rectangle {
+                    required property string modelData
 
-            Row {
-                anchors.verticalCenter: themeName.verticalCenter
-                spacing: Metrics.spacing.small
-
-                Repeater {
-                    model: line.entry?.colors ?? []
-
-                    Rectangle {
-                        required property string modelData
-
-                        width: 8
-                        height: 8
-                        radius: 4
-                        color: modelData
-                        border.width: 1
-                        border.color: Colors.alpha(Colors.secondary, 0.3)
-                    }
-
+                    width: 8
+                    height: 8
+                    radius: 4
+                    color: modelData
+                    border.width: 1
+                    border.color: Colors.alpha(Colors.secondary, 0.3)
                 }
 
             }

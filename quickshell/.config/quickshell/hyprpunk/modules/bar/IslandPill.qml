@@ -10,10 +10,10 @@ import qs.theme
 // equalizer, or an OSD that takes it over (IslandView). A click opens the calendar, the
 // player from the music's ends, or the screenshot or recording an OSD shows. Every card
 // of the island grows out of it (IslandFrame).
-// Alone in the bar, it opens under the pointer onto your workspaces, the wallpaper, the
-// control center's icons and the machine's load, whose blocks take the clicks then: the
-// time opens the calendar, the wallpaper its picker, the load the system monitor, the
-// icons the control center. The music's ends make way: its shortcut opens the player.
+// Alone in the bar, it opens under the pointer onto your workspaces, the wallpaper and its
+// theme, the control center's icons, the machine's load and what plays, whose blocks take
+// the clicks then: the time opens the calendar, the wallpaper and the theme their pickers,
+// the load the system monitor, the icons the control center, the music the player.
 // A change you only need to glance at (the workspace you go to, a switch you turn) opens
 // it at both ends for a moment.
 Pill {
@@ -63,7 +63,7 @@ Pill {
     // like one meanwhile.
     lights: !clockPill.bar.islandOnly
     // Open, a card's corners: round ends would cut into its sides' lines.
-    radius: height / 2 - view.openness * (height / 2 - Metrics.cardRadius)
+    radius: view.radius
     blurredAsCard: view.unfolded
     onCoveredChanged: held = covered && open
     onHoveredChanged: {
@@ -88,10 +88,9 @@ Pill {
     }
     // The view sizes the island, padding included.
     horizontalPadding: 0
+    // The view grows two pixels at a time each way, so the island never lands on a half
+    // pixel.
     implicitHeight: view.implicitHeight
-    // The view grows two pixels at a time, so centred on the bar the island never lands
-    // on a half pixel. Its height the same way.
-    Layout.preferredHeight: 2 * Math.round(implicitHeight / 2)
 
     // The screenshot or recording an OSD shows, in its viewer.
     function openShot() {
@@ -139,6 +138,7 @@ Pill {
         open: clockPill.open
         updatesShown: clockPill.bar.islandUpdates
         onTimeClicked: clockPill.calendar.togglePinned()
+        onMusicClicked: clockPill.player.togglePinned()
         onOsdClicked: clockPill.openShot()
         osdInside: clockPill.open && clockPill.bar.islandOsdShown
         // Not over an OSD or under a card, which have the island, nor while the lock has

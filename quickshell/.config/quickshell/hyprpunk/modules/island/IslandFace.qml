@@ -25,10 +25,12 @@ Item {
     // Coming or going.
     readonly property bool moving: swap.running
 
-    // Its exact middle, never rounded: the view's width alone steps by whole pixels, and a
-    // face snapped on its own would step back and forth against it.
+    // Its exact middle, never rounded: the view's size alone steps by whole pixels, and a
+    // face snapped on its own would step back and forth against it. The island hangs from
+    // its top, so its middle across is the rounded width's, but down it's the exact
+    // height's.
     x: (parent.width - width) / 2
-    anchors.verticalCenter: parent.verticalCenter
+    y: (parent.exactHeight - height) / 2
     width: contentWidth
     height: contentHeight
     visible: presence > 0
