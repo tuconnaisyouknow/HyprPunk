@@ -14,9 +14,12 @@ Singleton {
     id: players
 
     readonly property string busPrefix: "org.mpris.MediaPlayer2."
-    // The running players the settings let through.
+    // The running players the settings let through, once they hold something to play: a
+    // browser keeps its player on the bus, stopped and empty, long after a page made a
+    // sound.
     readonly property var sources: Mpris.players.values.filter((player) => {
-        return MusicSettings.sources.length === 0 || MusicSettings.sources.includes(sourceOf(player));
+        const empty = player.playbackState === MprisPlaybackState.Stopped && player.trackTitle === "";
+        return !empty && (MusicSettings.sources.length === 0 || MusicSettings.sources.includes(sourceOf(player)));
     })
     // The player picked by hand, by its bus name, "" to follow whatever plays. It holds
     // whenever that player runs, until you pick again.
