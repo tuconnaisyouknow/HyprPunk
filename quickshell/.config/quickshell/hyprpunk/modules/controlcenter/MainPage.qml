@@ -19,6 +19,7 @@ ControlPage {
     property var lifted: []
     readonly property var icons: ({
         "network": wifiTile.iconItem,
+        "bluetooth": bluetoothTile.iconItem,
         "caffeine": caffeineTile.iconItem,
         "volume": volumeSlider.iconItem
     })
@@ -117,8 +118,11 @@ ControlPage {
             }
 
             ControlTile {
+                id: bluetoothTile
+
                 Layout.fillWidth: true
-                icon: BluetoothStatus.enabled ? (BluetoothStatus.connected.length > 0 ? "bluetooth_connected" : "bluetooth") : "bluetooth_disabled"
+                iconLifted: page.lifted.includes("bluetooth")
+                icon: Icons.bluetooth(BluetoothStatus.enabled, BluetoothStatus.connected.length > 0)
                 title: "Bluetooth"
                 subtitle: page.bluetoothSubtitle()
                 name: BluetoothStatus.enabled && BluetoothStatus.connected.length === 1 ? BluetoothStatus.connected[0].deviceName : ""

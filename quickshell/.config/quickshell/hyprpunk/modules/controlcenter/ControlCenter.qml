@@ -40,7 +40,7 @@ Card {
     readonly property Item mainPage: stack !== null ? stack.pages["main"] ?? null : null
     // How far the carried icons have gone, settled before the shape bounces.
     readonly property real flight: Math.max(0, Math.min(1, unfold.heightProgress / 0.8))
-    readonly property var flights: [networkFlight, caffeineFlight, volumeFlight]
+    readonly property var flights: [networkFlight, bluetoothFlight, caffeineFlight, volumeFlight]
 
     // Which of the open island's icons it carries, noted as it opens and as it closes: those
     // shown there and on the main page alike. None on another page, where they aren't, or
@@ -426,6 +426,12 @@ Card {
         id: networkFlight
 
         name: "network"
+    }
+
+    CarriedIcon {
+        id: bluetoothFlight
+
+        name: "bluetooth"
     }
 
     CarriedIcon {

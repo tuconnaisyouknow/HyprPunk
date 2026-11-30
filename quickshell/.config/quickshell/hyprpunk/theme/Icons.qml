@@ -65,6 +65,11 @@ Singleton {
         return limit >= 100 ? "battery_android_full" : "battery_android_" + Math.max(0, Math.min(6, Math.round(limit * 7 / 100)));
     }
 
+    // Bluetooth off, on, or linked to a device.
+    function bluetooth(enabled, connected) {
+        return !enabled ? "bluetooth_disabled" : connected ? "bluetooth_connected" : "bluetooth";
+    }
+
     // A Bluetooth device by the icon name BlueZ gives it.
     function bluetoothDevice(icon) {
         if (icon.startsWith("audio-headset") || icon.startsWith("audio-headphones"))

@@ -9,8 +9,8 @@ import qs.state
 import qs.theme
 
 // What the control pill shows: a dot when a background app waits for you, network (a
-// spinner while it connects), caffeine, volume and battery. The bar and the lock screen
-// both use it.
+// spinner while it connects), Bluetooth, caffeine while it's on, volume and battery. The
+// bar and the lock screen both use it.
 RowLayout {
     id: status
 
@@ -23,6 +23,7 @@ RowLayout {
     property var lifted: []
     readonly property var icons: ({
         "network": networkLabel,
+        "bluetooth": bluetoothLabel,
         "caffeine": caffeineLabel,
         "volume": volumeLabel.iconItem
     })
@@ -159,6 +160,16 @@ RowLayout {
 
         }
 
+    }
+
+    // Off, on, or linked once a device is connected. Gone without an adapter.
+    Icon {
+        id: bluetoothLabel
+
+        size: Metrics.pill.label
+        visible: BluetoothStatus.adapter !== null
+        opacity: status.lifted.includes("bluetooth") ? 0 : 1
+        text: Icons.bluetooth(BluetoothStatus.enabled, BluetoothStatus.connected.length > 0)
     }
 
     // Caffeine on: the computer stays awake.
