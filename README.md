@@ -138,8 +138,9 @@ The applications themed and configured by these dotfiles.
 ## 🎨 Visual Identity
 
 HyprPunk comes in two themes, **neon** and **daydream**: the city never sleeps, but it dreams. Each has its own
-wallpapers, sorted into subthemes in `~/Pictures/Wallpapers/<theme>/<subtheme>/`, and the wallpaper you pick decides
-the whole look:
+wallpapers, sorted into subthemes in `~/Pictures/Wallpapers/<theme>/<subtheme>/` and shown in the order the theme's
+`order.conf` gives (the ones it doesn't name come after, alphabetically). Each theme starts on the wallpaper
+`defaults.conf` names, then remembers yours. The wallpaper you pick decides the whole look:
 
 - 🎨 Its own palette, picked by hand (`matugen/.config/matugen/palettes/`): the wallpaper's hues at HyprPunk's fixed
   lightnesses, so the desktop stays dark and readable. A deep red stays the wallpaper's red: its surfaces go darker

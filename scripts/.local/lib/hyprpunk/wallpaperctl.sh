@@ -2,14 +2,15 @@
 # Remembers the wallpaper and hands it to awww, which forgets it on every restart.
 # Wallpapers live in ~/Pictures/Wallpapers/<theme>/<subtheme>/, and the one you pick
 # decides the whole look: the theme, the colors, Brave's and the login screen. Each
-# theme remembers its last wallpaper.
+# theme remembers its last wallpaper, starts on the one defaults.conf names, and lists them
+# in the order its order.conf gives.
 #   wallpaperctl.sh apply          puts the saved one back, at once (login, new screen)
 #   wallpaperctl.sh set <image>    saves it and shows it with a transition (the shell's selector)
-#   wallpaperctl.sh theme <theme>  switches to the theme's last wallpaper, or its first one
+#   wallpaperctl.sh theme <theme>  switches to the theme's last wallpaper, or its default one
 #   wallpaperctl.sh themes         prints each theme, the wallpaper it would switch to and its thumbnail (the theme picker)
 #   wallpaperctl.sh list [theme]   prints each wallpaper's theme, then the wallpapers in order, their thumbnails and
 #                                  their palette's accent, secondary and surface (every theme's by default)
-#   wallpaperctl.sh reset          back to the current theme's first wallpaper
+#   wallpaperctl.sh reset          back to the current theme's default wallpaper
 #   wallpaperctl.sh login          gives the login screens the saved one's video and your desktop's look again
 #                                  (a new glass or regional format)
 #   wallpaperctl.sh ensure         gives the saved one's look again without showing it (the default one's the
@@ -22,6 +23,7 @@ STATE_DIR="$STATE_HOME/hyprpunk"
 STATE_FILE="$STATE_DIR/wallpaper.conf"
 LOCK_FILE="${STATE_FILE}.lock"
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+DEFAULTS="$WALLPAPER_DIR/defaults.conf"
 DEFAULT_THEME="neon"
 MATUGEN_DIR="$HOME/.config/matugen"
 PALETTES="$MATUGEN_DIR/palettes.conf"
@@ -191,11 +193,31 @@ with_themes() {
 }
 
 # Subthemes in their folders' order, then the wallpapers by name
+# A theme's wallpapers in the order its order.conf gives, one <subtheme>/<file> per line.
+# The ones it doesn't name come after, alphabetically, so a new one shows up at once.
 list_wallpapers() {
   validate_theme "$1"
+  local order="$WALLPAPER_DIR/$1/order.conf"
+  [[ -f "$order" ]] || order=/dev/null
   find -L "$WALLPAPER_DIR/$1" -mindepth 2 -maxdepth 2 -type f \
     \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) |
-    LC_ALL=C sort
+    LC_ALL=C sort |
+    awk -v dir="$WALLPAPER_DIR/$1/" -v order="$order" '
+      FILENAME == order {
+        sub(/[ \t\r]+$/, "")
+        if ($0 != "" && $0 !~ /^#/ && !($0 in rank)) rank[$0] = ++named
+        next
+      }
+      {
+        relative = substr($0, length(dir) + 1)
+        if (relative in rank) found[rank[relative]] = $0
+        else rest[++others] = $0
+      }
+      END {
+        for (i = 1; i <= named; i++) if (i in found) print found[i]
+        for (i = 1; i <= others; i++) print rest[i]
+      }
+    ' "$order" -
 }
 
 # Every theme's wallpapers, the themes in their own order
@@ -203,24 +225,31 @@ every_wallpaper() {
   list_themes | cut -f1 | while IFS= read -r theme; do list_wallpapers "$theme"; done
 }
 
-first_wallpaper() {
-  local first
-  first="$(list_wallpapers "$1" | head -n 1)"
-  [[ -n "$first" ]] || {
+# The theme's wallpaper before you've picked one there: the one defaults.conf names,
+# its first one when it names none that exists
+default_wallpaper() {
+  local default
+  default="$(conf_value "$DEFAULTS" "$1")"
+  if [[ -n "$default" ]] && validate_wallpaper "$WALLPAPER_DIR/$1/$default" 2>/dev/null; then
+    printf '%s\n' "$WALLPAPER_DIR/$1/$default"
+    return 0
+  fi
+  default="$(list_wallpapers "$1" | head -n 1)"
+  [[ -n "$default" ]] || {
     echo "No wallpaper in theme: $1" >&2
     return 1
   }
-  printf '%s\n' "$first"
+  printf '%s\n' "$default"
 }
 
-# The theme's last wallpaper while it still exists, its first one otherwise
+# The theme's last wallpaper while it still exists, its default one otherwise
 theme_wallpaper() {
   local last
   last="$(read_key "$1")"
   if [[ -n "$last" ]] && validate_wallpaper "$last" 2>/dev/null && [[ "$(theme_of "$last")" == "$1" ]]; then
     printf '%s\n' "$last"
   else
-    first_wallpaper "$1"
+    default_wallpaper "$1"
   fi
 }
 
@@ -394,7 +423,7 @@ list:2)
   ;;
 reset:1)
   acquire_lock
-  switch_to "$(first_wallpaper "$(theme_of "$(saved_wallpaper)")")" "${TRANSITION[@]}"
+  switch_to "$(default_wallpaper "$(theme_of "$(saved_wallpaper)")")" "${TRANSITION[@]}"
   ;;
 login:1)
   acquire_lock
