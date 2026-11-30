@@ -107,14 +107,19 @@ in that surface (a card's preview, its pinned state, the page shown).
   blurs the whole of a window that asks for blur, again at every frame something moves
   behind it. So the pills' blur belongs to a second window of the bar's size that draws
   nothing (a glass on the desktop puts a `BlurShape` in itself), and the shell's window
-  only asks for its open cards' (`Card.cardRect`). Both on the glass's own pixels
-  (`RoundedRegion`): Qt's rounded regions miss its edge. Never a blur rule on a full-screen
-  layer: it cost a third of the graphics card all through a wallpaper's transition.
+  only asks for its open cards' (`Card.cardRect`). Both on the glass's own pixels. The
+  cards' boxes are enough: Hyprland only blurs where the shell draws (`ignore_alpha`).
+  The blur window draws nothing, so the pills' corners are laid out in their region a
+  row of pixels at a time (`RoundedRegion`): Qt's rounded regions miss the edge. Each row
+  costs Hyprland a blur of its own: a card rounded that way opened at half the rate.
+  Never a blur rule on a full-screen layer: it cost a third of the graphics card all through a wallpaper's transition.
 - **What's closed costs nothing, and opens without a stall.** A card's content is built
   off the critical path: by an asynchronous `Loader` once the bar has its first values.
   Then it's kept. While closed, its content is `visible: false`, holds no `ServiceRef`,
   and nothing in it animates, recomputes a list or keeps a live `ShaderEffectSource` or
-  layer.
+  layer. Nor does it follow the island: a closed card has no place to open to
+  (`IslandFrame.openRect`), and only the cards out have a shape to cut or blur
+  (`coveringCards`).
 - **A surface is a view.** It binds to services and state, and holds only presentation
   state of its own: the selected entry, the scroll, the page.
 

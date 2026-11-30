@@ -86,6 +86,7 @@ Scope {
             RoundedRegion {
                 required property var modelData
 
+                host: glass.contentItem
                 box: modelData.place
                 cornerRadius: modelData.placeRadius
             }
@@ -98,15 +99,22 @@ Scope {
         id: window
 
         readonly property var cards: bar.ownCards.concat([controlCenter, sessionMenu, wallpaperPicker, themePicker, appLauncher, clipboardPanel, emojiPanel, keybindingsPanel, configPanel, screenshotMenu, polkitPrompt, fileChooserPanel, screenSharePanel, notifications, airPodsCard, islandFrame])
-        readonly property bool cardOut: cards.some((card) => {
+        // The cards out, from the moment they open until folded back: only they have a
+        // shape to cut out of the bar and to blur behind. Listing the closed ones too, each
+        // followed the island's shape as it moved, at every frame of its opening.
+        readonly property var coveringCards: cards.filter((card) => {
             return card.covering;
         })
+        readonly property bool cardOut: coveringCards.length > 0
 
         screen: shell.screen
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.namespace: "hyprpunk-shell"
-        // Blur behind the open cards only (the blur window has the pills').
+        // Blur behind the open cards only (the blur window has the pills'). Their boxes are
+        // enough: Hyprland only blurs where the glass is drawn (ignore_alpha), its round
+        // corners as drawn. Rounded here too, a row of pixels at a time, it blurred again
+        // for every row, a hundred times a frame, and the island opened at half the rate.
         BackgroundEffect.blurRegion: cardBlur
         // On demand rather than exclusive: the focus grab already hands it the keyboard
         // while a card that closes on a click outside is open, and with both, Hyprland
@@ -189,12 +197,11 @@ Scope {
             height: bar.height
 
             Repeater {
-                model: window.cards
+                model: window.coveringCards
 
                 Rectangle {
                     required property var modelData
 
-                    visible: modelData.covering
                     x: modelData.cardRect.x
                     y: modelData.cardRect.y
                     width: modelData.cardRect.width
@@ -428,27 +435,31 @@ Scope {
         Region {
             id: cardBlur
 
-            regions: [openIslandBlur].concat(cardBlurShapes.instances)
+            regions: (bar.islandItem.blurredAsCard ? [openIslandBlur] : []).concat(cardBlurShapes.instances)
         }
 
         // The island open, or on its way, blurred like a card (Pill.blurredAsCard).
-        RoundedRegion {
+        Region {
             id: openIslandBlur
 
-            box: bar.islandItem.blurredAsCard ? Qt.rect(bar.width / 2 + bar.islandPill.centerOffset - bar.islandPill.width / 2, bar.islandPill.top, bar.islandPill.width, bar.islandPill.height) : Qt.rect(0, 0, 0, 0)
-            cornerRadius: bar.islandPill.radius
+            x: bar.width / 2 + bar.islandPill.centerOffset - bar.islandPill.width / 2
+            y: bar.islandPill.top
+            width: bar.islandPill.width
+            height: bar.islandPill.height
         }
 
         Variants {
             id: cardBlurShapes
 
-            model: window.cards
+            model: window.coveringCards
 
-            RoundedRegion {
+            Region {
                 required property var modelData
 
-                box: modelData.covering ? modelData.cardRect : Qt.rect(0, 0, 0, 0)
-                cornerRadius: modelData.cardRadius
+                x: modelData.cardRect.x
+                y: modelData.cardRect.y
+                width: modelData.cardRect.width
+                height: modelData.cardRect.height
             }
 
         }

@@ -94,8 +94,12 @@ Card {
         return Qt.rect(middle - width / 2, top, width, height);
     }
 
-    // Where a card stands once open, around the island's middle.
+    // Where a card stands once open, around the island's middle. A closed card has no
+    // place, or every one would follow the island at each step of its opening.
     function openRect(card) {
+        if (!card.opened)
+            return Qt.rect(0, 0, 0, 0);
+
         return Qt.rect(width / 2 + island.centerOffset - card.cardWidth / 2, island.top, card.cardWidth, card.cardHeight);
     }
 
