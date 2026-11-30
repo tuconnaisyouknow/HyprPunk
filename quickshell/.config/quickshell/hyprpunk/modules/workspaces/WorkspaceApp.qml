@@ -92,42 +92,58 @@ Item {
         }
 
         AppGlyph {
+            id: incoming
+
             y: passage.margin + passage.height * (1 - app.progress) * app.way
             source: app.current
         }
 
     }
 
-    // Measures the icon's margins once per icon, drawn out of sight at its size: the first
-    // and last columns with anything in them.
+    // Measures the icon's margins once per icon, from a grab of the glyph drawing it: the
+    // first and last columns with anything in them. Never loaded here by its own name: a
+    // Canvas loads on another thread, and Qt's icon lookup, shared with the GUI thread,
+    // breaks there, leaving icons blank across the shell or crashing it.
     Canvas {
         id: inkProbe
 
         readonly property string icon: app.current
+        // The last grab, kept alive while it's read.
+        property var grab: null
 
         function measure() {
             if (icon === "") {
                 app.inkLeft = 0;
                 app.inkRight = 0;
-            } else if (isImageLoaded(icon)) {
-                requestPaint();
-            } else {
-                loadImage(icon);
+                return ;
             }
+            const wanted = icon;
+            // Taken as the glyph next draws, so it already shows the new icon
+            incoming.image.grabToImage((result) => {
+                if (wanted !== icon)
+                    return ;
+
+                if (grab !== null)
+                    unloadImage(grab.url);
+
+                grab = result;
+                // Already in memory: it loads at once, with no thread
+                loadImage(result.url);
+                requestPaint();
+            });
         }
 
         width: app.width
         height: app.height
         opacity: 0
         onIconChanged: measure()
-        onImageLoaded: measure()
         onPaint: {
-            if (icon === "" || !isImageLoaded(icon))
+            if (grab === null || !isImageLoaded(grab.url))
                 return ;
 
             const context = getContext("2d");
             context.clearRect(0, 0, width, height);
-            context.drawImage(icon, 0, 0, width, height);
+            context.drawImage(grab.url, 0, 0, width, height);
             const pixels = context.getImageData(0, 0, width, height).data;
             let first = width;
             let last = -1;
@@ -158,11 +174,14 @@ Item {
     // An app's icon, or the outline of an empty desktop, off like anything unavailable.
     component AppGlyph: Item {
         property string source
+        readonly property alias image: picture
 
         width: app.width
         height: app.height
 
         IconImage {
+            id: picture
+
             anchors.fill: parent
             visible: parent.source !== ""
             source: parent.source
