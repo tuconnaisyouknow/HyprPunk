@@ -8,15 +8,12 @@ import Quickshell
 Singleton {
     // Icons that change into one another, by family: Icon goes from one to the other
     // (IconMorph) rather than swapping.
-    // Icons drawn filled whatever their state: outlined, Material's full charging battery
-    // is an empty one.
-    readonly property var solid: ["battery_charging_full"]
     readonly property var family: {
         const families = {
             "volume": ["volume_up", "volume_down", "volume_mute", "volume_off"],
             "brightness": ["brightness_low", "brightness_medium", "brightness_high"],
             "wifi": ["signal_wifi_0_bar", "network_wifi_1_bar", "network_wifi_2_bar", "network_wifi_3_bar", "signal_wifi_4_bar", "network_wifi_1_bar_locked", "network_wifi_2_bar_locked", "network_wifi_3_bar_locked", "signal_wifi_4_bar_lock", "signal_wifi_off"],
-            "battery": ["battery_0_bar", "battery_1_bar", "battery_2_bar", "battery_3_bar", "battery_4_bar", "battery_5_bar", "battery_6_bar", "battery_full", "battery_charging_20", "battery_charging_30", "battery_charging_50", "battery_charging_60", "battery_charging_80", "battery_charging_90", "battery_charging_full"],
+            "battery": ["battery_android_0", "battery_android_1", "battery_android_2", "battery_android_3", "battery_android_4", "battery_android_5", "battery_android_6", "battery_android_full", "battery_android_bolt"],
             "play": ["play_arrow", "pause"],
             "shuffle": ["shuffle", "shuffle_on"],
             "repeat": ["repeat", "repeat_on", "repeat_one", "repeat_one_on"]
@@ -53,15 +50,19 @@ Singleton {
         return icons[Math.max(0, Math.min(icons.length - 1, Math.floor(strength * icons.length)))];
     }
 
-    // charge from 0 to 1. Plugged in, the battery gets the charging bolt.
+    // charge from 0 to 1. Plugged in, the battery is its charging bolt: Material draws no
+    // level with it, and the percent beside it says how far it is.
     function battery(charge, onBattery) {
-        const icons = onBattery ? ["battery_0_bar", "battery_1_bar", "battery_2_bar", "battery_3_bar", "battery_4_bar", "battery_5_bar", "battery_6_bar", "battery_full"] : ["battery_charging_20", "battery_charging_30", "battery_charging_50", "battery_charging_60", "battery_charging_80", "battery_charging_90", "battery_charging_full"];
+        if (!onBattery)
+            return "battery_android_bolt";
+
+        const icons = ["battery_android_0", "battery_android_1", "battery_android_2", "battery_android_3", "battery_android_4", "battery_android_5", "battery_android_6", "battery_android_full"];
         return icons[Math.min(icons.length - 1, Math.floor(Math.max(0, Math.min(1, charge)) * icons.length))];
     }
 
     // A battery filled up to the charge limit in %, full without one.
     function chargeLimit(limit) {
-        return limit >= 100 ? "battery_full" : "battery_" + Math.max(0, Math.min(6, Math.round(limit * 7 / 100))) + "_bar";
+        return limit >= 100 ? "battery_android_full" : "battery_android_" + Math.max(0, Math.min(6, Math.round(limit * 7 / 100)));
     }
 
     // A Bluetooth device by the icon name BlueZ gives it.

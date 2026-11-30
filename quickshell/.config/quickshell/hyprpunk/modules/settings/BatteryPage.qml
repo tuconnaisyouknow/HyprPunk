@@ -84,7 +84,7 @@ SettingsPage {
 
     SettingRow {
         Layout.fillWidth: true
-        icon: "battery_2_bar"
+        icon: "battery_android_2"
         title: "Low battery"
         description: "The island warns you, and the battery turns red in the bar."
 
@@ -104,7 +104,7 @@ SettingsPage {
 
     SettingRow {
         Layout.fillWidth: true
-        icon: "battery_alert"
+        icon: "battery_android_alert"
         title: "Critical battery"
         description: "The warning stays in the island until you plug it in."
 

@@ -32,8 +32,8 @@ Item {
     readonly property string kind: Icons.family[from] ?? ""
     readonly property bool sliding: kind === "volume" && from !== "volume_off" && to !== "volume_off"
 
-    // The batteries from emptiest to fullest, unplugged then charging.
-    readonly property var batteryCharge: ["battery_0_bar", "battery_1_bar", "battery_2_bar", "battery_3_bar", "battery_4_bar", "battery_5_bar", "battery_6_bar", "battery_full", "battery_charging_20", "battery_charging_30", "battery_charging_50", "battery_charging_60", "battery_charging_80", "battery_charging_90", "battery_charging_full"]
+    // The batteries from emptiest to fullest.
+    readonly property var batteryCharge: ["battery_android_0", "battery_android_1", "battery_android_2", "battery_android_3", "battery_android_4", "battery_android_5", "battery_android_6", "battery_android_full"]
     // Where a Wi-Fi's fill spreads from.
     readonly property point wifiTip: Qt.point(480, 790)
     // A volume icon is its speaker and, past the speaker's mouth, its waves. Material
@@ -144,20 +144,20 @@ Item {
             return slash(134, 1214);
 
         if (kind === "battery") {
-            if (from.includes("charging") !== to.includes("charging"))
-                return around(Qt.point(680, 720), 690);
+            if (from.includes("bolt") !== to.includes("bolt"))
+                return around(Qt.point(760, 480), 760);
 
-            // A line sweeping the whole battery up as the charge rises, or down as it
+            // A line sweeping the whole battery right as the charge rises, or left as it
             // falls: each charge draws its body a touch differently, so all of it changes,
             // and the charge moves as the line goes through it.
             const rising = batteryCharge.indexOf(to) > batteryCharge.indexOf(from);
-            const bottom = -920 - pixel();
-            const top = -40 + pixel();
+            const left = 40 - pixel();
+            const right = 920 + pixel();
             return {
                 "circular": false,
-                "origin": Qt.point(0, -1),
-                "from": rising ? bottom : top,
-                "to": rising ? top : bottom
+                "origin": Qt.point(1, 0),
+                "from": rising ? left : right,
+                "to": rising ? right : left
             };
         }
         if (kind === "wifi") {
@@ -212,7 +212,7 @@ Item {
         font.pixelSize: morph.glyph.font.pixelSize
         font.hintingPreference: morph.glyph.font.hintingPreference
         font.variableAxes: Object.assign({}, morph.glyph.font.variableAxes, {
-            "FILL": Icons.solid.includes(icon) ? 1 : morph.fill
+            "FILL": morph.fill
         })
         renderType: morph.glyph.renderType
         style: morph.glyph.style

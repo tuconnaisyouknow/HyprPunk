@@ -83,7 +83,7 @@ SettingsPage {
             "label": "Plugged in"
         }, {
             "value": "battery",
-            "icon": "battery_full",
+            "icon": "battery_android_full",
             "label": "On battery"
         }]
         value: page.source

@@ -73,11 +73,9 @@ Item {
             font.pixelSize: Math.round(icon.size * 24 / 20) * icon.sharpness
             // Each fill is a font of its own that Qt rasterizes and keeps: in tenths, the fill
             // stays smooth and the fonts few. The grade stays the font's own: off it, a filled
-            // icon's patch no longer covers the hollow it fills, and leaves a sliver open. The
-            // few icons Material only draws as meant once filled always are: that's their
-            // drawing, not a state.
+            // icon's patch no longer covers the hollow it fills, and leaves a sliver open.
             font.variableAxes: ({
-                "FILL": Icons.solid.includes(text) ? 1 : Math.round(icon.fill * 10) / 10,
+                "FILL": Math.round(icon.fill * 10) / 10,
                 "opsz": Math.max(20, Math.min(48, icon.size * 24 / 20)),
                 "wght": 400
             })

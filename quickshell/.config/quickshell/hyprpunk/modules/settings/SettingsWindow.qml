@@ -46,7 +46,7 @@ Scope {
     }, {
         "name": "battery",
         "page": "BatteryPage.qml",
-        "icon": "battery_full",
+        "icon": "battery_android_full",
         "label": "Battery and power"
     }, {
         "name": "power",
