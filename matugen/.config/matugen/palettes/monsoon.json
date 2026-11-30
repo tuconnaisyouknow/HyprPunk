@@ -1,0 +1,149 @@
+{
+  "colors": {
+    "primary": {
+      "default": {
+        "color": "#4577ff"
+      }
+    },
+    "on_primary": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "secondary": {
+      "default": {
+        "color": "#fa6487"
+      }
+    },
+    "on_surface": {
+      "default": {
+        "color": "#a7c2ff"
+      }
+    },
+    "primary_dark": {
+      "default": {
+        "color": "#010316"
+      }
+    },
+    "surface_container_lowest": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "surface_container_low": {
+      "default": {
+        "color": "#00061c"
+      }
+    },
+    "surface": {
+      "default": {
+        "color": "#000822"
+      }
+    },
+    "surface_container": {
+      "default": {
+        "color": "#001236"
+      }
+    },
+    "surface_container_high": {
+      "default": {
+        "color": "#051e43"
+      }
+    },
+    "surface_container_highest": {
+      "default": {
+        "color": "#0e2952"
+      }
+    },
+    "shadow": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "on_error": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "on_green": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "on_yellow": {
+      "default": {
+        "color": "#000315"
+      }
+    },
+    "overlay0": {
+      "default": {
+        "color": "#3b70c1"
+      }
+    },
+    "overlay1": {
+      "default": {
+        "color": "#4a84dc"
+      }
+    },
+    "overlay2": {
+      "default": {
+        "color": "#5e9af5"
+      }
+    },
+    "subtext0": {
+      "default": {
+        "color": "#7bafff"
+      }
+    },
+    "subtext1": {
+      "default": {
+        "color": "#9fc5ff"
+      }
+    },
+    "text": {
+      "default": {
+        "color": "#c0d9ff"
+      }
+    },
+    "tone_red": {
+      "default": {
+        "color": "#f19660"
+      }
+    },
+    "tone_orange": {
+      "default": {
+        "color": "#e2c176"
+      }
+    },
+    "tone_yellow": {
+      "default": {
+        "color": "#e6e9b3"
+      }
+    },
+    "tone_green": {
+      "default": {
+        "color": "#99e5ad"
+      }
+    },
+    "tone_teal": {
+      "default": {
+        "color": "#95e2d3"
+      }
+    },
+    "tone_cyan": {
+      "default": {
+        "color": "#88dee3"
+      }
+    },
+    "tone_blue": {
+      "default": {
+        "color": "#67bef1"
+      }
+    },
+    "tone_pink": {
+      "default": {
+        "color": "#f8c1e3"
+      }
+    }
+  }
+}

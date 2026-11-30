@@ -2,147 +2,147 @@
   "colors": {
     "primary": {
       "default": {
-        "color": "#aec47e"
+        "color": "#00cc08"
       }
     },
     "on_primary": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "secondary": {
       "default": {
-        "color": "#a1c6f7"
+        "color": "#d548ff"
       }
     },
     "on_surface": {
       "default": {
-        "color": "#b8cd8b"
+        "color": "#a1d39c"
       }
     },
     "primary_dark": {
       "default": {
-        "color": "#0f1500"
+        "color": "#000f00"
       }
     },
     "surface_container_lowest": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "surface_container_low": {
       "default": {
-        "color": "#002010"
+        "color": "#000f2a"
       }
     },
     "surface": {
       "default": {
-        "color": "#002815"
+        "color": "#001333"
       }
     },
     "surface_container": {
       "default": {
-        "color": "#003f25"
+        "color": "#00224e"
       }
     },
     "surface_container_high": {
       "default": {
-        "color": "#005735"
+        "color": "#073266"
       }
     },
     "surface_container_highest": {
       "default": {
-        "color": "#006f44"
+        "color": "#15427b"
       }
     },
     "shadow": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "on_error": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "on_green": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "on_yellow": {
       "default": {
-        "color": "#00180b"
+        "color": "#000920"
       }
     },
     "overlay0": {
       "default": {
-        "color": "#008754"
+        "color": "#3671c0"
       }
     },
     "overlay1": {
       "default": {
-        "color": "#009f64"
+        "color": "#4586dc"
       }
     },
     "overlay2": {
       "default": {
-        "color": "#26b576"
+        "color": "#599bf5"
       }
     },
     "subtext0": {
       "default": {
-        "color": "#36cc87"
+        "color": "#77b0ff"
       }
     },
     "subtext1": {
       "default": {
-        "color": "#4fe29b"
+        "color": "#9cc6ff"
       }
     },
     "text": {
       "default": {
-        "color": "#5cf8ac"
+        "color": "#bed9ff"
       }
     },
     "tone_red": {
       "default": {
-        "color": "#f68b9b"
+        "color": "#f78c92"
       }
     },
     "tone_orange": {
       "default": {
-        "color": "#fcb18c"
+        "color": "#fab387"
       }
     },
     "tone_yellow": {
       "default": {
-        "color": "#ffdeb7"
+        "color": "#ffdfb0"
       }
     },
     "tone_green": {
       "default": {
-        "color": "#8ae7ba"
+        "color": "#83e7c2"
       }
     },
     "tone_teal": {
       "default": {
-        "color": "#91e2dd"
+        "color": "#90e1e2"
       }
     },
     "tone_cyan": {
       "default": {
-        "color": "#89dceb"
+        "color": "#8bdbf0"
       }
     },
     "tone_blue": {
       "default": {
-        "color": "#baa4f2"
+        "color": "#7eb7f8"
       }
     },
     "tone_pink": {
       "default": {
-        "color": "#fcc0d9"
+        "color": "#fec0d4"
       }
     }
   }
