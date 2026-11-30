@@ -101,8 +101,8 @@ SettingsPage {
                             IconImage {
                                 anchors.fill: parent
                                 visible: row.iconPath !== ""
+                                // Theme icons load on the GUI thread: Qt's icon lookup isn't thread-safe
                                 source: row.iconPath
-                                asynchronous: true
                                 opacity: app.hidden ? 0.5 : 1
                             }
 

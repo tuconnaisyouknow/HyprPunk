@@ -296,7 +296,7 @@ SearchPanel {
                     IconImage {
                         visible: !row.isMenu
                         implicitSize: parent.width
-                        asynchronous: true
+                        // Theme icons load on the GUI thread: Qt's icon lookup isn't thread-safe
                         source: row.isMenu ? "" : Quickshell.iconPath(row.modelData.icon, "application-x-executable")
                     }
 
@@ -443,7 +443,7 @@ SearchPanel {
                     anchors.leftMargin: Metrics.spacing.huge
                     anchors.verticalCenter: parent.verticalCenter
                     implicitSize: 28
-                    asynchronous: true
+                    // Theme icons load on the GUI thread: Qt's icon lookup isn't thread-safe
                     source: Quickshell.iconPath(actionRow.modelData.icon || launcher.actionsEntry.icon, "application-x-executable")
                 }
 
