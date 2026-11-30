@@ -248,9 +248,10 @@ Item {
             }
 
             // A glance's first end: the workspace's number, on the side where your workspaces
-            // are, or the switch's icon. Both ends share one block, wide enough for anything
-            // the glance can draw (any number and any app, any icon and on or off), so a run
-            // of switches leaves the island as it is and the time in the middle.
+            // are, or the switch's icon. Each end keeps one block, wide enough for anything it
+            // can draw (any number or any app, any icon or on and off), so a run of switches
+            // leaves the island as it is. The ends needn't match: the time sits off the
+            // middle by half their difference, the same every time.
             // What's in them rolls to the next only if it changes while they're out.
             IslandPart {
                 id: glanceStartPart
@@ -260,14 +261,9 @@ Item {
                 shown: view.glanceShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * coverPart.presence
-                // A workspace's block: the widest number it can write ("10/10", the
-                // switcher's last), or an app icon's whole size, rounded up to an even width.
-                readonly property real workspaceWidth: 2 * Math.ceil(Math.max(workspaceNumber.inkOf(widestNumberInk, widestTotalInk), Metrics.pill.appIcon) / 2)
-                // A switch's block: its chip, already as wide as its widest word, or the
-                // icon's whole size.
-                readonly property real switchWidth: Math.max(switchState.width, 2 * Math.ceil(switchIcon.size / 2))
-
-                openWidth: workspace ? workspaceWidth : switchWidth
+                // The widest number it can write ("10/10", the switcher's last), rounded up
+                // to an even width, or the icon's whole size.
+                openWidth: workspace ? 2 * Math.ceil(workspaceNumber.inkOf(widestNumberInk, widestTotalInk) / 2) : 2 * Math.ceil(switchIcon.size / 2)
                 openHeight: workspace ? workspaceNumber.implicitHeight : switchIcon.implicitHeight
 
                 // Its number, rolling the way you go, out of the last one with a dot.
@@ -567,8 +563,8 @@ Item {
                 shown: view.glanceShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence)
-                // The same block as the other end.
-                openWidth: glanceStartPart.openWidth
+                // The app icon's whole size, or the chip.
+                openWidth: workspace ? workspaceApp.implicitWidth : switchState.width
                 openHeight: workspace ? workspaceApp.implicitHeight : switchState.height
 
                 WorkspaceApp {
@@ -586,7 +582,6 @@ Item {
                     id: switchState
 
                     // As wide for on as for off, so the word changes and the chip doesn't.
-                    x: Math.round((parent.width - width) / 2)
                     visible: !glanceEndPart.workspace
                     width: 2 * Math.ceil(Math.max(onInk.advanceWidth, offInk.advanceWidth) / 2) + 2 * Metrics.spacing.large
                     height: Metrics.pill.chipHeight
