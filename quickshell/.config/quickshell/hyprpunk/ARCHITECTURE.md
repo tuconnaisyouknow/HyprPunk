@@ -105,7 +105,7 @@ in that surface (a card's preview, its pinned state, the page shown).
   in its old box for a frame.
 - **Blur is asked for shape by shape, by a window no bigger than it needs.** Hyprland
   blurs the whole of a window that asks for blur, again at every frame something moves
-  behind it. So the pills' blur belongs to a second window of the bar's size that draws
+  behind it. So the pills' blur belongs to a second window, the bar's band, that draws
   nothing (a glass on the desktop puts a `BlurShape` in itself), and the shell's window
   only asks for its open cards' (`Card.cardRect`). Both on the glass's own pixels. The
   cards' boxes are enough: Hyprland only blurs where the shell draws (`ignore_alpha`).

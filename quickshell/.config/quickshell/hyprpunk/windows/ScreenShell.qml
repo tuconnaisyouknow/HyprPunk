@@ -50,15 +50,16 @@ Scope {
     // The blur behind the pills. Hyprland blurs the whole of a window that asks for
     // blur, again at each frame something moves behind it: asked for by the shell's
     // window, every screen was blurred whole all through a new wallpaper's transition,
-    // more than the graphics card could draw in time. So a window of the bar's size asks
-    // for the pills' blur and draws nothing, under the shell's window, which only asks
-    // for its open cards'.
+    // more than the graphics card could draw in time. So a window as tall as the bar's
+    // band asks for the pills' blur and draws nothing, under the shell's window, which only
+    // asks for its open cards' and the open island's: the room the island opens into
+    // isn't the pills', and Hyprland blurred it all the same.
     PanelWindow {
         id: glass
 
         screen: shell.screen
         color: "transparent"
-        implicitHeight: bar.height
+        implicitHeight: Metrics.barHeight + Metrics.barMargin
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.namespace: "hyprpunk-glass"
         BackgroundEffect.blurRegion: pillBlur
