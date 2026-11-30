@@ -248,9 +248,9 @@ Item {
             }
 
             // A glance's first end: the workspace's number, on the side where your workspaces
-            // are, or the switch's icon. A workspace's ends share one block, wide enough for
-            // any number and any app, so switching again and again leaves the island as it is
-            // and the time in the middle. A switch's ends are as wide as what they draw.
+            // are, or the switch's icon. Both ends share one block, wide enough for anything
+            // the glance can draw (any number and any app, any icon and on or off), so a run
+            // of switches leaves the island as it is and the time in the middle.
             // What's in them rolls to the next only if it changes while they're out.
             IslandPart {
                 id: glanceStartPart
@@ -260,13 +260,14 @@ Item {
                 shown: view.glanceShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * coverPart.presence
-                // The workspace's block: the widest number it can write ("10/10", the
+                // A workspace's block: the widest number it can write ("10/10", the
                 // switcher's last), or an app icon's whole size, rounded up to an even width.
                 readonly property real workspaceWidth: 2 * Math.ceil(Math.max(workspaceNumber.inkOf(widestNumberInk, widestTotalInk), Metrics.pill.appIcon) / 2)
+                // A switch's block: its chip, already as wide as its widest word, or the
+                // icon's whole size.
+                readonly property real switchWidth: Math.max(switchState.width, 2 * Math.ceil(switchIcon.size / 2))
 
-                // A switch's place is its icon, as wide as its size, rounded to the nearest
-                // even width: rounding up would leave up to a pixel more on each side.
-                openWidth: workspace ? workspaceWidth : 2 * Math.round(switchIcon.size / 2)
+                openWidth: workspace ? workspaceWidth : switchWidth
                 openHeight: workspace ? workspaceNumber.implicitHeight : switchIcon.implicitHeight
 
                 // Its number, rolling the way you go, out of the last one with a dot.
@@ -566,8 +567,8 @@ Item {
                 shown: view.glanceShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence)
-                // The workspace's block, the same as the number's, or the state's chip.
-                openWidth: workspace ? glanceStartPart.workspaceWidth : switchState.width
+                // The same block as the other end.
+                openWidth: glanceStartPart.openWidth
                 openHeight: workspace ? workspaceApp.implicitHeight : switchState.height
 
                 WorkspaceApp {
@@ -584,8 +585,10 @@ Item {
                 Rectangle {
                     id: switchState
 
+                    // As wide for on as for off, so the word changes and the chip doesn't.
+                    x: Math.round((parent.width - width) / 2)
                     visible: !glanceEndPart.workspace
-                    width: 2 * Math.ceil(switchWord.implicitWidth / 2) + 2 * Metrics.spacing.large
+                    width: 2 * Math.ceil(Math.max(onInk.advanceWidth, offInk.advanceWidth) / 2) + 2 * Metrics.spacing.large
                     height: Metrics.pill.chipHeight
                     radius: height / 2
                     color: Colors.alpha(Colors.secondary, view.glance.enabled ? 0 : 0.16)
@@ -605,6 +608,20 @@ Item {
                         ink: view.glance.enabled ? Colors.over(Colors.primary) : Colors.secondary
                         font.pixelSize: Metrics.pill.chipLabel
                         font.weight: Font.Bold
+                    }
+
+                    TextMetrics {
+                        id: onInk
+
+                        font: switchWord.font
+                        text: "On"
+                    }
+
+                    TextMetrics {
+                        id: offInk
+
+                        font: switchWord.font
+                        text: "Off"
                     }
 
                 }
