@@ -14,6 +14,9 @@ IslandBlock {
     readonly property real inset: (height - slot) / 2
     property string title: ""
     property string artist: ""
+    // How much its words are there: they make way for a change in the open island
+    // (IslandView), the cover and the equalizer staying at the ends.
+    property real words: 1
 
     // The last track stays while the line closes after the player quits.
     Binding on title {
@@ -32,6 +35,9 @@ IslandBlock {
         x: line.inset + line.slot + Metrics.spacing.normal
         y: (line.height - height) / 2
         width: line.width - 2 * x
+        scale: line.words
+        opacity: line.words * line.words
+        visible: opacity > 0
 
         // Scrolls round when it's too long, while you see it.
         MarqueeText {

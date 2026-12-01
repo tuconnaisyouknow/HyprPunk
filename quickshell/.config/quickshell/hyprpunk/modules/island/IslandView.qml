@@ -14,12 +14,14 @@ import qs.theme
 // (IslandSide). On its left your workspaces over the wallpaper and its theme, on its right
 // the control center's icons over the machine's load, and across the bottom what plays,
 // while a player runs: the music's cover and equalizer glide down from the round ends to
-// its ends. The chips move under the date, and an OSD takes the time's place there rather
-// than closing it.
+// its ends. The chips move under the date.
 // A change you only need to glance at opens it at both ends for a moment, around the time
 // (glance): the workspace you go to, its number on the left and its app on the right, or a
 // switch you turn (the microphone, Caps Lock...), its icon on the left and on or off on
 // the right.
+// Open, the island stays whole for a change: an OSD or a glance shows in the band across
+// its bottom, between the music's cover and equalizer as its words make way, or in a band
+// the island grows by for it.
 // Its size follows its content as it changes, so the island around it needs no animation
 // of its own. The bar's island and the lock's both draw it, so each picks up the island as
 // it is.
@@ -74,30 +76,41 @@ Item {
     readonly property real openDown: Math.max(0, Math.min(1, openness))
     // Open, or on its way open or closed.
     readonly property bool unfolded: open || openingWidth.running || opening.running
-    // An OSD while the island is open: in the time's place, the island staying open.
+    // An OSD while the island is open: in the band across its bottom, the island staying
+    // open.
     property bool osdInside: false
     // The update packages waiting, as a chip (Bar.islandUpdates).
     property bool updatesShown: false
-    // The ends may open for a glance: at rest on the time, nothing over it (IslandPill, the
+    // A glance may show: on the time, no OSD over it or in its band (IslandPill, the
     // lock). One that comes meanwhile is gone, as an OSD that couldn't show.
     property bool glances: false
-    // The glance at the ends, kept as it was while they close: "workspace", or a switch as
-    // Osd gives it ({kind: "switch", icon, enabled}).
+    // The glance, kept as it was while it goes: "workspace", or a switch as Osd gives it
+    // ({kind: "switch", icon, enabled}).
     property var glance: ({
         "kind": "workspace"
     })
     property bool glancing: false
-    readonly property bool glanceShown: glancing && glances
+    // At the ends at rest; open, in the band across its bottom, like an OSD: from one to
+    // the other as the island opens or closes.
+    readonly property bool glanceShown: view.glancing && view.glances && !view.open
+    readonly property bool glanceInside: view.glancing && view.glances && view.open
+    // A change in the open island's band, and which one, kept as it was while it goes.
+    readonly property bool changeShown: view.osdInside || view.glanceInside
+    property string change: "osd"
+    // How far the change has come into the band.
+    property real changeArrival: changeShown ? 1 : 0
     // Each side of the open time: room for the workspaces and the icons, and for the
     // wallpaper's title beside its theme under them.
     readonly property real sideWidth: 2 * Math.ceil(Math.max(240, workspaceSwitcher.fullWidth + 2 * Metrics.spacing.large, controlBlock.implicitWidth) / 2)
     // The cover's and the equalizer's slot, and the cover as it grows in or shrinks away.
     readonly property real musicSlot: Metrics.pillHeight - 2 * Metrics.islandMusicInset
     readonly property real coverSize: musicSlot * coverPart.arrival
-    // The room the open island makes for the music's line, while a player runs. Not
-    // weighed by the openness here: a height reading it twice, once through this, was
-    // worked out twice a frame, the bar and the blur around the island with it.
-    readonly property real musicHeight: coverPart.arrival * Metrics.islandMusicHeight
+    // The room the open island makes for the band across its bottom, while a player runs
+    // or a change shows: both share it. Not weighed by the openness here: a height reading
+    // it twice, once through this, was worked out twice a frame, the bar and the blur
+    // around the island with it.
+    readonly property real bandArrival: Math.max(coverPart.arrival, changeArrival)
+    readonly property real bandHeight: bandArrival * Metrics.islandMusicHeight
     // Its corners: round ends at rest, a card's open. Worked out from the openness alone,
     // like its height, so they change once a frame: the glass and its rim are drawn again
     // each time they do.
@@ -117,7 +130,7 @@ Item {
 
     // The island's height, as open as given.
     function heightAt(openness) {
-        return Metrics.pillHeight + openness * (Metrics.islandOpenHeight + musicHeight - Metrics.pillHeight);
+        return Metrics.pillHeight + openness * (Metrics.islandOpenHeight + bandHeight - Metrics.pillHeight);
     }
 
     // Another glance while the ends are out takes their place, and their time starts again.
@@ -167,6 +180,23 @@ Item {
         onTriggered: view.glancing = false
     }
 
+    Binding {
+        target: view
+        property: "change"
+        value: view.osdInside ? "osd" : "glance"
+        when: view.changeShown
+        restoreMode: Binding.RestoreNone
+    }
+
+    Behavior on changeArrival {
+        enabled: view.animated
+
+        Anim {
+            token: Motion.swap
+        }
+
+    }
+
     Connections {
         function onGlanced(content, duration) {
             if (content.screen === "" || content.screen === view.bar.screen.name)
@@ -214,7 +244,7 @@ Item {
         shown: view.face === "clock"
         animated: view.animated
         contentWidth: clockRow.implicitWidth
-        contentHeight: clockRow.implicitHeight + view.openness * view.musicHeight
+        contentHeight: clockRow.implicitHeight + view.openness * view.bandHeight
         // The cover and the equalizer hug the round ends, as near to the edge as to the
         // top and the bottom.
         padding: Metrics.pillPadding - (Metrics.pillPadding - Metrics.islandMusicInset) * coverPart.presence
@@ -247,99 +277,29 @@ Item {
 
             }
 
-            // A glance's first end: the workspace's number, on the side where your workspaces
-            // are, or the switch's icon. Each end keeps one block, wide enough for anything it
-            // can draw (any number or any app, any icon or on and off), so a run of switches
-            // leaves the island as it is. The ends needn't match: the time sits off the
-            // middle by half their difference, the same every time.
-            // What's in them rolls to the next only if it changes while they're out.
+            // A glance's ends at rest: the workspace's number on the side where your
+            // workspaces are, and its app on the other, or a switch's icon and whether it's
+            // on. Each keeps its own block, so the time sits off the middle by the same half
+            // of their difference every time. What's in them rolls to the next only if it
+            // changes while they're out.
             IslandPart {
                 id: glanceStartPart
-
-                readonly property bool workspace: view.glance.kind === "workspace"
 
                 shown: view.glanceShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * coverPart.presence
-                // The widest number it can write ("10/10", the switcher's last), rounded up
-                // to an even width, or the icon's whole size.
-                openWidth: workspace ? 2 * Math.ceil(workspaceNumber.inkOf(widestNumberInk, widestTotalInk) / 2) : 2 * Math.ceil(switchIcon.size / 2)
-                openHeight: workspace ? workspaceNumber.implicitHeight : switchIcon.implicitHeight
+                openWidth: glanceStart.implicitWidth
+                openHeight: glanceStart.implicitHeight
 
-                // Its number, rolling the way you go, out of the last one with a dot.
-                Row {
-                    id: workspaceNumber
+                IslandGlanceStart {
+                    id: glanceStart
 
-                    readonly property real inkWidth: inkOf(workspaceNumberInk, workspaceTotalInk)
-
-                    // From the number's first ink to the total's last.
-                    function inkOf(number, total) {
-                        return number.advanceWidth - number.tightBoundingRect.x + total.tightBoundingRect.x + total.tightBoundingRect.width;
-                    }
-
-                    x: (parent.width - inkWidth) / 2 - workspaceNumberInk.tightBoundingRect.x
-                    visible: glanceStartPart.workspace
-
-                    RollingText {
-                        id: workspaceNumberText
-
-                        text: workspaceSwitcher.lastFocused !== null ? String(workspaceSwitcher.lastFocused.id) : ""
-                        bothWays: true
-                        // Only while it's in sight: as it comes, its growing is the change.
-                        animated: view.animated && glanceStartPart.visible
-                        font.pixelSize: Metrics.pill.label
-                        font.weight: Font.Bold
-                    }
-
-                    Text {
-                        id: workspaceTotal
-
-                        anchors.baseline: workspaceNumberText.baseline
-                        text: "/" + workspaceSwitcher.last
-                        color: Colors.secondary
-                        font.family: Metrics.font
-                        font.pixelSize: Metrics.pill.chipLabel
-                    }
-
-                }
-
-                TextMetrics {
-                    id: workspaceNumberInk
-
-                    font: workspaceNumberText.font
-                    text: workspaceNumberText.text
-                }
-
-                TextMetrics {
-                    id: workspaceTotalInk
-
-                    font: workspaceTotal.font
-                    text: workspaceTotal.text
-                }
-
-                TextMetrics {
-                    id: widestNumberInk
-
-                    font: workspaceNumberText.font
-                    text: "10"
-                }
-
-                TextMetrics {
-                    id: widestTotalInk
-
-                    font: workspaceTotal.font
-                    text: "/10"
-                }
-
-                // Placed by hand, on a whole pixel: centerIn rounds as the island grows.
-                Icon {
-                    id: switchIcon
-
-                    x: Math.round((parent.width - implicitWidth) / 2)
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !glanceStartPart.workspace
-                    text: view.glance.icon || ""
-                    size: Metrics.pill.label
+                    anchors.fill: parent
+                    glance: view.glance
+                    workspace: workspaceSwitcher.lastFocused
+                    last: workspaceSwitcher.last
+                    // Only while it's in sight: as it comes, its growing is the change.
+                    animated: view.animated && glanceStartPart.visible
                 }
 
             }
@@ -392,7 +352,7 @@ Item {
             IslandPart {
                 id: timePart
 
-                shown: view.timeShown && !view.osdInside
+                shown: view.timeShown
                 animated: view.animated
                 gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence)
                 // Its place is the time's ink, so the gaps on both sides are measured from
@@ -452,34 +412,6 @@ Item {
                     font: timeLabel.font
                     text: timeLabel.text
                 }
-            }
-
-            // An OSD in the open island, in the time's place. Kept whole while it goes, the
-            // way it was.
-            IslandPart {
-                id: osdPart
-
-                shown: view.osdInside
-                animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence)
-                openWidth: 2 * Math.ceil(osdInside.implicitWidth / 2) + 2 * Metrics.spacing.large
-                openHeight: Metrics.islandBlockHeight
-
-                // The screenshot just taken opens in its viewer.
-                IslandBlock {
-                    anchors.fill: parent
-                    interactive: view.interactive && view.osdInside && view.bar.osdShown.kind === "screenshot"
-                    onClicked: view.osdClicked()
-                }
-
-                IslandOsd {
-                    id: osdInside
-
-                    x: (parent.width - implicitWidth) / 2
-                    y: (parent.height - implicitHeight) / 2
-                    shown: osdPart.presence > 0
-                    content: view.bar.osdShown
-                }
 
             }
 
@@ -488,7 +420,7 @@ Item {
 
                 shown: view.padlock
                 animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence)
+                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence)
                 // A whole, even number of pixels, the glyph on a whole pixel inside: its cell
                 // is a fraction wide, and alone in the island's circle it would be drawn a
                 // pixel to the left of the middle.
@@ -514,7 +446,7 @@ Item {
                 checking: view.checking
                 alert: view.lockError !== "" && view.typed === 0
                 animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence)
+                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence)
             }
 
             // The chips' place in the row, which they leave for theirs under the date as
@@ -534,7 +466,7 @@ Item {
 
                 shown: view.open
                 animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence)
+                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence)
                 openWidth: view.sideWidth
                 upper: IslandControls {
                     id: controlBlock
@@ -553,72 +485,22 @@ Item {
                 }
             }
 
-            // A glance's other end: the app you were last on in that workspace, or whether
-            // the switch is on.
             IslandPart {
                 id: glanceEndPart
 
-                readonly property bool workspace: view.glance.kind === "workspace"
-
                 shown: view.glanceShown
                 animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence)
-                // The app icon's whole size, or the chip.
-                openWidth: workspace ? workspaceApp.implicitWidth : switchState.width
-                openHeight: workspace ? workspaceApp.implicitHeight : switchState.height
+                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence)
+                openWidth: glanceEnd.implicitWidth
+                openHeight: glanceEnd.implicitHeight
 
-                WorkspaceApp {
-                    id: workspaceApp
+                IslandGlanceEnd {
+                    id: glanceEnd
 
-                    x: (parent.width - inkWidth) / 2 - inkLeft
-                    visible: glanceEndPart.workspace
+                    anchors.fill: parent
+                    glance: view.glance
                     workspace: workspaceSwitcher.lastFocused
                     animated: view.animated && glanceEndPart.visible
-                    size: Metrics.pill.appIcon
-                }
-
-                // On, a light; off, a plain chip, like the time's chips.
-                Rectangle {
-                    id: switchState
-
-                    // As wide for on as for off, so the word changes and the chip doesn't.
-                    visible: !glanceEndPart.workspace
-                    width: 2 * Math.ceil(Math.max(onInk.advanceWidth, offInk.advanceWidth) / 2) + 2 * Metrics.spacing.large
-                    height: Metrics.pill.chipHeight
-                    radius: height / 2
-                    color: Colors.alpha(Colors.secondary, view.glance.enabled ? 0 : 0.16)
-
-                    Light {
-                        anchors.fill: parent
-                        radius: parent.radius
-                        opacity: view.glance.enabled ? 1 : 0
-                    }
-
-                    Readout {
-                        id: switchWord
-
-                        x: (parent.width - implicitWidth) / 2
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: view.glance.enabled ? "On" : "Off"
-                        ink: view.glance.enabled ? Colors.over(Colors.primary) : Colors.secondary
-                        font.pixelSize: Metrics.pill.chipLabel
-                        font.weight: Font.Bold
-                    }
-
-                    TextMetrics {
-                        id: onInk
-
-                        font: switchWord.font
-                        text: "On"
-                    }
-
-                    TextMetrics {
-                        id: offInk
-
-                        font: switchWord.font
-                        text: "Off"
-                    }
-
                 }
 
             }
@@ -632,7 +514,7 @@ Item {
                 animated: view.animated
                 openWidth: view.musicSlot
                 openHeight: view.musicSlot
-                gap: (Metrics.spacing.normal - equalizer.slack) * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence)
+                gap: (Metrics.spacing.normal - equalizer.slack) * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence)
 
                 HoverHandler {
                     id: equalizerHover
@@ -645,14 +527,14 @@ Item {
             LockWords {
                 label: view.lockError
                 animated: view.animated
-                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence + equalizerPart.presence)
+                gap: Metrics.spacing.normal * Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence + squaresPart.presence + chipsPlace.presence + statsSide.presence + glanceEndPart.presence + equalizerPart.presence)
             }
 
         }
 
         // After the time in the row, or centred under the date in the open island: the same
         // chips going from one place to the other, the updates and the notifications kept
-        // in sight. An OSD in the open island has the time's place, and they leave it.
+        // in sight.
         IslandChips {
             id: chips
 
@@ -668,13 +550,13 @@ Item {
             x: restX + (openX - restX) * view.openAcross
             y: restY + (openY - restY) * view.openDown
             bar: view.bar
-            shown: view.chipsShown && !view.osdInside
-            notificationsShown: view.chipsShown && view.timeShown && !view.osdInside
-            updatesShown: view.updatesShown && view.timeShown && !view.osdInside
+            shown: view.chipsShown
+            notificationsShown: view.chipsShown && view.timeShown
+            updatesShown: view.updatesShown && view.timeShown
             animated: view.animated
             interactive: view.interactive && clockFace.shown
             // Under the date, nothing before them to part them from.
-            lead: Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + osdPart.presence + padlockPart.presence + squaresPart.presence) * (1 - view.openAcross)
+            lead: Math.min(1, coverPart.presence + glanceStartPart.presence + wallpaperSide.presence + timePart.presence + padlockPart.presence + squaresPart.presence) * (1 - view.openAcross)
         }
 
         // Under the sides, as wide as the open island's row: its ends are where the cover and
@@ -683,21 +565,75 @@ Item {
         IslandMusicLine {
             id: musicLine
 
-            // How much of its room the island has made, as it opens and as a player comes.
+            // How much of the band's room the island has made, as it opens and as a player
+            // or a change comes, and how much of it is the music's.
+            readonly property real bandReveal: view.openDown * view.bandArrival
             readonly property real reveal: view.openDown * coverPart.arrival
 
             // Its room is the strip the island grows by at its bottom edge, and it grows out
             // of that strip's middle at the same rate, like the island's parts: placed where
             // it rests once open, it hung out of the island, then over the sides.
             x: clockRow.x + (clockRow.width - width) / 2
-            y: (view.exactHeight + clockFace.height) / 2 - reveal * (Metrics.spacing.normal + height / 2) - height / 2
+            y: (view.exactHeight + clockFace.height) / 2 - bandReveal * (Metrics.spacing.normal + height / 2) - height / 2
             width: 2 * view.sideWidth + view.openTimeWidth + 2 * Metrics.spacing.normal
             height: Metrics.islandBlockHeight
             scale: reveal
             opacity: reveal * reveal
             visible: opacity > 0
-            interactive: view.interactive && view.open && view.musicShown
+            // Its words make way for a change, the cover and the equalizer staying.
+            words: 1 - view.changeArrival
+            interactive: view.interactive && view.open && view.musicShown && !view.changeShown
             onClicked: view.musicClicked()
+        }
+
+        // A change while the island is open, in the band's middle: between the cover and the
+        // equalizer, or alone in it. The screenshot it shows opens in its viewer.
+        IslandBlock {
+            id: changeLine
+
+            readonly property real reveal: view.openDown * view.changeArrival
+
+            x: musicLine.x
+            y: musicLine.y
+            width: musicLine.width
+            height: musicLine.height
+            scale: reveal
+            opacity: reveal * reveal
+            visible: opacity > 0
+            interactive: view.interactive && view.osdInside && view.bar.osdShown.kind === "screenshot"
+            onClicked: view.osdClicked()
+
+            IslandOsd {
+                x: (parent.width - implicitWidth) / 2
+                y: (parent.height - implicitHeight) / 2
+                visible: view.change === "osd"
+                shown: changeLine.visible && view.change === "osd"
+                content: view.bar.osdShown
+            }
+
+            Row {
+                x: (parent.width - implicitWidth) / 2
+                anchors.verticalCenter: parent.verticalCenter
+                visible: view.change === "glance"
+                spacing: Metrics.spacing.normal
+
+                IslandGlanceStart {
+                    anchors.verticalCenter: parent.verticalCenter
+                    glance: view.glance
+                    workspace: workspaceSwitcher.lastFocused
+                    last: workspaceSwitcher.last
+                    animated: view.animated && changeLine.visible
+                }
+
+                IslandGlanceEnd {
+                    anchors.verticalCenter: parent.verticalCenter
+                    glance: view.glance
+                    workspace: workspaceSwitcher.lastFocused
+                    animated: view.animated && changeLine.visible
+                }
+
+            }
+
         }
 
         // The cover and the equalizer, from their places in the row to the music line's ends,

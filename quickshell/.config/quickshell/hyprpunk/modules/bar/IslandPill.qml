@@ -15,7 +15,7 @@ import qs.theme
 // the clicks then: the time opens the calendar, the wallpaper and the theme their pickers,
 // the load the system monitor, the icons the control center, the music the player.
 // A change you only need to glance at (the workspace you go to, a switch you turn) opens
-// it at both ends for a moment.
+// it at both ends for a moment, or shows in the band across its bottom while it's open.
 Pill {
     id: clockPill
 
@@ -118,7 +118,7 @@ Pill {
     Binding {
         target: clockPill
         property: "face"
-        // Open, the island keeps the time's face and shows the OSD in the time's place.
+        // Open, the island keeps the time's face and shows the OSD in its bottom band.
         value: clockPill.bar.islandOsdShown && !clockPill.open ? "osd" : "clock"
         when: clockPill.bar.islandFrame.owner === null
         restoreMode: Binding.RestoreNone
@@ -141,9 +141,9 @@ Pill {
         onMusicClicked: clockPill.player.togglePinned()
         onOsdClicked: clockPill.openShot()
         osdInside: clockPill.open && clockPill.bar.islandOsdShown
-        // Not over an OSD or under a card, which have the island, nor while the lock has
-        // it, and gone once it opens, where your workspaces and switches are on its sides.
-        glances: !clockPill.open && !clockPill.covered && clockPill.face === "clock" && !clockPill.bar.lockShown
+        // At its ends or, open, in its bottom band: not while an OSD has the island or
+        // that band, nor under a card or while the lock has it.
+        glances: !clockPill.covered && clockPill.face === "clock" && !view.osdInside && !clockPill.bar.lockShown
 
         // Ticks every second though it shows minutes: its timer stands still
         // during sleep, so on waking it would keep the old time up to a minute.
