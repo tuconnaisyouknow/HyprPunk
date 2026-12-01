@@ -43,8 +43,8 @@ Item {
     }
 
     // The digits from their top to the baseline, in the line.
-    readonly property real inkTop: sizer.baselineOffset + digitInk.tightBoundingRect.y
-    readonly property real inkHeight: digitInk.tightBoundingRect.height
+    readonly property real inkTop: sizer.baselineOffset + digitInk.top
+    readonly property real inkHeight: digitInk.height
 
     // Its cells' widths summed rather than the row's, which a row only learns when it
     // lays out before a frame: the island around it would be drawn empty a frame (a
@@ -71,7 +71,7 @@ Item {
         text: "0"
     }
 
-    TextMetrics {
+    InkMetrics {
         id: digitInk
 
         text: "0123456789"

@@ -43,9 +43,9 @@ Item {
 
         property bool shown
         property real share: shown ? 1 : 0
-        readonly property real inkWidth: Math.ceil(ink.tightBoundingRect.width)
+        readonly property real inkWidth: Math.ceil(ink.width)
 
-        x: -Math.round(ink.tightBoundingRect.x)
+        x: -Math.round(ink.left)
         y: Math.round((parent.height - height) / 2)
         width: implicitWidth
         height: implicitHeight
@@ -53,7 +53,7 @@ Item {
         opacity: share
         filled: true
 
-        TextMetrics {
+        InkMetrics {
             id: ink
 
             font: side.font

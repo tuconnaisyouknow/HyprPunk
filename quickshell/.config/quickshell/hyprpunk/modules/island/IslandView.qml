@@ -120,8 +120,8 @@ Item {
     readonly property real timeScale: 1 + openness * (Metrics.pill.openTime / Metrics.pill.label - 1)
     // The time's place at rest, even, eased as the minutes change its ink. Open, its block
     // around the time and the date, even too.
-    property real timeWidth: 2 * Math.ceil(timeInk.tightBoundingRect.width / 2)
-    readonly property real openTimeWidth: 2 * Math.ceil(Math.max(timeInk.tightBoundingRect.width * Metrics.pill.openTime / Metrics.pill.label, dateLabel.implicitWidth, chips.width) / 2) + 2 * Metrics.spacing.large
+    property real timeWidth: 2 * Math.ceil(timeInk.width / 2)
+    readonly property real openTimeWidth: 2 * Math.ceil(Math.max(timeInk.width * Metrics.pill.openTime / Metrics.pill.label, dateLabel.implicitWidth, chips.width) / 2) + 2 * Metrics.spacing.large
 
     signal timeClicked()
     // A click on the music's line in the open island.
@@ -379,7 +379,7 @@ Item {
                 RollingText {
                     id: timeLabel
 
-                    x: (timePart.openWidth - timeInk.tightBoundingRect.width * view.timeScale) / 2 - timeInk.tightBoundingRect.x * view.timeScale
+                    x: (timePart.openWidth - timeInk.width * view.timeScale) / 2 - timeInk.left * view.timeScale
                     opacity: view.timeLifted ? 0 : 1
                     animated: view.animated
                     text: Session.shortTime(view.date)
@@ -409,7 +409,7 @@ Item {
                     font.weight: Font.DemiBold
                 }
 
-                TextMetrics {
+                InkMetrics {
                     id: timeInk
 
                     font: timeLabel.font

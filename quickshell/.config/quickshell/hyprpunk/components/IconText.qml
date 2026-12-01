@@ -36,7 +36,7 @@ Item {
         id: row
 
         anchors.fill: parent
-        spacing: iconText.gap - (iconLabel.implicitWidth - iconMetrics.tightBoundingRect.right / iconLabel.sharpness) - valueMetrics.tightBoundingRect.x
+        spacing: iconText.gap - (iconLabel.implicitWidth - iconMetrics.right / iconLabel.sharpness) - valueMetrics.left
 
         Icon {
             id: iconLabel
@@ -95,14 +95,14 @@ Item {
     }
 
     // Measured on the glyph as drawn, which a picture draws twice as large.
-    TextMetrics {
+    InkMetrics {
         id: iconMetrics
 
         font: iconLabel.font
         text: iconText.icon
     }
 
-    TextMetrics {
+    InkMetrics {
         id: valueMetrics
 
         font: valueLabel.font

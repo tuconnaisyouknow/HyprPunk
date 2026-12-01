@@ -757,15 +757,15 @@ WlSessionLockSurface {
 
                 // The digits from their top to the baseline: the font's line has room above
                 // and below them, which would count in the gaps.
-                readonly property real inkTop: hours.baselineOffset + digitInk.tightBoundingRect.y
-                readonly property real inkBottom: inkTop + digitInk.tightBoundingRect.height
+                readonly property real inkTop: hours.baselineOffset + digitInk.top
+                readonly property real inkBottom: inkTop + digitInk.height
 
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: stack.y - inkTop
                 width: timeRow.implicitWidth
                 height: timeRow.implicitHeight
 
-                TextMetrics {
+                InkMetrics {
                     id: digitInk
 
                     text: "0123456789"

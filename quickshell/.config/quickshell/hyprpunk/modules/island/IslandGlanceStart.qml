@@ -32,7 +32,7 @@ Item {
     RollingText {
         id: number
 
-        x: (start.width - numberInk.tightBoundingRect.width) / 2 - numberInk.tightBoundingRect.x
+        x: (start.width - numberInk.width) / 2 - numberInk.left
         y: (start.height - inkHeight) / 2 - inkTop
         visible: start.workspaceShown
         text: start.workspace !== null ? String(start.workspace.id) : ""
@@ -43,7 +43,7 @@ Item {
         font.weight: Font.Bold
     }
 
-    TextMetrics {
+    InkMetrics {
         id: numberInk
 
         font: number.font

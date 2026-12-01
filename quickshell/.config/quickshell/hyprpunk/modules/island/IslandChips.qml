@@ -202,7 +202,7 @@ Row {
                 id: notificationCount
 
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.verticalCenterOffset: implicitHeight / 2 - baselineOffset - digits.tightBoundingRect.y - digits.tightBoundingRect.height / 2
+                anchors.verticalCenterOffset: implicitHeight / 2 - baselineOffset - digits.top - digits.height / 2
                 text: chips.bar.notificationCount
                 color: ShellState.doNotDisturb ? Colors.secondary : Colors.primary
                 font.family: Metrics.font
@@ -212,7 +212,7 @@ Row {
                     "tnum": 1
                 }
 
-                TextMetrics {
+                InkMetrics {
                     id: digits
 
                     font: notificationCount.font
