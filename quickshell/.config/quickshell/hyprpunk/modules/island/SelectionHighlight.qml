@@ -2,9 +2,9 @@ import QtQuick
 import qs.components
 import qs.theme
 
-// The glass under the selected entry of the island panels' lists and grids, given to
-// the view as its highlight. One per list, jumping to the selection, rather than one
-// waiting hidden in every entry. In neon the glass lights up in the accent, from its edge inward.
+// The selection's glass under the island panels' lists and grids, given to the view as
+// its highlight. One per list, jumping to the selection, rather than one waiting hidden
+// in every entry.
 Item {
     id: highlight
 
@@ -20,13 +20,9 @@ Item {
     // Shrinks with an entry being pressed, if the entry says how much.
     scale: view.currentItem && view.currentItem.pressScale !== undefined ? view.currentItem.pressScale : 1
 
-    GlassSurface {
+    SelectionGlass {
         anchors.margins: highlight.inset
         radius: highlight.radius
-        hovered: true
-        lit: true
-        inward: true
-        backgroundColor: Colors.emits ? Colors.alpha(Colors.primary, 0.7) : "transparent"
     }
 
 }

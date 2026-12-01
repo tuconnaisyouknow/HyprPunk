@@ -525,6 +525,17 @@ IslandPanel {
             spacing: Metrics.spacing.hairline
             boundsBehavior: Flickable.StopAtBounds
             model: Places.list
+            // The place you're in wears the selection's glass, none when you're elsewhere.
+            currentIndex: Places.list.findIndex((place) => {
+                return place.path === picker.folder;
+            })
+            highlightFollowsCurrentItem: true
+            highlightMoveDuration: 0
+            highlightResizeDuration: 0
+
+            highlight: SelectionHighlight {
+                view: placeList
+            }
 
             delegate: Item {
                 id: place
@@ -535,10 +546,18 @@ IslandPanel {
                 width: ListView.view.width
                 height: Metrics.buttonHeight
 
+                // Plain glass under the pointer, on the places you're not in.
                 GlassSurface {
-                    visible: place.current || placeHover.hovered
                     radius: Metrics.radius.normal
-                    hovered: true
+                    opacity: placeHover.hovered && !place.current ? 1 : 0
+
+                    Behavior on opacity {
+                        Anim {
+                            token: Motion.color.small
+                        }
+
+                    }
+
                 }
 
                 // An icon column, so the names line up like the files'.

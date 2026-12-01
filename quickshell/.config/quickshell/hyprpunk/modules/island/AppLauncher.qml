@@ -173,11 +173,16 @@ SearchPanel {
         color: "transparent"
         visible: launcher.special !== "" && !launcher.actionsEntry
 
+        // A rim while the apps below hold the selection, then the selection's glass.
         GlassSurface {
+            visible: !specialRow.selected
             radius: parent.radius
-            hovered: specialRow.selected
-            tinted: specialRow.selected
-            backgroundColor: "transparent"
+            tinted: false
+        }
+
+        SelectionGlass {
+            visible: specialRow.selected
+            radius: parent.radius
         }
 
         Icon {
@@ -409,32 +414,43 @@ SearchPanel {
 
     }
 
-    // Actions of an application (Launch first, then the desktop file's actions).
-    Column {
+    // Actions of an application (Launch first, then the desktop file's actions), drawn
+    // like the apps.
+    ListView {
+        id: actionList
+
         width: parent.width
-        spacing: launcher.rowSpacing
+        height: launcher.rowsHeight(launcher.actionRows.length)
         visible: launcher.actionsEntry !== null
+        interactive: false
+        spacing: launcher.rowSpacing
+        model: launcher.actionRows
+        currentIndex: launcher.actionIndex
+        highlightFollowsCurrentItem: true
+        highlightMoveDuration: 0
+        highlightResizeDuration: 0
 
-        Repeater {
-            model: launcher.actionRows
+        highlight: SelectionHighlight {
+            view: actionList
+            radius: specialRow.radius
+        }
 
-            Rectangle {
-                id: actionRow
+        delegate: Item {
+            id: actionRow
 
-                required property var modelData
-                required property int index
-                readonly property bool selected: launcher.actionIndex === index
+            required property var modelData
+            required property int index
+            readonly property bool selected: launcher.actionIndex === index
+            readonly property real pressScale: actionContent.scale
 
-                width: parent.width
-                height: launcher.rowHeight
-                radius: specialRow.radius
-                color: "transparent"
+            width: ListView.view.width
+            height: launcher.rowHeight
 
-                GlassSurface {
-                    radius: parent.radius
-                    hovered: actionRow.selected
-                    tinted: actionRow.selected
-                }
+            Item {
+                id: actionContent
+
+                anchors.fill: parent
+                scale: actionTap.pressed ? 0.97 : 1
 
                 IconImage {
                     id: actionIcon
@@ -442,7 +458,7 @@ SearchPanel {
                     anchors.left: parent.left
                     anchors.leftMargin: Metrics.spacing.huge
                     anchors.verticalCenter: parent.verticalCenter
-                    implicitSize: 28
+                    implicitSize: 32
                     // Theme icons load on the GUI thread: Qt's icon lookup isn't thread-safe
                     source: Quickshell.iconPath(actionRow.modelData.icon || launcher.actionsEntry.icon, "application-x-executable")
                 }
@@ -461,19 +477,29 @@ SearchPanel {
                     font.weight: actionRow.selected ? Font.Bold : Font.Normal
                 }
 
-                HoverHandler {
-                    cursorShape: Qt.PointingHandCursor
-                    onHoveredChanged: {
-                        if (hovered)
-                            launcher.actionIndex = actionRow.index;
-
+                Behavior on scale {
+                    NumberAnimation {
+                        duration: Motion.move.small.duration
+                        easing.type: Motion.bounce.releaseEasing
                     }
+
                 }
 
-                TapHandler {
-                    onTapped: launcher.launch(launcher.actionsEntry, actionRow.modelData.action)
-                }
+            }
 
+            HoverHandler {
+                cursorShape: Qt.PointingHandCursor
+                onHoveredChanged: {
+                    if (hovered)
+                        launcher.actionIndex = actionRow.index;
+
+                }
+            }
+
+            TapHandler {
+                id: actionTap
+
+                onTapped: launcher.launch(launcher.actionsEntry, actionRow.modelData.action)
             }
 
         }
