@@ -12,7 +12,7 @@
     },
     "secondary": {
       "default": {
-        "color": "#ae8fbe"
+        "color": "#b58ec9"
       }
     },
     "on_surface": {
@@ -37,7 +37,7 @@
     },
     "surface": {
       "default": {
-        "color": "#081458"
+        "color": "#071458"
       }
     },
     "surface_container": {
@@ -97,12 +97,12 @@
     },
     "subtext1": {
       "default": {
-        "color": "#a9c2ff"
+        "color": "#a8c2ff"
       }
     },
     "text": {
       "default": {
-        "color": "#c6d7ff"
+        "color": "#c5d7ff"
       }
     },
     "tone_red": {

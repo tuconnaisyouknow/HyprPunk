@@ -32,7 +32,7 @@
     },
     "surface_container_low": {
       "default": {
-        "color": "#00090c"
+        "color": "#00090d"
       }
     },
     "surface": {
@@ -77,32 +77,32 @@
     },
     "overlay0": {
       "default": {
-        "color": "#008092"
+        "color": "#008093"
       }
     },
     "overlay1": {
       "default": {
-        "color": "#0096ab"
+        "color": "#0096ac"
       }
     },
     "overlay2": {
       "default": {
-        "color": "#00adc5"
+        "color": "#00adc7"
       }
     },
     "subtext0": {
       "default": {
-        "color": "#00c3df"
+        "color": "#00c3e0"
       }
     },
     "subtext1": {
       "default": {
-        "color": "#00daf9"
+        "color": "#00dafa"
       }
     },
     "text": {
       "default": {
-        "color": "#7ee9ff"
+        "color": "#81e9ff"
       }
     },
     "tone_red": {
