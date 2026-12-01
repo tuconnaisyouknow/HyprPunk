@@ -2,87 +2,52 @@ import QtQuick
 import qs.components
 import qs.theme
 
-// A glance's first end (IslandView.glance): the workspace's number out of the last one,
-// or the switch's icon. Its block is wide enough for anything it can draw, so a run of
-// glances leaves the island as it is. IslandView draws it at the island's end, or in the
-// band across its bottom once it's open.
+// A glance's first end (IslandView.glance): the workspace you went to, or the switch's
+// icon. The workspace is the switcher's light grown into a disc with its number, as big
+// as its app's icon at the other end, so both sides of the glance match. Its block keeps
+// one size whatever it draws, so a run of glances leaves the island as it is.
+// IslandView draws it at the island's end, or in the band across its bottom once it's
+// open.
 Item {
     id: start
 
     required property var glance
-    // The workspace you went to, and the last one with a dot (WorkspaceSwitcher).
+    // The workspace you went to (WorkspaceSwitcher).
     property var workspace: null
-    property int last: 0
     property bool animated: true
     readonly property bool workspaceShown: glance.kind === "workspace"
 
-    // The widest number it can write ("10/10", the switcher's last), rounded up to an
-    // even width, or the icon's whole size.
-    implicitWidth: workspaceShown ? 2 * Math.ceil(number.inkOf(widestNumberInk, widestTotalInk) / 2) : 2 * Math.ceil(switchIcon.size / 2)
-    implicitHeight: workspaceShown ? number.implicitHeight : switchIcon.implicitHeight
+    // The disc is as wide as an app's icon (WorkspaceApp), the switch's icon its whole size.
+    implicitWidth: workspaceShown ? 2 * Math.round(Metrics.pill.appIcon / 2) : 2 * Math.ceil(switchIcon.size / 2)
+    implicitHeight: workspaceShown ? implicitWidth : switchIcon.implicitHeight
 
-    // Its number, rolling the way you go, centred on its ink.
-    Row {
+    // The workspace you're on, lit as in the switcher.
+    Light {
+        anchors.fill: parent
+        visible: start.workspaceShown
+    }
+
+    // Its number, rolling the way you go, centred on its digits' ink: a 1 leaves more
+    // room on its right than a 0.
+    RollingText {
         id: number
 
-        readonly property real inkWidth: inkOf(numberInk, totalInk)
-
-        // From the number's first ink to the total's last.
-        function inkOf(numberMetrics, totalMetrics) {
-            return numberMetrics.advanceWidth - numberMetrics.tightBoundingRect.x + totalMetrics.tightBoundingRect.x + totalMetrics.tightBoundingRect.width;
-        }
-
-        x: (start.width - inkWidth) / 2 - numberInk.tightBoundingRect.x
+        x: (start.width - numberInk.tightBoundingRect.width) / 2 - numberInk.tightBoundingRect.x
+        y: (start.height - inkHeight) / 2 - inkTop
         visible: start.workspaceShown
-
-        RollingText {
-            id: numberText
-
-            text: start.workspace !== null ? String(start.workspace.id) : ""
-            bothWays: true
-            animated: start.animated
-            font.pixelSize: Metrics.pill.label
-            font.weight: Font.Bold
-        }
-
-        Text {
-            id: total
-
-            anchors.baseline: numberText.baseline
-            text: "/" + start.last
-            color: Colors.secondary
-            font.family: Metrics.font
-            font.pixelSize: Metrics.pill.chipLabel
-        }
-
+        text: start.workspace !== null ? String(start.workspace.id) : ""
+        bothWays: true
+        animated: start.animated
+        color: Colors.over(Colors.primary)
+        font.pixelSize: Metrics.pill.chipLabel
+        font.weight: Font.Bold
     }
 
     TextMetrics {
         id: numberInk
 
-        font: numberText.font
-        text: numberText.text
-    }
-
-    TextMetrics {
-        id: totalInk
-
-        font: total.font
-        text: total.text
-    }
-
-    TextMetrics {
-        id: widestNumberInk
-
-        font: numberText.font
-        text: "10"
-    }
-
-    TextMetrics {
-        id: widestTotalInk
-
-        font: total.font
-        text: "/10"
+        font: number.font
+        text: number.text
     }
 
     // Placed by hand, on a whole pixel: centerIn rounds as the island grows.

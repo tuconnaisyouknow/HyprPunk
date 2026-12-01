@@ -15,7 +15,8 @@ import qs.theme
 // the clicks then: the time opens the calendar, the wallpaper and the theme their pickers,
 // the load the system monitor, the icons the control center, the music the player.
 // A change you only need to glance at (the workspace you go to, a switch you turn) opens
-// it at both ends for a moment, or shows in the band across its bottom while it's open.
+// it at both ends for a moment. Open, a switch shows in the band across its bottom, and
+// the workspace in its switcher.
 Pill {
     id: clockPill
 

@@ -4,9 +4,9 @@ import qs.modules.workspaces
 import qs.theme
 
 // A glance's other end (IslandView.glance): the app you were last on in the workspace,
-// or whether the switch is on. Its block is wide enough for any app, or for on and off
-// alike. IslandView draws it at the island's end, or in the band across its bottom
-// once it's open.
+// or whether the switch is on. The app's icon is as big as the workspace's disc at the
+// other end; the switch's chip is as wide for on as for off. IslandView draws it at the
+// island's end, or in the band across its bottom once it's open.
 Item {
     id: end
 
@@ -16,7 +16,6 @@ Item {
     property bool animated: true
     readonly property bool workspaceShown: glance.kind === "workspace"
 
-    // The app icon's whole size, or the chip.
     implicitWidth: workspaceShown ? app.implicitWidth : switchState.width
     implicitHeight: workspaceShown ? app.implicitHeight : switchState.height
 

@@ -19,9 +19,9 @@ import qs.theme
 // (glance): the workspace you go to, its number on the left and its app on the right, or a
 // switch you turn (the microphone, Caps Lock...), its icon on the left and on or off on
 // the right.
-// Open, the island stays whole for a change: an OSD or a glance shows in the band across
+// Open, the island stays whole for a change: an OSD or a switch shows in the band across
 // its bottom, between the music's cover and equalizer as its words make way, or in a band
-// the island grows by for it.
+// the island grows by for it. The workspace you go to shows in its switcher.
 // Its size follows its content as it changes, so the island around it needs no animation
 // of its own. The bar's island and the lock's both draw it, so each picks up the island as
 // it is.
@@ -91,9 +91,10 @@ Item {
     })
     property bool glancing: false
     // At the ends at rest; open, in the band across its bottom, like an OSD: from one to
-    // the other as the island opens or closes.
+    // the other as the island opens or closes. Not a workspace's there: the switcher
+    // shows it already.
     readonly property bool glanceShown: view.glancing && view.glances && !view.open
-    readonly property bool glanceInside: view.glancing && view.glances && view.open
+    readonly property bool glanceInside: view.glancing && view.glances && view.open && view.glance.kind !== "workspace"
     // A change in the open island's band, and which one, kept as it was while it goes.
     readonly property bool changeShown: view.osdInside || view.glanceInside
     property string change: "osd"
@@ -279,9 +280,11 @@ Item {
 
             // A glance's ends at rest: the workspace's number on the side where your
             // workspaces are, and its app on the other, or a switch's icon and whether it's
-            // on. Each keeps its own block, so the time sits off the middle by the same half
-            // of their difference every time. What's in them rolls to the next only if it
-            // changes while they're out.
+            // on. Each keeps a fixed block, so a run of glances leaves the island as it is:
+            // a workspace's disc and app are as big as each other, spaced alike around the
+            // time; a switch's ends differ, the time off the middle by the same half of their
+            // difference every time. What's in them rolls to the next only if it changes
+            // while they're out.
             IslandPart {
                 id: glanceStartPart
 
@@ -297,7 +300,6 @@ Item {
                     anchors.fill: parent
                     glance: view.glance
                     workspace: workspaceSwitcher.lastFocused
-                    last: workspaceSwitcher.last
                     // Only while it's in sight: as it comes, its growing is the change.
                     animated: view.animated && glanceStartPart.visible
                 }
@@ -319,9 +321,10 @@ Item {
                     screen: view.bar.screen
                     compact: true
                     interactive: view.interactive && view.open
-                    // Alone in the bar, nothing else shows it.
+                    // Alone in the bar and closed, nothing else shows it: open, you see it
+                    // here.
                     onSwitched: {
-                        if (view.bar.islandOnly && OsdSettings.shows("workspaces"))
+                        if (view.bar.islandOnly && !view.open && OsdSettings.shows("workspaces"))
                             view.showGlance({
                             "kind": "workspace"
                         }, Osd.time(1200));
@@ -621,7 +624,6 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     glance: view.glance
                     workspace: workspaceSwitcher.lastFocused
-                    last: workspaceSwitcher.last
                     animated: view.animated && changeLine.visible
                 }
 
