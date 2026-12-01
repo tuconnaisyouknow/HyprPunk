@@ -230,14 +230,15 @@ Item {
 
         }
 
-        // Same when the island is busy with an OSD: they sit to its right.
+        // Same when an OSD takes the island over: they sit to its right. Not while it's open,
+        // where the OSD keeps to its bottom band and the time's chips stay.
         PrivacyDot {
             x: Math.round(centerGroup.x + island.x + island.width + Metrics.spacing.normal)
             y: Math.round(centerGroup.y + island.y + island.height / 2 - height / 2)
             camera: Privacy.cameraInUse
             microphone: Privacy.microphoneInUse
             recording: Screenshot.recording
-            opacity: active && bar.islandOsdShown && !calendar.mapped ? 1 : 0
+            opacity: active && bar.islandOsdShown && !island.open && !calendar.mapped ? 1 : 0
             visible: opacity > 0
 
             Behavior on opacity {
