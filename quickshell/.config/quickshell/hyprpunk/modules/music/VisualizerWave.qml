@@ -3,7 +3,7 @@ import Quickshell
 import qs.theme
 
 // The music as one smooth wave rising from its bottom edge, for the desktop's visualizer
-// and the lock screen. It fades in while a player plays and away when it stops. The GPU
+// (VisualizerShell.qml). It fades in while a player plays and away when it stops. The GPU
 // draws it (shaders/wave.frag): only the levels change at each frame, where tracing the
 // curve here kept a core busy.
 ShaderEffect {
@@ -12,8 +12,8 @@ ShaderEffect {
     // A CavaLevels.
     required property var music
     // How much of the wave stands, from 0 (melted into the floor) to 1. It goes from the
-    // sides first and comes back from the middle out, so it settles and rises rather
-    // than only shrinking.
+    // sides first and comes back from the middle out, so it settles under the lock and
+    // rises rather than only shrinking.
     property real presence: 1
     readonly property vector2d size: Qt.vector2d(width, height)
     readonly property var levels: music.levels

@@ -107,7 +107,7 @@ SettingsPage {
         Layout.fillWidth: true
         icon: "waves"
         title: "Wave"
-        description: "The wave at the bottom of the desktop and the lock screen, moving with the music. Like the equalizer, it keeps the screen redrawing."
+        description: "The wave at the bottom of the desktop, moving with the music. Like the equalizer, it keeps the screen redrawing."
         checkable: true
         checked: MusicSettings.wave
         onToggled: MusicSettings.set("wave", !checked)

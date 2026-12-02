@@ -245,9 +245,8 @@ Singleton {
     // Between items going one after another (clearing the notifications), so you see
     // them go in order without waiting on each.
     readonly property int stagger: 70
-    // How long the music wave takes to settle into the floor or rise from it, around the
-    // lock screen. The lock waits for it the same both ways: before its snapshot, and
-    // before playing its way out.
+    // How long the desktop's music wave takes to settle into the floor or rise from it,
+    // around the lock screen: the lock waits for it before its snapshot.
     readonly property int waveSettle: 150
 
     // How far a press squeezes something that big (bounce): the same few pixels for every

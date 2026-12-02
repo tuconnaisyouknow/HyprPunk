@@ -41,9 +41,6 @@ WlSessionLockSurface {
     property real flight: Lock.instant || Lock.still ? 1 : 0
     // Where the time sits in the island, which the clock leaves from and heads back to.
     property rect flightHome: Qt.rect(0, 0, 0, 0)
-    // The music wave stands: it rises as the time leaves the island, and settles before
-    // anything moves once the password is right.
-    property bool waveUp: Lock.instant || Lock.still
     // The time out of the island: the clock has it. Already for sleep.
     property bool timeAway: Lock.instant
     // Past its first frame: laid out at its size, so what follows a change eases to it.
@@ -53,8 +50,6 @@ WlSessionLockSurface {
     // and lyrics) drops a frame. Kept at this, they're built with the first frame, which
     // comes late anyway, and show nothing: under half a level of any color.
     readonly property real unseen: 0.0015
-    // The music wave's height along the bottom, which the lyrics stay above.
-    readonly property int waveHeight: 110
     // The island is busy with your password: typed, checked, refused or right.
     readonly property bool answering: Lock.password !== "" || Lock.authenticating || Lock.error !== "" || Lock.unlocking
     // The bar's OSDs (volume, brightness, battery...) show in the island too, once the time
@@ -96,7 +91,6 @@ WlSessionLockSurface {
         }
         revealIn.start();
         morphIn.start();
-        waveUp = true;
     }
 
     // The island has its time back and rests again: it goes to its relay as the lock
@@ -131,7 +125,6 @@ WlSessionLockSurface {
         reveal = 1;
         morph = 1;
         flight = 1;
-        waveUp = true;
     }
 
     // What the blurs blur has changed: they're drawn again once, the screen's first.
@@ -249,12 +242,6 @@ WlSessionLockSurface {
     SequentialAnimation {
         id: revealOut
 
-        // The music wave lies flat first, as the desktop's did before locking: the
-        // desktop's lies flat under the lock, which shows it as the lock goes.
-        PauseAnimation {
-            duration: Lock.music.playing && MusicSettings.wave ? Motion.waveSettle : 0
-        }
-
         ParallelAnimation {
             NumberAnimation {
                 target: surface
@@ -359,7 +346,6 @@ WlSessionLockSurface {
                 stillOut.restart();
             else
                 revealOut.restart();
-            surface.waveUp = false;
             // The lock already showed the OSD. Gone now, so the bar's island doesn't
             // open for it once the lock is gone.
             if (surface.bar !== null && surface.bar.osdVisible)
@@ -589,29 +575,6 @@ WlSessionLockSurface {
 
         }
 
-        // The music wave, where the desktop's was (VisualizerShell.qml): that one settled into the
-        // floor before the screen froze, this one rises as the time leaves the island, past the
-        // moments the shell stalls building the lock. Unlocking mirrors it: it settles before the
-        // lock plays its way out, then the desktop's rises once unlocked. Both move the same way.
-        VisualizerWave {
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.round(parent.width * 0.5)
-            height: surface.waveHeight
-            visible: MusicSettings.wave
-            music: Lock.music
-            presence: surface.waveUp ? 1 : 0
-
-            Behavior on presence {
-                NumberAnimation {
-                    duration: Motion.waveSettle
-                    easing.type: Easing.InOutCubic
-                }
-
-            }
-
-        }
-
         Item {
             id: content
 
@@ -720,9 +683,9 @@ WlSessionLockSurface {
 
             // The clock, the player and the lyrics on one axis, under the island, centered on
             // the screen as one block of what shows: the time alone, with the player, or with
-            // the lyrics too. The lyrics give up height on a short screen to stay clear of the
-            // bar and the wave. The gaps run between what's drawn: the digits, the card's glass
-            // and the lyrics' view.
+            // the lyrics too. The lyrics give up height on a short screen to stay as clear of
+            // the bottom edge as of the bar. The gaps run between what's drawn: the digits,
+            // the card's glass and the lyrics' view.
             Item {
                 id: stack
 
@@ -730,7 +693,7 @@ WlSessionLockSurface {
                 readonly property bool playerShown: playerBlock.visible
                 readonly property bool lyricsShown: playerShown && playerBlock.lyricsShown
                 readonly property real areaTop: Metrics.barTop + Metrics.pillHeight
-                readonly property real room: surface.height - surface.waveHeight - areaTop
+                readonly property real room: surface.height - 2 * areaTop
                 readonly property real clockRoom: clockBlock.inkBottom - clockBlock.inkTop
                 readonly property real lyricsRoom: Math.max(80, Math.min(180, room - clockRoom - lockPlayer.height - 4 * gap))
 

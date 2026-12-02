@@ -41,8 +41,6 @@ Singleton {
     // Snapshots of the screens just before locking, so the lock can blur out of them
     // and back. Uncompressed, since a PNG takes grim most of a second.
     readonly property string snapshotDir: Quickshell.env("XDG_RUNTIME_DIR")
-    // For the lock screen's music wave.
-    readonly property var music: cava
     // On its way or up.
     property bool covering: false
     // The bars' islands hidden while the lock is up: what they draw under it shows as it
@@ -96,7 +94,7 @@ Singleton {
             freeze();
             return ;
         }
-        waitingForWave = !still && music.playing && MusicSettings.wave;
+        waitingForWave = !still && Players.followed !== null && Players.followed.isPlaying && MusicSettings.wave;
         proceed();
     }
 
@@ -250,14 +248,9 @@ Singleton {
 
     onRestingChanged: proceed()
 
-    // The desktop's levels, followed while the lock covers the screen: the desktop's wave
-    // settles into the floor meanwhile (VisualizerShell.qml), and rises once unlocked.
-    CavaLevels {
-        id: cava
-
-        shared: true
-        // Turned off, there's no wave to follow: cava, started for the lock, would send
-        // its first levels most of a second later, in the middle of the animation.
+    // The desktop's wave lies flat while the lock covers the screen, and rises once unlocked.
+    WaveRest {
+        asking: true
         active: locker.covering && MusicSettings.wave
         onFlat: {
             if (!locker.waitingForWave)

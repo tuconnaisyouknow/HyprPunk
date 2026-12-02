@@ -2,52 +2,15 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The music's loudness per pitch, for a music wave (VisualizerWave). The desktop's runs
-// cava while a player plays and streams each frame over a socket; the lock's follows that
-// stream rather than running a second cava. The desktop's wave knows a lock is on its way
-// or up while it's followed, and tells it over the stream once it lies flat.
+// The music's loudness per pitch, for the desktop's wave (VisualizerWave): cava runs
+// while the followed player plays.
 Scope {
     id: cavaLevels
 
-    // Follows the desktop's levels instead of running cava.
-    property bool shared: false
-    // Off, a shared one stops following.
-    property bool active: true
     // Only the player the shell follows moves the wave.
     readonly property bool playing: Players.followed !== null && Players.followed.isPlaying
     // From 0 to 1, low notes first. Empty while nothing plays.
     property var levels: []
-    // The lock screens following the stream.
-    property var followers: []
-    readonly property bool followed: followers.length > 0
-    readonly property string streamPath: Quickshell.env("XDG_RUNTIME_DIR") + "/hyprpunk-music.sock"
-
-    // Told by the desktop's wave: it lies flat, so the lock can take its snapshot.
-    signal flat()
-
-    // To the lock screens following the stream.
-    function tell(line) {
-        for (const follower of followers) {
-            follower.write(line + "\n");
-            follower.flush();
-        }
-    }
-
-    // cava's frame: the levels out of 1000, separated by ';'.
-    function read(line) {
-        if (line === "flat") {
-            flat();
-            return ;
-        }
-        const levels = line.split(";").filter((value) => {
-            return value.trim() !== "";
-        }).map((value) => {
-            return Number(value) / 1000;
-        });
-        if (levels.length > 0)
-            cavaLevels.levels = levels;
-
-    }
 
     // Forgets the last frame once the wave has faded out, so the next song doesn't start from it
     Timer {
@@ -57,45 +20,20 @@ Scope {
     }
 
     TiedProcess {
-        running: !cavaLevels.shared && cavaLevels.playing
+        running: cavaLevels.playing
         program: ["cava", "-p", Quickshell.shellPath("data/visualizer.cava")]
 
+        // cava's frame: the levels out of 1000, separated by ';'.
         stdout: SplitParser {
             onRead: (line) => {
-                cavaLevels.read(line);
-                cavaLevels.tell(line);
-            }
-        }
-
-    }
-
-    SocketServer {
-        active: !cavaLevels.shared
-        path: cavaLevels.streamPath
-
-        handler: Socket {
-            id: follower
-
-            Component.onCompleted: cavaLevels.followers = cavaLevels.followers.concat([follower])
-            // The lock has gone: the connection stays around, closed.
-            onConnectedChanged: {
-                if (!connected)
-                    cavaLevels.followers = cavaLevels.followers.filter((other) => {
-                    return other !== follower;
+                const levels = line.split(";").filter((value) => {
+                    return value.trim() !== "";
+                }).map((value) => {
+                    return Number(value) / 1000;
                 });
+                if (levels.length > 0)
+                    cavaLevels.levels = levels;
 
-            }
-        }
-
-    }
-
-    Socket {
-        path: cavaLevels.streamPath
-        connected: cavaLevels.shared && cavaLevels.active
-
-        parser: SplitParser {
-            onRead: (line) => {
-                return cavaLevels.read(line);
             }
         }
 

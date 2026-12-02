@@ -373,7 +373,7 @@ While a player runs, the island holds the track's cover at its left end and an e
 either opens the player out of the island. The equalizer dances while the music plays, and a wave moves with it at the
 bottom of the desktop. Both keep the screen redrawing, which a laptop's GPU feels: the settings' Music page, or
 `hyprpunk music set equalizer true|false` and `hyprpunk music set wave true|false`, puts the music's state (playing or
-paused) in the island's equalizer's place, holds the player's still, and turns the wave off, on the lock screen too.
+paused) in the island's equalizer's place, holds the player's still, and turns the wave off.
 
 ### 🎧 AirPods
 
