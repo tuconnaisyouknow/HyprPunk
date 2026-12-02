@@ -21,6 +21,10 @@ Singleton {
     // "classic" or "liquid", the lock screen clock's glass. Switching it restyles every
     // glass surface on the spot, no restart needed.
     property string glassStyle: "classic"
+    // Only the liquid glass lets the desktop through. The classic one is solid, so
+    // nothing behind it is blurred: the compositor's blur was most of the cost of a card
+    // opening over a window.
+    readonly property bool seeThrough: glassStyle === "liquid"
     // Which windows are see-through: "all", "terminal" or "none". Hyprland's to apply,
     // the settings' to show.
     property string transparency: "terminal"

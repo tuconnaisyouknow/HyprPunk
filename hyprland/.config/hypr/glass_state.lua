@@ -1,5 +1,5 @@
--- Reads the shell's glass style saved by glassctl.sh. The liquid glass is more
--- see-through, so the layers' blur has to reach fainter pixels for it to show.
+-- Reads the shell's glass style saved by glassctl.sh. Only the liquid glass is
+-- see-through and blurred behind, and its faint pixels need the blur to reach them.
 local state = __require("lib.state")
 
 local liquid = state.line("glass-style", "classic") == "liquid"

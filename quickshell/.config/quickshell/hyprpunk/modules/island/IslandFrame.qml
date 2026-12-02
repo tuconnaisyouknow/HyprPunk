@@ -146,8 +146,7 @@ Card {
         width: frame.lerp(frame.fromWidth, 2 * Math.round(frame.targetWidth / 2), frame.travelX)
         height: frame.lerp(frame.fromHeight, frame.targetHeight, frame.travelY)
 
-        // Same look as the island it grows from: base color at 0.9, blurred, with the
-        // glass rim, and lit under the pointer as it folds back onto the island that is.
+        // Same look as the island it grows from: the panels' color, with the glass rim, and lit under the pointer as it folds back onto the island that is.
         GlassSurface {
             radius: shape.radius
             tinted: false

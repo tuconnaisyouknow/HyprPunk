@@ -167,8 +167,8 @@ is filled with the accent. **Neon emits it**: the same things become dark tubes 
 signs. The selection in a list and the button that answers light up from their edge inward instead, and levels
 (volume, brightness) stay filled in both themes, so you still read how much.
 
-The shell's glass comes in two styles: **Classic**, with crisp rims, and **Liquid**, see-through like the lock screen's
-minutes with a soft rim. Switch between them live from the settings' Appearance page, or with
+The shell's glass comes in two styles: **Classic**, solid with crisp rims, and **Liquid**, see-through and blurred
+like the lock screen's minutes, with a soft rim. Switch between them live from the settings' Appearance page, or with
 `hyprpunk glass set classic|liquid|toggle`. The login screen takes the same glass.
 
 Windows can let the wallpaper show through, blurred: **all** of them, your **terminal** alone (the default), or
@@ -210,8 +210,8 @@ The rest adapts to the machine on its own:
 - 🖱️ The touchpad toggle only matters when there's a touchpad.
 - 🖥️ Several monitors are handled by `displayctl.sh` (see Display Settings below).
 
-Some of the looks are heavy for a small machine or a virtual machine: the liquid glass (switch to **Classic** in the
-settings' Appearance page), the login screen's videos, and the 4-pass blur (`passes` in
+Some of the looks are heavy for a small machine or a virtual machine: the liquid glass, which has the compositor
+blur everything behind it (switch to **Classic**, solid, in the settings' Appearance page), the login screen's videos, and the 4-pass blur (`passes` in
 `~/.config/hypr/looknfeel.lua`).
 
 ### ▶️ Run it

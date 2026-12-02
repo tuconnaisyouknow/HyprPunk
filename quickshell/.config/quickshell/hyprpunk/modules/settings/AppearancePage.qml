@@ -18,7 +18,7 @@ SettingsPage {
         Layout.fillWidth: true
         icon: "blur_on"
         title: "Glass"
-        description: "Classic, with a crisp rim, or liquid, see-through like the lock screen's clock."
+        description: "Classic, solid with a crisp rim, or liquid, see-through like the lock screen's clock but heavier to draw."
 
         SegmentedControl {
             width: parent.width

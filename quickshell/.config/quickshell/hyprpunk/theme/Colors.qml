@@ -41,9 +41,9 @@ Singleton {
     // lights change in the same frame as the colors.
     readonly property string theme: palette.theme
 
-    // The cards and pills: the base at 0.9, blurred behind by Hyprland where the shell
-    // asks (ScreenShell).
-    readonly property color panel: alpha(base, 0.9)
+    // The cards and pills: the base, solid, or at 0.9 for the see-through glass, blurred
+    // behind by Hyprland where the shell asks (ScreenShell).
+    readonly property color panel: alpha(base, Session.seeThrough ? 0.9 : 1)
     // Search and password fields, a little see-through inside the card.
     readonly property color field: alpha(base, 0.6)
     // Recessed boxes inside the glass (the forms' inputs).

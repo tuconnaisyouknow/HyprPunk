@@ -43,8 +43,8 @@ Rectangle {
     property int spacing: Metrics.spacing.normal
     // On each side.
     property int horizontalPadding: Metrics.pillPadding
-    // The panels' card: base at 0.9, blurred behind (BlurShape). Drawn by the glass
-    // rather than the pill, so the liquid style can make it see-through.
+    // The panels' card (Colors.panel). Drawn by the glass rather than the pill, so the
+    // liquid style can make it see-through.
     readonly property color baseColor: Colors.panel
 
     implicitWidth: contentRow.implicitWidth + 2 * horizontalPadding

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Picks the shell's glass: classic, with its crisp rim, or liquid, the lock screen
+# Picks the shell's glass: classic, solid with its crisp rim, or liquid, the lock screen
 # clock's see-through glass with a soft rim. The shell watches the saved choice and
-# restyles itself on the spot, Hyprland is reloaded so its blur reaches the fainter
-# liquid glass (see glass_state.lua), and the login screen is told.
+# restyles itself on the spot, Hyprland is reloaded so it blurs behind the liquid glass
+# alone (see glass_state.lua), and the login screen is told.
 #   glassctl.sh get
 #   glassctl.sh set <classic|liquid> | toggle   from the settings
 

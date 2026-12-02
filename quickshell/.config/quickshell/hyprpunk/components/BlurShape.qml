@@ -1,4 +1,5 @@
 import QtQuick
+import qs.config
 import qs.state
 
 // The blur behind a glass drawn straight on the desktop (a pill, the privacy dots): put
@@ -16,8 +17,9 @@ Item {
     property rect place: Qt.rect(0, 0, 0, 0)
     readonly property real placeRadius: height > 0 ? radius * place.height / height : 0
     readonly property var screenState: ShellState.forScreen(Screen.name)
-    // Only in the shell's window: the lock screen's pills have nothing to blur behind.
-    readonly property bool blurred: shown && visible && screenState !== null && screenState.bar !== null && Window.window === screenState.bar.Window.window
+    // Only for the see-through glass, and in the shell's window: the lock screen's pills
+    // have nothing to blur behind.
+    readonly property bool blurred: Session.seeThrough && shown && visible && screenState !== null && screenState.bar !== null && Window.window === screenState.bar.Window.window
     property var listedOn: null
 
     function locate() {

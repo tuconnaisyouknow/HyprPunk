@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.components
+import qs.config
 import qs.modules.airpods
 import qs.modules.bar
 import qs.modules.capture
@@ -53,10 +54,12 @@ Scope {
     // more than the graphics card could draw in time. So a window as tall as the bar's
     // band asks for the pills' blur and draws nothing, under the shell's window, which only
     // asks for its open cards' and the open island's: the room the island opens into
-    // isn't the pills', and Hyprland blurred it all the same.
+    // isn't the pills', and Hyprland blurred it all the same. Only for the see-through
+    // glass: the solid one has nothing to blur.
     PanelWindow {
         id: glass
 
+        visible: Session.seeThrough
         screen: shell.screen
         color: "transparent"
         implicitHeight: Metrics.barHeight + Metrics.barMargin
@@ -106,7 +109,10 @@ Scope {
         readonly property var coveringCards: cards.filter((card) => {
             return card.covering;
         })
-        readonly property bool cardOut: coveringCards.length > 0
+        // The bar is cut out under the open cards only when their glass would let it
+        // through: a solid card already hides it, and the cut-out redraws the bar into a
+        // picture at every frame.
+        readonly property bool barCutOut: Session.seeThrough && coveringCards.length > 0
 
         screen: shell.screen
         color: "transparent"
@@ -116,7 +122,7 @@ Scope {
         // enough: Hyprland only blurs where the glass is drawn (ignore_alpha), its round
         // corners as drawn. Rounded here too, a row of pixels at a time, it blurred again
         // for every row, a hundred times a frame, and the island opened at half the rate.
-        BackgroundEffect.blurRegion: cardBlur
+        BackgroundEffect.blurRegion: Session.seeThrough ? cardBlur : null
         // On demand rather than exclusive: the focus grab already hands it the keyboard
         // while a card that closes on a click outside is open, and with both, Hyprland
         // held back the window's frames (a card took seconds to open).
@@ -156,21 +162,21 @@ Scope {
 
         }
 
-        // While a card is open, the bar is drawn cut out under it: the compositor's blur
+        // While a see-through card is open, the bar is drawn cut out under it: the compositor's blur
         // only softens what's behind the window, so the card's glass would let the pills
         // under it show through sharp.
         ShaderEffectSource {
             id: barImage
 
             sourceItem: bar
-            hideSource: window.cardOut
-            live: window.cardOut
+            hideSource: window.barCutOut
+            live: window.barCutOut
             visible: false
         }
 
         MultiEffect {
             anchors.fill: bar
-            visible: window.cardOut
+            visible: window.barCutOut
             source: barImage
             maskEnabled: true
             maskInverted: true
@@ -187,7 +193,7 @@ Scope {
 
             sourceItem: cardShapes
             hideSource: true
-            live: window.cardOut
+            live: window.barCutOut
             visible: false
         }
 
@@ -452,7 +458,7 @@ Scope {
         Variants {
             id: cardBlurShapes
 
-            model: window.coveringCards
+            model: Session.seeThrough ? window.coveringCards : []
 
             Region {
                 required property var modelData

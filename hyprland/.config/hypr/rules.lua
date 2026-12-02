@@ -41,11 +41,12 @@ hl.window_rule({
 -- LAYER RULES --
 -----------------
 
--- The shell asks for the blur behind its pills and cards itself, shape by shape. Its
--- tooltips can't: blur what they draw, not the empty space around
+-- The shell asks for the blur behind its see-through pills and cards itself, shape by
+-- shape. Its tooltips can't: blur what they draw, not the empty space around. The solid
+-- glass lets nothing through, so nothing is blurred
 hl.layer_rule({
   match = { namespace = "hyprpunk-shell" },
-  blur_popups = true,
+  blur_popups = glass.liquid,
   ignore_alpha = glass.ignore_alpha,
 })
 
