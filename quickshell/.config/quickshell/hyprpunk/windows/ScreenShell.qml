@@ -103,16 +103,12 @@ Scope {
         id: window
 
         readonly property var cards: bar.ownCards.concat([controlCenter, sessionMenu, wallpaperPicker, themePicker, appLauncher, clipboardPanel, emojiPanel, keybindingsPanel, configPanel, screenshotMenu, polkitPrompt, fileChooserPanel, screenSharePanel, notifications, airPodsCard, islandFrame])
-        // The cards out, from the moment they open until folded back: only they have a
-        // shape to cut out of the bar and to blur behind. Listing the closed ones too, each
-        // followed the island's shape as it moved, at every frame of its opening.
-        readonly property var coveringCards: cards.filter((card) => {
-            return card.covering;
-        })
         // The bar is cut out under the open cards only when their glass would let it
         // through: a solid card already hides it, and the cut-out redraws the bar into a
         // picture at every frame.
-        readonly property bool barCutOut: Session.seeThrough && coveringCards.length > 0
+        readonly property bool barCutOut: Session.seeThrough && cards.some((card) => {
+            return card.covering;
+        })
 
         screen: shell.screen
         color: "transparent"
@@ -203,16 +199,21 @@ Scope {
             width: bar.width
             height: bar.height
 
+            // A shape per card, made once, which only reads its card's place while the card
+            // is out: a closed card doesn't follow the island as it moves, and a card
+            // opening rebuilds nothing. A list of the cards out was made again at each
+            // opening and folding, and every shape with it.
             Repeater {
-                model: window.coveringCards
+                model: Session.seeThrough ? window.cards : []
 
                 Rectangle {
                     required property var modelData
+                    readonly property rect shape: modelData.covering ? modelData.cardRect : Qt.rect(0, 0, 0, 0)
 
-                    x: modelData.cardRect.x
-                    y: modelData.cardRect.y
-                    width: modelData.cardRect.width
-                    height: modelData.cardRect.height
+                    x: shape.x
+                    y: shape.y
+                    width: shape.width
+                    height: shape.height
                     radius: modelData.cardRadius
                 }
 
@@ -455,18 +456,20 @@ Scope {
             height: bar.islandPill.height
         }
 
+        // A box per card, like the cut-out's shapes.
         Variants {
             id: cardBlurShapes
 
-            model: Session.seeThrough ? window.coveringCards : []
+            model: Session.seeThrough ? window.cards : []
 
             Region {
                 required property var modelData
+                readonly property rect shape: modelData.covering ? modelData.cardRect : Qt.rect(0, 0, 0, 0)
 
-                x: modelData.cardRect.x
-                y: modelData.cardRect.y
-                width: modelData.cardRect.width
-                height: modelData.cardRect.height
+                x: shape.x
+                y: shape.y
+                width: shape.width
+                height: shape.height
             }
 
         }

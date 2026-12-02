@@ -22,12 +22,14 @@ PillPopup {
     // The cover settles during the first 70%, so it never crosses the fading-in title, and
     // stays in its slot as the card bounces past its ends.
     readonly property real flight: Math.max(0, Math.min(1, progress / 0.7))
-    // The island as you see it, zoomed under the pointer, which they start from.
-    readonly property real zoomX: 1 + 2 * islandPill.spreadX / Math.max(islandPill.width, 1)
-    readonly property real zoomY: 1 + 2 * islandPill.spreadY / Math.max(islandPill.height, 1)
+    // The island as you see it, zoomed under the pointer, which they start from. What
+    // they fly from is only read while the card is out: closed, the cover and the
+    // equalizer followed the island at each frame of any other card's opening.
+    readonly property real zoomX: covering ? 1 + 2 * islandPill.spreadX / Math.max(islandPill.width, 1) : 1
+    readonly property real zoomY: covering ? 1 + 2 * islandPill.spreadY / Math.max(islandPill.height, 1) : 1
     // The island's middle, from the left edge of the content's room, which stays put on
     // screen while the shape grows (PillPopup): the shape's own edge moves.
-    readonly property real islandMiddle: bar.width / 2 + islandPill.centerOffset - x
+    readonly property real islandMiddle: covering ? bar.width / 2 + islandPill.centerOffset - x : 0
     // The cover's and the equalizer's slot in the island.
     readonly property real slotSize: Metrics.pillHeight - 2 * Metrics.islandMusicInset
     // They show while the card is the island's, or folds back onto the island's music.
@@ -42,6 +44,9 @@ PillPopup {
     // take: they rest in the island's slots as the shape goes past them. On whole pixels:
     // thin bars sliding across half pixels shimmer.
     function flyX(islandX, playerX, size) {
+        if (!covering)
+            return 0;
+
         const start = islandMiddle + (islandX + slotSize / 2 - islandPill.width / 2) * zoomX;
         const end = musicPlayerCard.x + playerX;
         const left = frame.steadyShape.x - x;
@@ -52,6 +57,9 @@ PillPopup {
     // Kept off the shape's bottom edge the same way, from a slot of the island given from
     // its top.
     function flyY(islandY, playerY, size) {
+        if (!covering)
+            return 0;
+
         const start = islandY + slotSize / 2;
         const y = start + (playerY - start) * flight;
         const bottom = frame.steadyShape.y + frame.steadyShape.height - frameContent.y;

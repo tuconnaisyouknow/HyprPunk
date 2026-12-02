@@ -101,8 +101,11 @@ in that surface (a card's preview, its pinned state, the page shown).
 - **A card never opens over another.** The cards of other pills it would cover
   (`Card.openRect`) fold back first, and it grows once they're gone (`Card.showing`,
   `ScreenShell.makeRoom`). A prompt can't be pushed away: nothing opens over it.
-- **The shell's window is never resized:** Hyprland shows a resized layer's new buffer
-  in its old box for a frame.
+- **The shell's window is never resized:** Hyprland skips a layer whose buffer is bigger
+  than its box for a frame, and Qt's render thread can send a frame of the old size with
+  the new size request. Done between two frames it works, but sizing the window to what
+  it shows was measured not to pay: with a window behind, Hyprland redraws it at each of
+  the shell's frames whatever the shell changed (FRAMES-FOLLOWUP.md, 2026-12-02).
 - **Blur is asked for shape by shape, by a window no bigger than it needs.** Hyprland
   blurs the whole of a window that asks for blur, again at every frame something moves
   behind it. So the pills' blur belongs to a second window, the bar's band, that draws
@@ -118,8 +121,8 @@ in that surface (a card's preview, its pinned state, the page shown).
   Then it's kept. While closed, its content is `visible: false`, holds no `ServiceRef`,
   and nothing in it animates, recomputes a list or keeps a live `ShaderEffectSource` or
   layer. Nor does it follow the island: a closed card has no place to open to
-  (`IslandFrame.openRect`), and only the cards out have a shape to cut or blur
-  (`coveringCards`).
+  (`IslandFrame.openRect`), and a card's shape to cut or blur only reads its place while
+  it's out (`ScreenShell`).
 - **A surface is a view.** It binds to services and state, and holds only presentation
   state of its own: the selected entry, the scroll, the page.
 

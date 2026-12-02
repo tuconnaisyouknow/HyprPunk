@@ -199,7 +199,17 @@ Item {
 
         Layout.fillWidth: true
         implicitHeight: 48
-        onValuesChanged: requestPaint()
+        // Drawn only while it shows: closed, the card would draw it again every second.
+        onValuesChanged: {
+            if (visible)
+                requestPaint();
+
+        }
+        onVisibleChanged: {
+            if (visible)
+                requestPaint();
+
+        }
         onWidthChanged: requestPaint()
         onPaint: {
             const ctx = getContext("2d");

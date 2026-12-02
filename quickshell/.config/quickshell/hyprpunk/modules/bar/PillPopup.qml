@@ -442,11 +442,12 @@ Card {
     }
 
     // Cut by the island's shape without its bounce: going past the island as it folds
-    // back, the shape would cut into what the island shows.
+    // back, the shape would cut into what the island shows. Only read while the card is
+    // out: closed, every island card followed the island's shape at each of its frames.
     ClippingRectangle {
         id: carriedClip
 
-        readonly property rect steady: popup.frame !== null ? popup.frame.steadyShape : Qt.rect(0, 0, 0, 0)
+        readonly property rect steady: popup.frame !== null && popup.covering ? popup.frame.steadyShape : Qt.rect(0, 0, 0, 0)
 
         x: steady.x - popup.x
         y: steady.y - popup.y
