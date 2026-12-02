@@ -678,7 +678,7 @@ Item {
         animated: view.animated
         contentWidth: osdContent.implicitWidth
         contentHeight: osdContent.implicitHeight
-        padding: Metrics.islandOsdPadding
+        padding: Metrics.pillPadding
         islandHeight: Metrics.islandOsdHeight
 
         IslandOsd {

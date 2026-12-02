@@ -35,9 +35,8 @@ Singleton {
     readonly property int islandMusicInset: spacing.normal
     // An OSD takes the island over at its own height, only wider: the change is enough to
     // notice it. The lock's island takes the same shape, to take over from the bar's
-    // without a jump.
+    // without a jump. Its content sits as far from the ends as a pill's does.
     readonly property int islandOsdHeight: pillHeight
-    readonly property int islandOsdPadding: spacing.huge
     // The island alone opens under the pointer (IslandView.open): the time a little bigger
     // over the date, between two sides of two lines each (IslandSide), every line as tall
     // as the inside of a pill, and the music's line under them while a player runs.
