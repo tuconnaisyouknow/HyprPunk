@@ -107,7 +107,6 @@ Column {
 
                             return "";
                         }
-                        filled: entry.modelData.checkState === Qt.Checked
                         color: entry.modelData.checkState === Qt.Checked ? Colors.primary : Colors.secondary
                         size: Metrics.text.emphasis
                     }

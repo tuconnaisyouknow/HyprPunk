@@ -275,7 +275,6 @@ Scope {
                                     Icon {
                                         Layout.preferredWidth: 24
                                         text: tab.modelData.icon
-                                        filled: tab.chosen
                                         color: tab.chosen ? Colors.over(Colors.primary) : Colors.secondary
                                         size: Metrics.text.title
                                     }

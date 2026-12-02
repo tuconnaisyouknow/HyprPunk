@@ -53,7 +53,6 @@ Item {
         // stick out of so narrow a box, off centre.
         width: button.label !== "" ? Math.min(implicitWidth, button.width - 2 * Metrics.spacing.large) : implicitWidth
         icon: button.icon
-        filled: button.active
         text: button.label
         elide: Text.ElideRight
         color: button.accent ? Colors.over(Colors.primary) : button.active ? Colors.primary : Colors.secondary

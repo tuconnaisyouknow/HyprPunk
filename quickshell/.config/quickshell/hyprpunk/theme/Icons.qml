@@ -6,27 +6,6 @@ import Quickshell
 // The status icons the bar, the island and the control center share, so the same
 // level always gets the same Material Symbols icon (Icon draws them by name).
 Singleton {
-    // Icons that change into one another, by family: Icon goes from one to the other
-    // (IconMorph) rather than swapping.
-    readonly property var family: {
-        const families = {
-            "volume": ["volume_up", "volume_down", "volume_mute", "volume_off"],
-            "brightness": ["brightness_low", "brightness_medium", "brightness_high"],
-            "wifi": ["signal_wifi_0_bar", "network_wifi_1_bar", "network_wifi_2_bar", "network_wifi_3_bar", "signal_wifi_4_bar", "network_wifi_1_bar_locked", "network_wifi_2_bar_locked", "network_wifi_3_bar_locked", "signal_wifi_4_bar_lock", "signal_wifi_off"],
-            "battery": ["battery_android_0", "battery_android_1", "battery_android_2", "battery_android_3", "battery_android_4", "battery_android_5", "battery_android_6", "battery_android_full", "battery_android_bolt"],
-            "play": ["play_arrow", "pause"],
-            "shuffle": ["shuffle", "shuffle_on"],
-            "repeat": ["repeat", "repeat_on", "repeat_one", "repeat_one_on"]
-        };
-        const family = {};
-        for (const name in families) {
-            for (const icon of families[name])
-                family[icon] = name;
-
-        }
-        return family;
-    }
-
     // volume in %, 0 to 100.
     function volume(volume, muted) {
         if (muted)

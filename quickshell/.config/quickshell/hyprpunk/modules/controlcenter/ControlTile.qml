@@ -67,7 +67,6 @@ ControlBlock {
             Icon {
                 anchors.centerIn: parent
                 text: tile.icon
-                filled: tile.active
                 color: tile.active ? Colors.over(Colors.primary) : Colors.primary
                 size: Metrics.text.title
             }

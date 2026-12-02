@@ -10,8 +10,6 @@ Item {
     id: iconText
 
     property string icon
-    // The icon fills in while what it stands for is on.
-    property alias filled: iconLabel.filled
     property string text
     property color color: Colors.primary
     // The value's font, whose size the icon takes too.

@@ -74,7 +74,6 @@ Column {
             text: "bolt"
             color: Colors.green
             size: Metrics.text.title
-            filled: true
         }
 
         Text {

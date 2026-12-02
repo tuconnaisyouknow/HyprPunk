@@ -51,7 +51,6 @@ Item {
         height: implicitHeight
         visible: share > 0
         opacity: share
-        filled: true
 
         InkMetrics {
             id: ink

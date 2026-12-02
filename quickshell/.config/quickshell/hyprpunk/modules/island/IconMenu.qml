@@ -110,7 +110,6 @@ IslandPanel {
                         Icon {
                             anchors.centerIn: parent
                             text: entryCard.modelData.icon
-                            filled: entryCard.selected
                             color: entryCard.armed ? Colors.over(Colors.red) : entryCard.selected ? Colors.over(Colors.primary) : Colors.primary
                             size: 24
 

@@ -113,7 +113,6 @@ Item {
 
                     Icon {
                         text: segment.modelData.icon
-                        filled: segment.chosen
                         color: segment.chosen ? Colors.over(Colors.primary) : Colors.primary
                         size: control.compact ? 16 : 20
 

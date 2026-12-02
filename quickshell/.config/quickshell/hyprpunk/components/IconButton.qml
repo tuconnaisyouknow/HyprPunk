@@ -50,7 +50,6 @@ Item {
 
         anchors.centerIn: parent
         text: button.icon
-        filled: button.lit
         color: button.lit || button.hovered ? Colors.primary : Colors.secondary
         size: button.iconSize
 

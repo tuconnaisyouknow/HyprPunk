@@ -44,7 +44,6 @@ ControlBlock {
 
         Icon {
             text: row.icon
-            filled: row.highlighted
             color: row.highlighted ? Colors.primary : Colors.secondary
             size: Metrics.text.title
         }
