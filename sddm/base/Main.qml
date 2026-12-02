@@ -539,7 +539,8 @@ Rectangle {
         }
 
         // The time in the middle, as the lock screen draws it alone: the hours in the accent,
-        // the minutes in glass like the pills, the digits centered on the screen.
+        // the minutes in glass like the pills, the digits centered on the screen, with a dark
+        // halo for the light videos.
         Item {
             id: clockBlock
 
@@ -566,6 +567,11 @@ Rectangle {
 
             Row {
                 id: timeRow
+
+                layer.enabled: true
+
+                layer.effect: TextHalo {
+                }
 
                 RollingText {
                     id: hours
@@ -603,6 +609,12 @@ Rectangle {
                 font.family: Metrics.displayFont
                 font.pixelSize: 52
                 font.weight: Font.Bold
+                layer.enabled: visible
+
+                layer.effect: TextHalo {
+                    blurMax: 8
+                }
+
             }
 
             transform: Translate {
