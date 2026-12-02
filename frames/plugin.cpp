@@ -1,6 +1,7 @@
 // The HyprPunk.Frames QML module: importing it puts the frame driver in charge of the
-// process's animations (framedriver.cpp), and of what each engine builds in the
-// background between frames (frameincubator.cpp). It has no types of its own.
+// process's animations (framedriver.cpp), of what each engine builds in the background
+// between frames (frameincubator.cpp), and of the empty texts Qt would rebuild at every
+// move (emptytext.cpp). It has no types of its own.
 #include "framedriver.h"
 #include "frameincubator.h"
 

@@ -9,6 +9,7 @@
 //                                                 frame time, clock (µs), window size
 #include "framedriver.h"
 
+#include "emptytext.h"
 #include "frameincubator.h"
 
 #include <chrono>
@@ -121,6 +122,7 @@ bool FrameDriver::eventFilter(QObject* watched, QEvent* event) {
         return true;
     }
     state->drawing = drawsFrame(window);
+    EmptyText::release(window);
     windowFrame(window, *state);
     return false;
 }
