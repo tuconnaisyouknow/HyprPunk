@@ -770,6 +770,12 @@ WlSessionLockSurface {
                         id: timeRow
 
                         opacity: Math.max(surface.unseen, surface.ease(surface.flight, 0.05, 0.45))
+                        // Straight on the wallpaper once out of the island's glass.
+                        layer.enabled: true
+
+                        layer.effect: TextHalo {
+                            strength: surface.ease(surface.flight, 0.05, 1)
+                        }
 
                         RollingText {
                             id: hours
@@ -806,6 +812,13 @@ WlSessionLockSurface {
                         font.family: Metrics.displayFont
                         font.pixelSize: 52
                         font.weight: Font.Bold
+                        layer.enabled: visible
+
+                        layer.effect: TextHalo {
+                            strength: surface.ease(surface.flight, 0.05, 1)
+                            blurMax: 8
+                        }
+
                     }
 
                     // The island's time as the island draws it, as wide as the clock: at the
@@ -907,6 +920,7 @@ WlSessionLockSurface {
                     synced: Lyrics.synced
                     current: lockPlayer.lyricsLine
                     creditColor: Colors.secondary
+                    haloed: true
                     onSeekRequested: (seconds) => {
                         return Music.seek(seconds);
                     }

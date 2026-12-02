@@ -24,6 +24,8 @@ Item {
     property bool handScrolled: false
     // The LRCLIB credit: dim on a card, brighter straight over a wallpaper.
     property color creditColor: Colors.off
+    // Straight over a wallpaper: a dark halo keeps the lines readable on a light one.
+    property bool haloed: false
     // False until the player's position is known, so the view can start right on the
     // current line instead of scrolling down to it from the top.
     property bool ready: true
@@ -129,7 +131,7 @@ Item {
         contentHeight: column.height
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        // The top and bottom lines fade out under the card's edges.
+        // The top and bottom lines fade out under the card's edges (fadeMask).
         layer.enabled: true
         onMovementStarted: {
             view.handScrolled = true;
@@ -187,7 +189,10 @@ Item {
             token: Motion.lyrics.follow
         }
 
-        layer.effect: MultiEffect {
+        layer.effect: TextHalo {
+            shadowEnabled: view.haloed
+            blurMax: 8
+            autoPaddingEnabled: false
             maskEnabled: true
             maskSource: fadeMask
             maskThresholdMin: 0
