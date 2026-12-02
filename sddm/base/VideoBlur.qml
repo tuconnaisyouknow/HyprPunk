@@ -26,6 +26,7 @@ ShaderEffectSource {
         width: blur.width + 2 * blur.reach
         height: blur.height + 2 * blur.reach
         sourceItem: blur.video
+        live: blur.live
         sourceRect: Qt.rect((blur.x - blur.reach) * blur.zoom, (blur.y - blur.reach) * blur.zoom, width * blur.zoom, height * blur.zoom)
         visible: false
     }

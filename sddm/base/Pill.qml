@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 
 // One of the bar's pills, as the shell draws them: its glass, with its content in a row,
-// over the video blurred behind it. Hyprland blurs what's behind the shell's glass: here
-// the pill shows its own piece of the blurred video (backdrop.frag).
+// over the video blurred behind it when the glass is see-through. Hyprland blurs what's
+// behind the shell's glass: here the pill shows its own piece of the blurred video
+// (backdrop.frag).
 Rectangle {
     id: pill
 
@@ -74,6 +75,7 @@ Rectangle {
 
         anchors.fill: parent
         z: -2
+        visible: Colors.seeThrough
         fragmentShader: "backdrop.frag.qsb"
     }
 

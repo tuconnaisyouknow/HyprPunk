@@ -17,8 +17,11 @@ QtObject {
     // Neon emits its light, daydream receives it: what's lit is a dark tube glowing at
     // its edge in neon, a shape filled with its color in daydream (Light).
     readonly property bool emits: config.theme === "neon"
-    // The pills: the base at 0.9, over the video blurred behind them (Pill).
-    readonly property color panel: alpha(base, 0.9)
+    // Only the liquid glass lets the video through, blurred (Pill). The classic one is
+    // solid, as in the shell.
+    readonly property bool seeThrough: config.glass === "liquid"
+    // The pills: the base, solid, or at 0.9 for the see-through glass.
+    readonly property color panel: alpha(base, seeThrough ? 0.9 : 1)
 
     // A color with its alpha replaced.
     function alpha(color, opacity) {

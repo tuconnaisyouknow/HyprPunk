@@ -301,6 +301,8 @@ Rectangle {
             blurMax: 24
             brightness: -0.015
             saturation: 0.2
+            // Only the see-through glass shows it.
+            live: Colors.seeThrough
         }
 
         // And under the clock's minutes, blurred and dimmed as the lock screen has its
