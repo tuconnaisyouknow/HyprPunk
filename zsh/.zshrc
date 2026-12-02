@@ -1,8 +1,9 @@
 # Everything a new terminal's zsh loads. Your own bits go in ~/.personalrc and
 # ~/.completionrc, so git pull never clashes with them.
 
-# A little hello in every new terminal, but not in each tmux pane
-if [[ -z "$TMUX" ]]; then
+# A little hello in every new terminal, but not in each tmux pane, nor in a window too
+# small to show it whole: its 95 by 18 block (fastfetch's config), then the prompt's 3
+if [[ -z "$TMUX" ]] && (( COLUMNS >= 95 && LINES >= 21 )); then
   command -v fastfetch >/dev/null 2>&1 && fastfetch
 fi
 
