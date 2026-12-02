@@ -17,7 +17,7 @@ IslandPanel {
     property string message: ""
     property string actionId: ""
     property string iconSource: ""
-    readonly property int cardPadding: 18
+    readonly property int cardPadding: Metrics.spacing.large
     // Polkit is checking the password, or hasn't asked for it yet.
     readonly property bool waiting: flow !== null && !flow.isResponseRequired
     readonly property var identities: flow ? flow.identities : []
