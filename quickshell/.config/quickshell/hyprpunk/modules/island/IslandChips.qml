@@ -5,7 +5,7 @@ import qs.state
 import qs.services
 
 // What the island shows after the time: the privacy dot, the recording, the
-// notifications waiting, and the updates when the island is alone in the bar. The bar's
+// notifications waiting, and the updates when the bar shows them. The bar's
 // island and the lock screen's both use it: the lock starts from the island as it was
 // and keeps the privacy dot and the recording once the time has left with the
 // notifications and the updates.
@@ -17,7 +17,7 @@ Row {
     // too when theirs does: the lock keeps them out of sight.
     property bool shown: true
     property bool notificationsShown: shown
-    // The update packages waiting, which have no pill of their own then (Bar.islandUpdates).
+    // The update packages waiting, which have no pill of their own (Bar.islandUpdates).
     property bool updatesShown: false
     property bool animated: true
     // In the bar, a click on the recording stops it, one on the updates runs them. The lock

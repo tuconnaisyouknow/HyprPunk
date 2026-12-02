@@ -65,10 +65,10 @@ The clock's island grows into every panel, the password prompts for admin rights
 | Player and Lyrics | Workspace Preview |
 | ![music](./assets/screenshots/music.png) | ![workspace-preview](./assets/screenshots/workspace-preview.png) |
 
-Keep the bar with the pills you want, or the island alone (`Super + I`, Bar). Alone, it opens under the pointer
+Keep the bar with the pills you want, or the island alone (`Super + I`, Bar). Either way, the package updates
+waiting show as a chip beside the island's time. Alone, the island opens under the pointer
 onto the time over the date, your workspaces over the wallpaper and its theme, the control center's icons
-over the processor and memory, and what plays across the bottom, the cover and equalizer gliding down to it; the
-updates show as a chip beside the time, and
+over the processor and memory, and what plays across the bottom, the cover and equalizer gliding down to it, and
 the control center, the player, the system monitor and the workspace preview grow out of it like the calendar. A
 hidden pill's card still opens with its shortcut.
 

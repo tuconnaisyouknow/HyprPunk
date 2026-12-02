@@ -4,8 +4,8 @@ import qs.components
 import qs.config
 
 // The settings' bar page: the bar with the pills you keep, or the island alone, which
-// opens under the pointer. The updates stay as a chip in the island alone, the other pills
-// have no place there.
+// opens under the pointer. The updates are a chip in the island in both, the other pills
+// have no place in the island alone.
 SettingsPage {
     id: page
 
@@ -26,7 +26,7 @@ SettingsPage {
         "name": "updates",
         "icon": "package_2",
         "title": "Updates",
-        "description": "The packages waiting, as they come. In the island alone, a chip beside the time.",
+        "description": "The packages waiting, as they come, in a chip beside the island's time.",
         "island": true
     }, {
         "name": "control",

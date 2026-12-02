@@ -12,9 +12,9 @@ import qs.theme
 
 // The bar along the top of each screen, a row of pills: workspaces and resources on
 // the left, the dynamic island in the middle, with the music's cover and equalizer at its
-// ends, updates and the control pill on the right. A click on a pill opens its card, the
-// workspaces also preview on hover. The island's cards hold the calendar with the
-// notifications waiting, and the player.
+// ends, the control pill on the right. A click on a pill opens its card, the workspaces
+// also preview on hover. The island's cards hold the calendar with the notifications
+// waiting, and the player, and the updates waiting show in it as a chip.
 // You keep the pills you want, or only the island (BarSettings): then it opens under the
 // pointer onto your workspaces and the control center's icons (IslandPill), and its
 // cards hold the rest.
@@ -73,9 +73,9 @@ Item {
     readonly property Item content: barContent
     // Only the island: the pills fly away, and the island holds what they opened.
     readonly property bool islandOnly: BarSettings.island
-    // The updates then have no pill of their own: the island shows them as a chip, the
-    // lock's too, which lets them go with the time and brings them back with it.
-    readonly property bool islandUpdates: islandOnly && BarSettings.shows("updates")
+    // The updates have no pill of their own: the island shows them as a chip, the lock's
+    // too, which lets them go with the time and brings them back with it.
+    readonly property bool islandUpdates: BarSettings.shows("updates")
     // The island and the control pill themselves, for the cards that show their content
     // while they cover them (PillContent).
     readonly property alias islandItem: island
@@ -290,33 +290,6 @@ Item {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.topMargin: Metrics.barTop
-
-            // Package updates waiting: a click runs them in your terminal.
-            DropInSlot {
-                shown: Updates.count > 0 && bar.keeps("updates")
-                gapAfter: false
-
-                Pill {
-                    clickable: true
-                    tip: "Install the updates in a terminal"
-                    onClicked: Updates.upgrade()
-
-                    IconText {
-                        icon: "package_2"
-                        font.pixelSize: Metrics.pill.label
-
-                        // Keeps the last count while the pill flies away.
-                        Binding on text {
-                            when: Updates.count > 0
-                            value: String(Updates.count)
-                            restoreMode: Binding.RestoreNone
-                        }
-
-                    }
-
-                }
-
-            }
 
             DropInSlot {
                 id: controlSlot

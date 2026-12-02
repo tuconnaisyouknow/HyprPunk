@@ -2,7 +2,7 @@ import QtQuick
 import qs.components
 import qs.theme
 
-// A spot in the bar for a pill that comes and goes, like the updates or a pill you hide.
+// A spot in the bar for a pill that comes and goes, like one you hide.
 // Room opens up, the pill drops in from above and bounces into place; when it leaves,
 // it flies back up and the room closes behind it. Put the pill inside as its only child.
 // Gone, the pill waits back in its place, out of sight: a card opened with its shortcut

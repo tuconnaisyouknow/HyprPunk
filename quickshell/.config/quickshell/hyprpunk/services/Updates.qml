@@ -5,15 +5,15 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// The pending package updates, official repos and AUR counted together, for the bar's
-// updates pill. Checked at startup, as often as the settings say (UpdateSettings), and
-// after anything pacman does, from the pill or from a terminal. With the pill hidden
+// The pending package updates, official repos and AUR counted together, for the island's
+// updates chip. Checked at startup, as often as the settings say (UpdateSettings), and
+// after anything pacman does, from the chip or from a terminal. With the chip hidden
 // (BarSettings), it counts nothing. And the HyprPunk you have, read at startup
 // and each time someone looks (ServiceRef: the settings' updates page).
 Singleton {
     id: updates
 
-    // Only while the bar shows them: the pill, or the island's chip.
+    // Only while the island's chip shows them.
     readonly property bool counting: BarSettings.shows("updates")
     readonly property int count: counting ? found : 0
     property int found: 0

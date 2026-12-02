@@ -53,7 +53,7 @@ SettingsPage {
         Layout.fillWidth: true
         icon: "package_2"
         title: "Packages"
-        description: "The bar shows how many can be updated, and updates them on a click."
+        description: "The island shows how many can be updated, and updates them on a click."
 
         ActionRow {
             width: parent.width

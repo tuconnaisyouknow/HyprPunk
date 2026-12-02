@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Saves how the bar looks: the bar with the pills it keeps, or the island alone, which
 # opens under the pointer onto your workspaces and the control center's icons. The island
-# always stays, and alone it shows the updates as a chip. A pill you hide keeps its card,
+# always stays, and shows the updates as a chip unless you hide them. A pill you hide keeps its card,
 # opened by its shortcut. The shell watches the file (Bar.qml); its
 # settings window and `hyprpunk bar` come here.
 #   barctl.sh get                                every setting, as key=value
