@@ -54,12 +54,12 @@ Scope {
     // more than the graphics card could draw in time. So a window as tall as the bar's
     // band asks for the pills' blur and draws nothing, under the shell's window, which only
     // asks for its open cards' and the open island's: the room the island opens into
-    // isn't the pills', and Hyprland blurred it all the same. Only for the see-through
-    // glass: the solid one has nothing to blur.
+    // isn't the pills', and Hyprland blurred it all the same. The solid glass asks for no
+    // blur (BlurShape), but the window stays: mapped once the shell's was, on a switch
+    // to the liquid glass, it went over it and blurred the island.
     PanelWindow {
         id: glass
 
-        visible: Session.seeThrough
         screen: shell.screen
         color: "transparent"
         implicitHeight: Metrics.barHeight + Metrics.barMargin
