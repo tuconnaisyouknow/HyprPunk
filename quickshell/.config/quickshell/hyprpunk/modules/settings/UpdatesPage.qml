@@ -6,7 +6,8 @@ import qs.services
 import qs.theme
 
 // The settings' updates page: the HyprPunk you have and updating it, whether you're told
-// at login when there's a new one, and the bar's count of package updates.
+// at login when there's a new one, and the packages: updating them, and how often the bar
+// counts them (whether it shows them is on the bar page).
 SettingsPage {
     id: page
 
@@ -51,11 +52,8 @@ SettingsPage {
     SettingRow {
         Layout.fillWidth: true
         icon: "package_2"
-        title: "Package updates"
-        description: "The bar shows how many packages can be updated, and updates them on a click."
-        checkable: true
-        checked: UpdateSettings.packages
-        onToggled: UpdateSettings.set("packages", !UpdateSettings.packages)
+        title: "Packages"
+        description: "The bar shows how many can be updated, and updates them on a click."
 
         ActionRow {
             width: parent.width
@@ -68,7 +66,7 @@ SettingsPage {
 
     SettingRow {
         Layout.fillWidth: true
-        enabled: UpdateSettings.packages
+        enabled: Updates.counting
         opacity: enabled ? 1 : Colors.offOpacity
         icon: "timer"
         title: "Look for them every"

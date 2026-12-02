@@ -4,11 +4,10 @@ import QtQuick
 import Quickshell
 
 // How updates reach you, saved by updatesctl.sh: the notification at login when HyprPunk
-// has one (update-notify.sh reads it), and the bar's count of package updates
-// (Updates.qml), how often it asks.
+// has one (update-notify.sh reads it), and how often the bar counts the package updates
+// (Updates.qml). Whether it shows them is the bar's (BarSettings).
 Singleton {
     readonly property bool hyprpunk: file.values.hyprpunk !== "false"
-    readonly property bool packages: file.values.packages !== "false"
     // In minutes, null until the file is read.
     readonly property var interval: file.values.interval ? parseInt(file.values.interval) : null
 

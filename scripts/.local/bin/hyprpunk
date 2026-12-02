@@ -24,7 +24,7 @@
 #   hyprpunk apps ...      the terminal, browser, files and music apps (appsctl.sh)
 #   hyprpunk launcher ...  the launcher's pinned and hidden apps (launcherctl.sh)
 #   hyprpunk battery ...   the battery's warnings and what a critical one does (batteryctl.sh)
-#   hyprpunk updates ...   the update notification and the package count (updatesctl.sh)
+#   hyprpunk updates ...   the update notification and how often packages are counted (updatesctl.sh)
 #   hyprpunk weather ...   where the calendar's weather is for (weatherctl.sh)
 set -euo pipefail
 
@@ -55,7 +55,7 @@ Usage: hyprpunk <command> [arguments]
   apps       get, set <terminal|browser|files|music> <command> [desktop entry]
   launcher   get, pin|unpin|hide|show <desktop entry>
   battery    get, set <low|critical> <percent>, set action <none|suspend|poweroff>
-  updates    get, set <hyprpunk|packages|interval> <value>
+  updates    get, set <hyprpunk|interval> <value>
   weather    get, set mode <auto|city>, set city <name>, search <name>, fetch
 EOF
 }

@@ -7,13 +7,15 @@ import qs.config
 
 // The pending package updates, official repos and AUR counted together, for the bar's
 // updates pill. Checked at startup, as often as the settings say (UpdateSettings), and
-// after anything pacman does, from the pill or from a terminal. Turned off there, it
-// counts nothing and the pill stays hidden. And the HyprPunk you have, read at startup
+// after anything pacman does, from the pill or from a terminal. With the pill hidden
+// (BarSettings), it counts nothing. And the HyprPunk you have, read at startup
 // and each time someone looks (ServiceRef: the settings' updates page).
 Singleton {
     id: updates
 
-    readonly property int count: UpdateSettings.packages ? found : 0
+    // Only while the bar shows them: the pill, or the island's chip.
+    readonly property bool counting: BarSettings.shows("updates")
+    readonly property int count: counting ? found : 0
     property int found: 0
     // Asked while a check was running: it would only see the state from before.
     property bool checkAgain: false
@@ -22,7 +24,7 @@ Singleton {
     property string version: ""
 
     function check() {
-        if (!UpdateSettings.packages)
+        if (!updates.counting)
             return;
 
         if (countProcess.running)
@@ -99,7 +101,7 @@ Singleton {
     // the count back on counts at once, like the startup.
     Timer {
         interval: (UpdateSettings.interval || 15) * 60 * 1000
-        running: UpdateSettings.packages
+        running: updates.counting
         repeat: true
         triggeredOnStart: true
         onTriggered: updates.check()

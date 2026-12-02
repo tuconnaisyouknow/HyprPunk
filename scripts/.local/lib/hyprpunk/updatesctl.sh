@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Saves how updates reach you: the notification at login when HyprPunk has one, and the
-# bar's count of package updates, how often it asks. Both ways to update HyprPunk from
+# Saves how updates reach you: the notification at login when HyprPunk has one, and how
+# often the bar counts the package updates (whether it shows them is barctl.sh's). Both ways to update HyprPunk from
 # the shell come here too, the notification's button (update-notify.sh) and the
 # settings window's. The settings window and `hyprpunk updates` change it.
 #   updatesctl.sh get                          every setting, as key=value
 #   updatesctl.sh set hyprpunk <true|false>    the notification at login
-#   updatesctl.sh set packages <true|false>    the bar's count of package updates
 #   updatesctl.sh set interval <minutes>       how often it counts them again
 #   updatesctl.sh version                      the installed HyprPunk's date and commit
 #   updatesctl.sh run                          updates HyprPunk in your terminal
@@ -21,14 +20,13 @@ DOTFILES_DIR="$HOME/.dotfiles"
 
 declare -A DEFAULTS=(
   [hyprpunk]=true
-  [packages]=true
   [interval]=15
 )
-KEYS=(hyprpunk packages interval)
+KEYS=(hyprpunk interval)
 
 valid() {
   case "$1" in
-  hyprpunk | packages) [[ "$2" == "true" || "$2" == "false" ]] ;;
+  hyprpunk) [[ "$2" == "true" || "$2" == "false" ]] ;;
   interval) [[ "$2" =~ ^(15|60|180|360)$ ]] ;;
   esac
 }
