@@ -155,9 +155,6 @@ Card {
         }
         closedOnPurpose = false;
         closeTimer.stop();
-        if (frame !== null)
-            screenState.claim(panelName, 2);
-
         opening();
         followPill();
         expanded = true;
@@ -214,10 +211,17 @@ Card {
             closedOnPurpose = false;
 
     }
+    // In the island's shape, it holds the island exactly while it's unfolded, however it
+    // got there: caught again as it folds back, it takes the island back too, or it
+    // opened beside the card holding it. A prompt keeps it shut.
     onExpandedChanged: {
-        if (!expanded && frame !== null)
-            screenState.release(panelName);
+        if (frame === null)
+            return ;
 
+        if (!expanded)
+            screenState.release(panelName);
+        else if (!screenState.claim(panelName, 2))
+            expanded = false;
     }
     Component.onCompleted: {
         if (panelName !== "")
