@@ -14,10 +14,14 @@ Pill {
 
     required property var bar
     readonly property alias popup: workspacePopup
-    // Your other workspaces, by id, every one with a dot, empty or not, and which one the
-    // preview card opens on (0 for the first).
-    readonly property var previewIds: workspaceSwitcher.shownIds.filter((id) => {
-        return workspaceSwitcher.focusedWorkspace === null || id !== workspaceSwitcher.focusedWorkspace.id;
+    // Your other workspaces here that hold windows, by id: an empty one would only show the
+    // wallpaper. And which one the preview card opens on (0 for the first).
+    readonly property var previewIds: workspaceSwitcher.workspaces.filter((workspace) => {
+        return !workspace.focused && workspace.toplevels.values.length > 0;
+    }).map((workspace) => {
+        return workspace.id;
+    }).sort((a, b) => {
+        return a - b;
     })
     property int previewId: 0
     // The workspace you were on before this one, which the preview opens on when you
@@ -69,7 +73,7 @@ Pill {
         align: workspacePill.bar.islandOnly ? Qt.AlignHCenter : Qt.AlignLeft
         panelName: "workspaces"
         screenState: workspacePill.bar.screenState
-        // Nothing to preview while other screens hold every other workspace.
+        // Nothing to preview while none of your other workspaces here holds a window.
         requestable: workspacePill.previewIds.length > 0
         opensOnHover: true
         openable: workspaceSwitcher.hoveredId !== 0

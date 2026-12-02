@@ -8,7 +8,7 @@ import qs.theme
 // ones another screen holds, so a dot's place says which workspace it is. One light shows the one
 // you're on. It's the only thing that travels: it stretches to the next workspace over
 // the dots, while each button only opens or closes its own place. The button under the
-// pointer is passed on to the preview card, empty or not.
+// pointer is passed on to the preview card.
 Item {
     id: workspaceSwitcher
 

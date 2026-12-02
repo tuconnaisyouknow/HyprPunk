@@ -4,7 +4,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.theme
 
-// A peek at your other workspaces, one at a time, the empty ones as the bare wallpaper. Swipe through them with the arrows,
+// A peek at your other workspaces, one at a time. Swipe through them with the arrows,
 // a drag or the touchpad, the dots show where you are, and a click takes you there.
 ClippingRectangle {
     id: card
