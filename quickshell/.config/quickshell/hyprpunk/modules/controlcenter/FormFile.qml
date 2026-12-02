@@ -52,8 +52,8 @@ ColumnLayout {
         }
 
         radius: Metrics.radius.normal
-        color: Colors.alpha(Colors.crust, boxHover.hovered ? 0.6 : 0.45)
-        opacity: file.enabled ? 1 : 0.45
+        color: Colors.recessed(boxHover.hovered)
+        opacity: file.enabled ? 1 : Colors.offOpacity
         activeFocusOnTab: true
 
         Text {
@@ -64,7 +64,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideMiddle
             text: file.path !== "" ? file.path.split("/").pop() : "(None)"
-            color: file.path !== "" ? Colors.primary : Colors.alpha(Colors.secondary, 0.5)
+            color: file.path !== "" ? Colors.primary : Colors.off
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
         }

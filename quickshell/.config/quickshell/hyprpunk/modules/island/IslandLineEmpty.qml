@@ -24,7 +24,7 @@ Item {
             x: (parent.width - implicitWidth) / 2
             y: (parent.height - implicitHeight) / 2
             text: empty.icon
-            color: Colors.alpha(Colors.secondary, 0.5)
+            color: Colors.off
             size: Metrics.text.title
         }
 
@@ -36,7 +36,7 @@ Item {
         width: empty.width - x
         elide: Text.ElideRight
         text: empty.label
-        color: Colors.alpha(Colors.secondary, 0.5)
+        color: Colors.off
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
         font.weight: Font.DemiBold

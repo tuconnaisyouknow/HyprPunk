@@ -105,7 +105,7 @@ SearchPanel {
     searchIcon: actionsEntry ? "keyboard_arrow_right" : "search"
     readOnly: actionsEntry !== null
     placeholder: actionsEntry ? actionsEntry.name : "Search apps, > menus, ? web"
-    placeholderColor: actionsEntry ? Colors.secondary : Colors.alpha(Colors.secondary, 0.5)
+    placeholderColor: actionsEntry ? Colors.secondary : Colors.off
     // What Enter will do in the current mode.
     hint: actionsEntry ? "Tab back" : mode === "menus" ? "Menu" : mode === "web" ? "Web" : special === "calc" ? "Calc" : ""
     count: results.length
@@ -204,7 +204,7 @@ SearchPanel {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
             text: launcher.special === "calc" ? "= " + launcher.calculation : launcher.modeArgument !== "" ? launcher.modeArgument : "Type a search"
-            color: launcher.modeArgument !== "" ? Colors.secondary : Colors.alpha(Colors.secondary, 0.5)
+            color: launcher.modeArgument !== "" ? Colors.secondary : Colors.off
             font.family: Metrics.font
             font.pixelSize: launcher.special === "calc" ? Metrics.text.title : Metrics.text.emphasis
             font.weight: launcher.special === "calc" ? Font.Bold : Font.Normal

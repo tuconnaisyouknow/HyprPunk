@@ -281,7 +281,7 @@ Item {
         radius: (target !== null && target.radius !== undefined ? target.radius : 10) + 3
         color: "transparent"
         border.width: 1.5
-        border.color: Colors.alpha(Colors.primary, 0.85)
+        border.color: Colors.lit(Colors.primary, true)
         onTargetChanged: {
             if (target !== null)
                 follow();

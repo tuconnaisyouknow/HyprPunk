@@ -25,7 +25,7 @@ Rectangle {
     GlassSurface {
         radius: parent.radius
         hovered: switchHover.hovered
-        backgroundColor: Colors.alpha(Colors.primary, !toggleSwitch.checked ? 0 : switchHover.hovered ? 0.95 : 0.8)
+        backgroundColor: Colors.lit(Colors.primary, toggleSwitch.checked, switchHover.hovered)
         lit: true
 
         ColorFade on backgroundColor {
@@ -41,7 +41,7 @@ Rectangle {
         height: 18
         radius: height / 2
         // What reads over the accent, the faded secondary color on the plain glass.
-        color: toggleSwitch.checked ? Colors.over(Colors.primary) : Colors.alpha(Colors.secondary, 0.5)
+        color: toggleSwitch.checked ? Colors.over(Colors.primary) : Colors.off
 
         ColorFade on color {
             token: Motion.color.small

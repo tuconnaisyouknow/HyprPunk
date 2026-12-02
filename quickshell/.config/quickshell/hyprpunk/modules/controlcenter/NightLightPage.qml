@@ -48,7 +48,7 @@ ControlPage {
     ControlBlock {
         Layout.fillWidth: true
         enabled: page.scheduled
-        opacity: enabled ? 1 : 0.5
+        opacity: enabled ? 1 : Colors.offOpacity
         implicitHeight: hoursColumn.implicitHeight + 2 * Metrics.spacing.large
 
         ColumnLayout {

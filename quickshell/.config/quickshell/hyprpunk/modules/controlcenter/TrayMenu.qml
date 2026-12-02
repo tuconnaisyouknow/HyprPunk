@@ -79,7 +79,7 @@ Column {
                 Rectangle {
                     anchors.fill: parent
                     radius: Metrics.radius.normal
-                    color: Colors.alpha(Colors.primary, entry.current ? 0.16 : 0)
+                    color: Colors.wash(Colors.primary, entry.current)
 
                     ColorFade on color {
                         token: Motion.color.small
@@ -92,7 +92,7 @@ Column {
                     anchors.leftMargin: Metrics.spacing.large
                     anchors.rightMargin: Metrics.spacing.normal
                     spacing: Metrics.spacing.normal
-                    opacity: entry.modelData.enabled ? 1 : 0.5
+                    opacity: entry.modelData.enabled ? 1 : Colors.offOpacity
 
                     // Check boxes and radio buttons, in the shell's colors.
                     Icon {

@@ -211,7 +211,7 @@ Scope {
                         Layout.fillWidth: false
                         Layout.fillHeight: true
                         spacing: Metrics.spacing.small
-                        opacity: question.asked ? 0.5 : 1
+                        opacity: question.asked ? Colors.offOpacity : 1
 
                         Behavior on opacity {
                             Anim {
@@ -251,7 +251,7 @@ Scope {
                                 GlassSurface {
                                     radius: tab.radius
                                     hovered: tabHover.hovered
-                                    backgroundColor: Colors.alpha(Colors.primary, tab.chosen ? 0.85 : 0)
+                                    backgroundColor: Colors.lit(Colors.primary, tab.chosen)
                                     lit: true
                                     opacity: tab.chosen || tabHover.hovered ? 1 : 0
 
@@ -328,7 +328,7 @@ Scope {
                         contentHeight: page.implicitHeight
                         boundsBehavior: Flickable.StopAtBounds
                         clip: true
-                        opacity: question.asked ? 0.5 : 1
+                        opacity: question.asked ? Colors.offOpacity : 1
 
                         Connections {
                             function onSectionChanged() {

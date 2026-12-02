@@ -115,7 +115,7 @@ Item {
         }
 
         // Empty reads as off, a window asking for you as the accent.
-        property color dotColor: button.urgent ? Colors.primary : button.occupied ? Colors.secondary : Colors.alpha(Colors.secondary, 0.5)
+        property color dotColor: button.urgent ? Colors.primary : button.occupied ? Colors.secondary : Colors.off
 
         ColorFade on dotColor {
             token: Motion.color.normal

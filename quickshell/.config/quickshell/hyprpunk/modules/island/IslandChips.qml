@@ -72,7 +72,7 @@ Row {
         Rectangle {
             anchors.fill: parent
             radius: height / 2
-            color: recordingHover.hovered ? Colors.alpha(Colors.red, 0.28) : Colors.alpha(Colors.red, 0.16)
+            color: Colors.wash(Colors.red, true, recordingHover.hovered)
 
             ColorFade on color {
                 token: Motion.color.small
@@ -173,7 +173,7 @@ Row {
         Rectangle {
             anchors.fill: parent
             radius: height / 2
-            color: Colors.alpha(ShellState.doNotDisturb ? Colors.secondary : Colors.primary, 0.16)
+            color: Colors.wash(ShellState.doNotDisturb ? Colors.secondary : Colors.primary, true)
 
             ColorFade on color {
                 token: Motion.color.small
@@ -187,7 +187,7 @@ Row {
             anchors.verticalCenter: parent.verticalCenter
             x: Metrics.spacing.large
             spacing: Metrics.spacing.small
-            opacity: ShellState.doNotDisturb ? 0.5 : 1
+            opacity: ShellState.doNotDisturb ? Colors.offOpacity : 1
 
             Icon {
                 anchors.verticalCenter: parent.verticalCenter
@@ -238,7 +238,7 @@ Row {
         Rectangle {
             anchors.fill: parent
             radius: height / 2
-            color: Colors.alpha(Colors.primary, updatesHover.hovered ? 0.28 : 0.16)
+            color: Colors.wash(Colors.primary, true, updatesHover.hovered)
 
             ColorFade on color {
                 token: Motion.color.small

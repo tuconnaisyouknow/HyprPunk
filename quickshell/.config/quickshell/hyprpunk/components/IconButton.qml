@@ -28,7 +28,7 @@ Item {
     implicitWidth: 2 * iconSize
     implicitHeight: implicitWidth
     // Unavailable: faded, like anything that's off.
-    opacity: enabled ? 1 : 0.5
+    opacity: enabled ? 1 : Colors.offOpacity
 
     // Brighter while pressed.
     GlassSurface {

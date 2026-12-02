@@ -50,7 +50,7 @@ IslandPart {
 
                 width: squares.side
                 height: squares.side
-                color: squares.alert ? Colors.red : squares.checking || squares.count === 0 ? Colors.alpha(Colors.secondary, 0.5) : Colors.primary
+                color: squares.alert ? Colors.red : squares.checking || squares.count === 0 ? Colors.off : Colors.primary
                 scale: index < squares.shownCount ? 1 : 0
                 visible: scale > 0
 

@@ -9,5 +9,5 @@ GlassSurface {
     hovered: true
     lit: true
     inward: true
-    backgroundColor: Colors.emits ? Colors.alpha(Colors.primary, 0.7) : "transparent"
+    backgroundColor: Colors.lit(Colors.primary, Colors.emits)
 }

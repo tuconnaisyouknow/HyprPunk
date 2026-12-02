@@ -238,7 +238,7 @@ Item {
         Label {
             anchors.horizontalCenter: parent.horizontalCenter
             text: "Offline, or your place wasn't found"
-            color: Colors.alpha(Colors.secondary, 0.5)
+            color: Colors.off
             font.pixelSize: Metrics.text.body
         }
 

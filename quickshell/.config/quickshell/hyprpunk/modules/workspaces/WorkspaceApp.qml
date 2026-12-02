@@ -195,7 +195,7 @@ Item {
             y: Math.round((parent.height - implicitHeight) / 2)
             visible: parent.source === ""
             text: "desktop_windows"
-            color: Colors.alpha(Colors.secondary, 0.5)
+            color: Colors.off
             // Material draws it across the whole size it's given.
             size: app.width
         }

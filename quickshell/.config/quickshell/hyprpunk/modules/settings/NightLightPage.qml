@@ -58,7 +58,7 @@ SettingsPage {
     SettingRow {
         Layout.fillWidth: true
         enabled: page.scheduled
-        opacity: enabled ? 1 : 0.5
+        opacity: enabled ? 1 : Colors.offOpacity
         icon: "nightlight"
         title: "From"
         description: "When it turns on, in the scheduled mode."
@@ -78,7 +78,7 @@ SettingsPage {
     SettingRow {
         Layout.fillWidth: true
         enabled: page.scheduled
-        opacity: enabled ? 1 : 0.5
+        opacity: enabled ? 1 : Colors.offOpacity
         icon: "light_mode"
         title: "To"
         description: "When it turns off again, the next morning."

@@ -23,7 +23,7 @@ Item {
     // Scrolled by hand: the view stops following until resumeFollow runs out.
     property bool handScrolled: false
     // The LRCLIB credit: dim on a card, brighter straight over a wallpaper.
-    property color creditColor: Colors.alpha(Colors.secondary, 0.5)
+    property color creditColor: Colors.off
     // False until the player's position is known, so the view can start right on the
     // current line instead of scrolling down to it from the top.
     property bool ready: true

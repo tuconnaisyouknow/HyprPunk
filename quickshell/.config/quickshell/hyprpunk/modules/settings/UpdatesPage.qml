@@ -69,7 +69,7 @@ SettingsPage {
     SettingRow {
         Layout.fillWidth: true
         enabled: UpdateSettings.packages
-        opacity: enabled ? 1 : 0.5
+        opacity: enabled ? 1 : Colors.offOpacity
         icon: "timer"
         title: "Look for them every"
         description: "And after anything pacman does."

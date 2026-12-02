@@ -25,13 +25,13 @@ Rectangle {
     implicitHeight: 34
     radius: height / 2
     color: "transparent"
-    opacity: available ? 1 : 0.45
+    opacity: available ? 1 : Colors.offOpacity
     activeFocusOnTab: true
 
     GlassSurface {
         radius: parent.radius
         hovered: hover.hovered
-        backgroundColor: Colors.alpha(Colors.primary, hover.hovered && button.available ? 0.95 : 0.8)
+        backgroundColor: Colors.lit(Colors.primary, true, hover.hovered && button.available)
         lit: true
         // The answer already picked for you: lit like a selection, not like something on.
         inward: true

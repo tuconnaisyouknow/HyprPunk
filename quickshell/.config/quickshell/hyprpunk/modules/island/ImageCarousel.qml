@@ -165,7 +165,7 @@ Item {
 
                 GlassSurface {
                     radius: parent.radius
-                    backgroundColor: Colors.alpha(Colors.primary, 0.9)
+                    backgroundColor: Colors.lit(Colors.primary, true)
                     lit: true
                 }
 

@@ -522,7 +522,7 @@ Item {
         implicitWidth: 34
         implicitHeight: 34
         radius: 17
-        color: !chosen && buttonHover.hovered ? Colors.alpha(Colors.light, 0.12) : "transparent"
+        color: Colors.wash(Colors.light, false, !chosen && buttonHover.hovered)
 
         Light {
             anchors.fill: parent

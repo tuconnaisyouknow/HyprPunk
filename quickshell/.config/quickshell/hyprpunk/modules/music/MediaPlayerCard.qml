@@ -720,7 +720,7 @@ Rectangle {
                 width: current ? 3 * card.dotSize : card.dotSize
                 height: card.dotSize
                 radius: height / 2
-                color: current ? Colors.primary : Colors.alpha(Colors.secondary, 0.5)
+                color: current ? Colors.primary : Colors.off
 
                 HoverHandler {
                     margin: card.dotSize / 2

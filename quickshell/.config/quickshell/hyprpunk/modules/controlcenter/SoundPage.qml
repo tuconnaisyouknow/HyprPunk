@@ -408,7 +408,7 @@ ControlPage {
                                     height: parent.height
                                     width: Math.max(parent.height, parent.width * level)
                                     radius: parent.radius
-                                    color: page.sourceAudio !== null && page.sourceAudio.muted ? Colors.alpha(Colors.secondary, 0.5) : Colors.green
+                                    color: page.sourceAudio !== null && page.sourceAudio.muted ? Colors.off : Colors.green
                                     opacity: level > 0.01 ? 1 : 0.4
                                     property real level: {
                                         const peak = page.sourceAudio !== null && page.sourceAudio.muted ? 0 : sourcePeak.peak;

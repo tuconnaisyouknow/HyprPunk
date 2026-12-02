@@ -375,7 +375,7 @@ Item {
 
                 Detail {
                     text: SystemStats.swapTotal > 0 ? monitor.formatKiB(SystemStats.swapUsed) + " / " + monitor.formatKiB(SystemStats.swapTotal) : "off"
-                    color: SystemStats.swapTotal > 0 ? Colors.secondary : Colors.alpha(Colors.secondary, 0.5)
+                    color: SystemStats.swapTotal > 0 ? Colors.secondary : Colors.off
                 }
 
             }
@@ -414,7 +414,7 @@ Item {
                         GlassSurface {
                             radius: height / 2
                             hovered: cpuChip.chosen ? cpuChip.hovered : memoryChip.hovered
-                            backgroundColor: Colors.alpha(Colors.primary, hovered ? 0.95 : 0.8)
+                            backgroundColor: Colors.lit(Colors.primary, true, hovered)
                             lit: true
 
                             ColorFade on backgroundColor {

@@ -202,7 +202,7 @@ PillPopup {
                         Label {
                             anchors.centerIn: parent
                             text: parent.day.getDate()
-                            color: parent.isToday ? Colors.over(Colors.primary) : parent.inMonth ? Colors.primary : Colors.alpha(Colors.secondary, 0.5)
+                            color: parent.isToday ? Colors.over(Colors.primary) : parent.inMonth ? Colors.primary : Colors.off
                             font.pixelSize: Metrics.text.emphasis
                             font.weight: parent.isToday ? Font.Bold : Font.Medium
                         }

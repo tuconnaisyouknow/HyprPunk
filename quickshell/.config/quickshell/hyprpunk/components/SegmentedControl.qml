@@ -79,7 +79,7 @@ Item {
         GlassSurface {
             radius: highlight.radius
             hovered: true
-            backgroundColor: Colors.alpha(Colors.primary, 0.85)
+            backgroundColor: Colors.lit(Colors.primary, true)
             lit: true
         }
 

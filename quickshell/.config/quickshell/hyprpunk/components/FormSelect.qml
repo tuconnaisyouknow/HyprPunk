@@ -94,8 +94,8 @@ ColumnLayout {
         }
 
         radius: Metrics.radius.normal
-        color: Colors.alpha(Colors.crust, boxHover.hovered ? 0.6 : 0.45)
-        opacity: select.enabled ? 1 : 0.45
+        color: Colors.recessed(boxHover.hovered)
+        opacity: select.enabled ? 1 : Colors.offOpacity
         activeFocusOnTab: true
 
         Text {
@@ -207,7 +207,7 @@ ColumnLayout {
                     height: 32
                     radius: Metrics.radius.normal
                     activeFocusOnTab: true
-                    color: optionHover.hovered ? Colors.alpha(Colors.primary, 0.16) : "transparent"
+                    color: Colors.wash(Colors.primary, false, optionHover.hovered)
 
                     Text {
                         anchors.left: parent.left

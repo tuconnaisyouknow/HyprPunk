@@ -67,7 +67,7 @@ SettingsPage {
     SettingRow {
         Layout.fillWidth: true
         enabled: CaptureSettings.saves
-        opacity: enabled ? 1 : 0.5
+        opacity: enabled ? 1 : Colors.offOpacity
         icon: "photo_library"
         title: "Screenshots folder"
         description: page.shortPath(CaptureSettings.screenshotsFolder)

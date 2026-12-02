@@ -18,7 +18,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: block.radius
-        color: Colors.alpha(Colors.primary, block.hovered ? 0.14 : 0)
+        color: Colors.wash(Colors.primary, false, block.hovered)
 
         ColorFade on color {
             token: Motion.color.small

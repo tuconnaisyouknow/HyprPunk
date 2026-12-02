@@ -11,7 +11,7 @@ Rectangle {
     property alias text: input.text
     property alias input: input
     property string placeholder: ""
-    property color placeholderColor: Colors.alpha(Colors.secondary, 0.5)
+    property color placeholderColor: Colors.off
     // At the right, e.g. what Enter will do. It never takes more than half the field.
     property string hint: ""
     property bool secret: false

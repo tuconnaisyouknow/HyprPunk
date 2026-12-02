@@ -20,7 +20,7 @@ Item {
 
     implicitWidth: row.implicitWidth
     implicitHeight: 24
-    opacity: enabled ? 1 : 0.45
+    opacity: enabled ? 1 : Colors.offOpacity
     activeFocusOnTab: true
 
     Row {
@@ -40,7 +40,7 @@ Item {
             GlassSurface {
                 radius: parent.radius
                 hovered: checkHover.hovered
-                backgroundColor: Colors.alpha(Colors.primary, !check.checked ? 0 : checkHover.hovered ? 0.95 : 0.8)
+                backgroundColor: Colors.lit(Colors.primary, check.checked, checkHover.hovered)
                 lit: true
 
                 ColorFade on backgroundColor {

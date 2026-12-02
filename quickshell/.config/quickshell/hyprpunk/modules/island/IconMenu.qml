@@ -99,7 +99,7 @@ IslandPanel {
                             hovered: entryCard.selected
                             lit: true
                             inward: true
-                            backgroundColor: entryCard.armed ? Colors.alpha(Colors.red, 0.9) : Colors.alpha(Colors.primary, entryCard.selected ? 0.9 : 0)
+                            backgroundColor: entryCard.armed ? Colors.lit(Colors.red, true) : Colors.lit(Colors.primary, entryCard.selected)
 
                             ColorFade on backgroundColor {
                                 token: Motion.color.small

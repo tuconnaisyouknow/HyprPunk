@@ -449,9 +449,9 @@ SettingsPage {
             width: moved !== null ? moved.width * preview.factor - 4 : 0
             height: moved !== null ? moved.height * preview.factor - 4 : 0
             radius: Metrics.radius.normal
-            color: Colors.alpha(Colors.primary, 0.12)
+            color: Colors.wash(Colors.primary, true)
             border.width: 1.5
-            border.color: Colors.alpha(Colors.primary, 0.85)
+            border.color: Colors.lit(Colors.primary, true)
         }
 
         Repeater {
@@ -493,7 +493,7 @@ SettingsPage {
                 GlassSurface {
                     radius: screenRect.radius
                     hovered: screenHover.hovered
-                    backgroundColor: Colors.alpha(Colors.primary, screenRect.chosen ? 0.85 : 0)
+                    backgroundColor: Colors.lit(Colors.primary, screenRect.chosen)
                     lit: true
                 }
 
@@ -679,7 +679,7 @@ SettingsPage {
 
                     label: workspace
                     accent: page.selected !== null && owner === page.selected.name
-                    opacity: !accent && owner !== "" ? 0.5 : 1
+                    opacity: !accent && owner !== "" ? Colors.offOpacity : 1
                     activeFocusOnTab: true
                     onClicked: page.toggleWorkspace(workspace)
                 }

@@ -36,11 +36,11 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 34
         radius: 12
-        color: Colors.recessed
-        opacity: field.enabled ? 1 : 0.45
+        color: Colors.recessed()
+        opacity: field.enabled ? 1 : Colors.offOpacity
         // An accent ring while you can type in it, like the glass fields.
         border.width: 1.5
-        border.color: Colors.alpha(Colors.primary, input.activeFocus ? 0.85 : 0)
+        border.color: Colors.lit(Colors.primary, input.activeFocus)
 
         ColorFade on border.color {
             token: Motion.color.small
@@ -80,7 +80,7 @@ ColumnLayout {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: parent.text === ""
                 text: field.placeholder
-                color: Colors.alpha(Colors.secondary, 0.5)
+                color: Colors.off
                 font.family: parent.font.family
                 font.pixelSize: parent.font.pixelSize
             }

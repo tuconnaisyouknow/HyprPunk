@@ -103,7 +103,7 @@ SettingsPage {
                                 visible: row.iconPath !== ""
                                 // Theme icons load on the GUI thread: Qt's icon lookup isn't thread-safe
                                 source: row.iconPath
-                                opacity: app.hidden ? 0.5 : 1
+                                opacity: app.hidden ? Colors.offOpacity : 1
                             }
 
                             Icon {
@@ -119,7 +119,7 @@ SettingsPage {
                         Text {
                             Layout.fillWidth: true
                             text: app.entry.name
-                            color: app.pinned ? Colors.primary : Colors.alpha(Colors.secondary, app.hidden ? 0.5 : 1)
+                            color: app.pinned ? Colors.primary : app.hidden ? Colors.off : Colors.secondary
                             elide: Text.ElideRight
                             font.family: Metrics.font
                             font.pixelSize: Metrics.text.emphasis

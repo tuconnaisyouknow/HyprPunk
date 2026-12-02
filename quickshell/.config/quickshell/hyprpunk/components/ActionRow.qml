@@ -33,13 +33,13 @@ ControlBlock {
     implicitHeight: 44
     radius: 14
     activeFocusOnTab: true
-    opacity: enabled ? 1 : 0.5
+    opacity: enabled ? 1 : Colors.offOpacity
     onEnabledChanged: armed = false
 
     Rectangle {
         anchors.fill: parent
         radius: action.radius
-        color: Colors.alpha(Colors.red, 0.9)
+        color: Colors.lit(Colors.red, true)
         opacity: action.armed ? 1 : 0
 
         Behavior on opacity {

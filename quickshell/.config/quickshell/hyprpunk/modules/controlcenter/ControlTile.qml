@@ -55,7 +55,7 @@ ControlBlock {
             // Lit in the accent while on, plain glass while off.
             GlassSurface {
                 radius: parent.radius
-                backgroundColor: Colors.alpha(Colors.primary, tile.active ? 0.8 : 0)
+                backgroundColor: Colors.lit(Colors.primary, tile.active)
                 lit: true
 
                 ColorFade on backgroundColor {

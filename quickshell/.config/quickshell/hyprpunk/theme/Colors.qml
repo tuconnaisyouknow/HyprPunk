@@ -46,14 +46,35 @@ Singleton {
     readonly property color panel: alpha(base, Session.seeThrough ? 0.9 : 1)
     // Search and password fields, a little see-through inside the card.
     readonly property color field: alpha(base, 0.6)
-    // Recessed boxes inside the glass (the forms' inputs).
-    readonly property color recessed: alpha(crust, 0.45)
     // Selected text in the fields.
     readonly property color selection: alpha(primary, 0.35)
+
+    // How strongly a color shows says the state of what wears it, the same everywhere, and
+    // pointing at something raises it one step. What's off or unavailable shows at half:
+    // the secondary for its words, the whole of it for a control.
+    readonly property real offOpacity: 0.5
+    readonly property color off: alpha(secondary, offOpacity)
 
     // A color with its alpha replaced, for the see-through variants above and the like.
     function alpha(color, opacity) {
         return Qt.rgba(color.r, color.g, color.b, opacity);
+    }
+
+    // A light: on, chosen, the button that answers. Off, it's its color at no opacity,
+    // never "transparent": that one is black, and the light would darken as it fades.
+    function lit(color, on, hovered) {
+        return alpha(color, !on ? 0 : hovered ? 0.95 : 0.85);
+    }
+
+    // A wash of color: a chip, the current entry of a list, what you point at in a row.
+    // The pointer brings it in, or deepens one already there.
+    function wash(color, on, hovered) {
+        return alpha(color, [0, 0.16, 0.28][(on ? 1 : 0) + (hovered ? 1 : 0)]);
+    }
+
+    // The forms' boxes, sunk into the glass, a little deeper under the pointer.
+    function recessed(hovered) {
+        return alpha(crust, hovered ? 0.6 : 0.45);
     }
 
     // What's written over something lit in this color: dark on a fill, the light's own

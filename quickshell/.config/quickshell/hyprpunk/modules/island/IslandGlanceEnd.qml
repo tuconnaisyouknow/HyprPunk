@@ -41,7 +41,7 @@ Item {
         width: 2 * Math.ceil(Math.max(onInk.advanceWidth, offInk.advanceWidth) / 2) + 2 * Metrics.spacing.large
         height: Metrics.pill.chipHeight
         radius: height / 2
-        color: Colors.alpha(Colors.secondary, end.glance.enabled ? 0 : 0.16)
+        color: Colors.wash(Colors.secondary, !end.glance.enabled)
 
         Light {
             anchors.fill: parent

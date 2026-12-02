@@ -28,12 +28,12 @@ Item {
     implicitWidth: label !== "" ? content.implicitWidth + 2 * Metrics.spacing.huge : implicitHeight
     implicitHeight: Metrics.buttonHeight
     // Unavailable: the secondary at half opacity, like anything that's off.
-    opacity: enabled ? 1 : 0.5
+    opacity: enabled ? 1 : Colors.offOpacity
 
     GlassSurface {
         radius: button.radius
         hovered: button.hovered || button.active
-        backgroundColor: Colors.alpha(Colors.primary, !button.accent ? 0 : button.hovered ? 0.95 : 0.8)
+        backgroundColor: Colors.lit(Colors.primary, button.accent, button.hovered)
         lit: true
         // The answer already picked for you: lit like a selection, not like something on.
         inward: true
