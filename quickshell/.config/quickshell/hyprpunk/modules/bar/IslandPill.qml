@@ -24,8 +24,10 @@ Pill {
     // The calendar card it opens, and the player.
     required property Item calendar
     required property Item player
-    // The time, which also tells the calendar what day it is.
-    readonly property alias date: clock.date
+    // The time to the minute, which also tells the calendar what day it is and the
+    // weather what hour. It only changes once a minute though the clock ticks every
+    // second: what shows it isn't worked out again in between.
+    readonly property date date: new Date(Math.floor(clock.date.getTime() / 60000) * 60000)
     // What it shows (IslandView.face). Under a card that holds the island's shape it
     // keeps the face it had, which the card grew out of; it takes the next one as the
     // shape heads back to it, so the card folds onto what the island shows next.
@@ -132,7 +134,7 @@ Pill {
         live: clockPill.bar.islandAnimated
         // The player has them while it covers the island.
         musicLifted: clockPill.covered && clockPill.bar.islandFrame.lastOwner !== null && clockPill.bar.islandFrame.lastOwner.carriesMusic
-        date: clock.date
+        date: clockPill.date
         open: clockPill.open
         updatesShown: clockPill.bar.islandUpdates
         onTimeClicked: clockPill.calendar.togglePinned()
