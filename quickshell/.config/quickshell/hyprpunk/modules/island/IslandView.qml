@@ -45,10 +45,6 @@ Item {
     // The cover and the equalizer drawn elsewhere for now, their places kept: the player's,
     // as it grows out of the island and folds back into it.
     property bool musicLifted: false
-    // The control center's icons a card carries out of the open island for now, by name
-    // (Card.carriedIcons), and the icons themselves.
-    property var controlsLifted: []
-    readonly property Item controlStatus: controlBlock.status
     // The equalizer moves: off while the island is hidden.
     property bool live: true
     // The padlock, while the lock has the time and you've typed nothing.
@@ -478,7 +474,6 @@ Item {
                     height: Metrics.islandBlockHeight
                     bar: view.bar
                     interactive: view.interactive && view.open
-                    lifted: view.controlsLifted
                 }
                 lower: IslandStatsLine {
                     width: view.sideWidth

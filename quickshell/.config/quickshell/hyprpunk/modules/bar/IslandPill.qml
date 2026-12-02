@@ -51,8 +51,6 @@ Pill {
     property bool held: false
     // Open while you point at it or it's held, never while the lock has it.
     readonly property bool open: clockPill.bar.islandOnly && !clockPill.bar.lockShown && (pointed || held)
-    // The control center's icons in it, which the control center carries out.
-    readonly property Item controlStatus: view.controlStatus
     // Hidden under the lock, which has it, and covered by its relay as the lock goes
     // (Lock.islandAway).
     opacity: covered || Lock.islandAway ? 0 : 1
@@ -134,7 +132,6 @@ Pill {
         live: clockPill.bar.islandAnimated
         // The player has them while it covers the island.
         musicLifted: clockPill.covered && clockPill.bar.islandFrame.lastOwner !== null && clockPill.bar.islandFrame.lastOwner.carriesMusic
-        controlsLifted: clockPill.covered && clockPill.bar.islandFrame.lastOwner !== null ? clockPill.bar.islandFrame.lastOwner.carriedIcons : []
         date: clock.date
         open: clockPill.open
         updatesShown: clockPill.bar.islandUpdates

@@ -9,9 +9,6 @@ IslandBlock {
     id: block
 
     required property var bar
-    // The icons, and those a card carries out of them for now (Card.carriedIcons).
-    readonly property alias status: status
-    property var lifted: []
 
     implicitWidth: status.implicitWidth + 2 * Metrics.spacing.large
     implicitHeight: Metrics.islandBlockHeight
@@ -26,7 +23,6 @@ IslandBlock {
         y: (parent.height - implicitHeight) / 2
         badgeColor: Colors.panel
         showsTrayAttention: true
-        lifted: block.lifted
     }
 
 }

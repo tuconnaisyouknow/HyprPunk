@@ -37,34 +37,6 @@ Card {
     // Where that pill is.
     readonly property var pill: bar.controlPill
     readonly property Item stack: pagesLoader.item
-    readonly property Item mainPage: stack !== null ? stack.pages["main"] ?? null : null
-    // How far the carried icons have gone, settled before the shape bounces.
-    readonly property real flight: Math.max(0, Math.min(1, unfold.heightProgress / 0.8))
-    readonly property var flights: [networkFlight, bluetoothFlight, caffeineFlight, volumeFlight]
-
-    // Which of the open island's icons it carries, noted as it opens and as it closes: those
-    // shown there and on the main page alike. None on another page, where they aren't, or
-    // when the island isn't open, or won't stay open as it folds back (you've left it).
-    function noteCarried() {
-        const status = bar.islandItem.controlStatus;
-        const islandOpen = opened ? bar.islandItem.open : bar.islandItem.pointed;
-        const carries = inIsland && islandOpen && mainPage !== null && stack.current === "main";
-        carriedIcons = !carries ? [] : flights.filter((flight) => {
-            const from = status.icons[flight.name];
-            const to = mainPage.icons[flight.name];
-            return from.visible && from.text === to.text;
-        }).map((flight) => {
-            return flight.name;
-        });
-        for (const flight of flights) {
-            flight.from = status.icons[flight.name] ?? null;
-            flight.to = mainPage !== null ? mainPage.icons[flight.name] : null;
-            if (carriedIcons.includes(flight.name))
-                flight.measure();
-
-        }
-    }
-
     function close() {
         opened = false;
     }
@@ -128,7 +100,6 @@ Card {
     }
 
     onOpenedChanged: {
-        noteCarried();
         if (opened) {
             pagesWanted = true;
             keyboardFocus.forget();
@@ -410,48 +381,6 @@ Card {
         interval: 1500
         running: true
         onTriggered: controlCenter.pagesWanted = true
-    }
-
-    // The carried icons, over everything until they land.
-    component CarriedIcon: IconFlight {
-        required property string name
-
-        z: 1
-        progress: controlCenter.flight
-        bounds: controlCenter.islandFrame.steadyShape
-        visible: controlCenter.covering && controlCenter.flight < 1 && controlCenter.carriedIcons.includes(name)
-    }
-
-    CarriedIcon {
-        id: networkFlight
-
-        name: "network"
-    }
-
-    CarriedIcon {
-        id: bluetoothFlight
-
-        name: "bluetooth"
-    }
-
-    CarriedIcon {
-        id: caffeineFlight
-
-        name: "caffeine"
-    }
-
-    CarriedIcon {
-        id: volumeFlight
-
-        name: "volume"
-    }
-
-    // Their places on the main page stay empty until they land.
-    Binding {
-        target: controlCenter.mainPage
-        property: "lifted"
-        value: controlCenter.covering && controlCenter.flight < 1 ? controlCenter.carriedIcons : []
-        when: controlCenter.mainPage !== null
     }
 
     Unfold {
