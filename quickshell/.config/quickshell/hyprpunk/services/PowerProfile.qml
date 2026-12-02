@@ -3,15 +3,16 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.UPower as UPower
 
-// The power profile, through power-profiles-daemon: the one in use and the ones there
-// are. Read at startup, then again each time someone looks (ServiceRef), since another
-// app may have changed it meanwhile.
+// The power profile, through power-profiles-daemon: the one in use, followed as it
+// changes whoever changes it, and the ones there are, listed once at startup.
 Singleton {
     id: power
 
-    property int refCount: 0
-    property string current: "balanced"
+    // UPower's profiles by their number, as power-profiles-daemon names them.
+    readonly property var names: ["power-saver", "balanced", "performance"]
+    readonly property string current: names[UPower.PowerProfiles.profile] ?? "balanced"
     // Saver, balanced, then performance where the computer has it.
     property var profiles: []
     // Laptops and desktops alike: power-profiles-daemon always has at least saver and
@@ -19,19 +20,13 @@ Singleton {
     readonly property bool available: profiles.length > 1
 
     function set(profile) {
-        setter.command = ["powerprofilesctl", "set", profile];
-        setter.running = true;
-    }
-
-    onRefCountChanged: {
-        if (refCount === 1)
-            reader.running = true;
+        const index = names.indexOf(profile);
+        if (index >= 0)
+            UPower.PowerProfiles.profile = index;
 
     }
 
     Process {
-        id: reader
-
         // Profile lines look like "* balanced:" (active) or "  performance:".
         command: ["powerprofilesctl", "list"]
         running: true
@@ -43,33 +38,19 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: {
-                const order = ["power-saver", "balanced", "performance"];
                 const profiles = [];
-                const pattern = /^([* ]) ([a-z-]+):$/gm;
+                const pattern = /^[* ] ([a-z-]+):$/gm;
                 let match;
                 while ((match = pattern.exec(text)) !== null) {
-                    profiles.push(match[2]);
-                    if (match[1] === "*")
-                        power.current = match[2];
-
+                    profiles.push(match[1]);
                 }
                 profiles.sort((a, b) => {
-                    return order.indexOf(a) - order.indexOf(b);
+                    return power.names.indexOf(a) - power.names.indexOf(b);
                 });
-                // Only when they change, so the control showing them isn't built again.
-                if (profiles.join() !== power.profiles.join())
-                    power.profiles = profiles;
-
+                power.profiles = profiles;
             }
         }
 
-    }
-
-    Process {
-        id: setter
-
-        // Re-read the real state, the daemon may refuse or hold the profile.
-        onExited: reader.running = true
     }
 
 }

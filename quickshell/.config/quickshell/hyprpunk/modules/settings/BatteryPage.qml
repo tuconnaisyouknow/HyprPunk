@@ -152,11 +152,7 @@ SettingsPage {
 
     }
 
-    // Read again each time the page opens: another app or the firmware may have changed them.
-    ServiceRef {
-        service: PowerProfile
-    }
-
+    // Read again each time the page opens: another app or the firmware may have changed it.
     ServiceRef {
         service: ChargeLimit
     }

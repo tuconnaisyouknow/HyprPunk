@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import qs.components
 import qs.config
+import qs.services
 import qs.theme
 import qs.state
 
@@ -68,6 +69,17 @@ SettingsPage {
             }
         }
 
+    }
+
+    SettingRow {
+        Layout.fillWidth: true
+        visible: PowerProfile.available && Session.transparency !== "none"
+        icon: Icons.powerProfile("power-saver")
+        title: "Opaque when saving power"
+        description: "In the saver profile, the windows turn opaque: half the graphics card's work behind every animation."
+        checkable: true
+        checked: Session.opaqueWhenSaving
+        onToggled: Quickshell.execDetached([Session.scripts + "/transparencyctl.sh", "saver", "set", Session.opaqueWhenSaving ? "off" : "on"])
     }
 
     SettingRow {

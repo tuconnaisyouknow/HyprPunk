@@ -172,7 +172,9 @@ like the lock screen's minutes, with a soft rim. Switch between them live from t
 `hyprpunk glass set classic|liquid|toggle`. The login screen takes the same glass.
 
 Windows can let the wallpaper show through, blurred: **all** of them, your **terminal** alone (the default), or
-**none**. Pick it on the same page, or with `hyprpunk transparency set all|terminal|none`.
+**none**. Pick it on the same page, or with `hyprpunk transparency set all|terminal|none`. While the computer is in
+the power saver profile they turn opaque, which halves the graphics card's work behind each animation; turn that off on
+the same page, or with `hyprpunk transparency saver set on|off`.
 
 ---
 

@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 // The settings the scripts save: the regional formats (locale-profilectl.sh), the glass
 // style (glassctl.sh), the see-through windows (transparencyctl.sh), the keyboard layout
@@ -28,6 +29,9 @@ Singleton {
     // Which windows are see-through: "all", "terminal" or "none". Hyprland's to apply,
     // the settings' to show.
     property string transparency: "terminal"
+    // They turn opaque while the computer saves power (transparency_state.lua).
+    property bool opaqueWhenSaving: true
+    readonly property bool savingPower: PowerProfile.current === "power-saver"
     // The keyboard layout as XKB names it ("fr"), and its variant ("bepo"), often none.
     property string keyboardLayout: "us"
     property string keyboardVariant: ""
@@ -115,6 +119,14 @@ Singleton {
         Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exec_cmd([" + level + "[" + line + "]" + level + "])"]);
     }
 
+    // Hyprland only reads the profile as it loads: it's reloaded when the profile changes
+    // what the windows look like. A change of choice reloads it from the script.
+    onSavingPowerChanged: {
+        if (opaqueWhenSaving && transparency !== "none")
+            Quickshell.execDetached([scripts + "/transparencyctl.sh", "apply"]);
+
+    }
+
     FileView {
         path: session.stateDir + "/locale-regional"
         watchChanges: true
@@ -148,6 +160,14 @@ Singleton {
             const choice = text().trim();
             session.transparency = choice === "all" || choice === "none" ? choice : "terminal";
         }
+    }
+
+    FileView {
+        path: session.stateDir + "/transparency-saver"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: session.opaqueWhenSaving = text().trim() !== "off"
     }
 
     FileView {

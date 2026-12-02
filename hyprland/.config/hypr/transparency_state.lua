@@ -1,8 +1,25 @@
 -- Reads which windows are see-through, saved by transparencyctl.sh: all of them, the
--- terminal alone or none. No file yet means the terminal alone.
+-- terminal alone or none. No file yet means the terminal alone. While the computer saves
+-- power, none, unless you turned that off: behind a see-through window Hyprland draws
+-- the blurred wallpaper again at each of the shell's frames, twice the work. The shell
+-- reloads Hyprland when the profile changes.
 local state = __require("lib.state")
 
-local which = state.line("transparency", "terminal")
+-- power-profiles-daemon's profile, nothing when it isn't running
+local function profile()
+  local reply = io.popen("busctl --system get-property org.freedesktop.UPower.PowerProfiles "
+    .. "/org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles ActiveProfile 2>/dev/null")
+  if reply == nil then
+    return nil
+  end
+
+  local answer = reply:read("*a")
+  reply:close()
+  return answer:match('"(.-)"')
+end
+
+local saving = state.line("transparency-saver", "on") ~= "off" and profile() == "power-saver"
+local which = saving and "none" or state.line("transparency", "terminal")
 -- Slight, so the wallpaper shows behind the blur while the text stays easy to read
 local see_through = 0.9
 
