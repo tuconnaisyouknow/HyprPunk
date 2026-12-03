@@ -126,7 +126,8 @@ The applications themed and configured by these dotfiles.
 - 🎬 **SDDM** with a video login screen for each subtheme, drawn like the lock screen: the same island and clock,
   in the wallpaper's colors, your glass style and your regional formats.
 - 💻 **Kitty**, **Zsh**, **Starship**, **Tmux**, and **Yazi** for the terminal workflow.
-- 📝 **Neovim** with a Lua-based configuration.
+- 📝 **Neovim** with a minimal configuration of its own, no distribution: its plugins come through Neovim's built-in
+  `vim.pack`, pinned in `nvim-pack-lock.json`.
 - 🎨 **GTK 3/4**, **Qt5/Qt6** and **Kvantum** with one libadwaita look, the shell and the terminal tools, all in the
   wallpaper's own palette, written by **matugen** (see [Visual Identity](#-visual-identity)).
 - 🛠️ **Fastfetch**, **Btop**, **Cava**, **Bat**, and utility scripts.
@@ -251,7 +252,7 @@ HyprPunk installs its own choice of applications, without asking. You can remove
   (Nextcloud…) work through nautilus-python. **Seahorse** for the keyring.
 - 📝 **Neovim** and **Lazygit**, with `cargo` and `npm` for the language servers Neovim's Mason downloads on its first
   start, with their linters and formatters: Bash, Python, HTML, CSS, TypeScript and React, Java, Markdown, Docker,
-  JSON and Hyprland.
+  JSON, Lua, TOML, YAML and Hyprland, and QML through Qt's own server.
 - 🎨 **gtk4-live-css** in place of Arch's `gtk4`: the same package with one patch, so open GTK 4 apps take a new
   wallpaper's colors at once. [saneaspect](https://github.com/saneaspect/gtk4-live-css) builds it every day from Arch's
   own recipe, in a repository the installer adds to `pacman.conf`. Its packages aren't signed, so pacman installs them
@@ -461,16 +462,16 @@ and what's worked out from it (the four keys, read from the layout with `xkbcli`
 The layout also becomes the system keymap through `localectl`, for the SDDM login screen and the TTYs, without asking
 for a password: the installer adds a polkit rule (`keyboard/polkit/`) that lets the session change the keymap, and only that.
 Hyprland, the shell, Kitty, and tmux pick up the change immediately. New Zsh and Yazi processes use it on startup;
-an existing Neovim instance can reload its movement mappings with `:KeyboardLayoutReload` (restart Neovim to
-also rebuild plugin-specific mappings such as Snacks Explorer).
+an open Neovim takes it with `:KeyboardLayoutReload`, which makes every key built from the layout again, the
+explorer's and the pickers' included.
 
 What follows the Vim keys:
 
 - 🪟 `hyprland/.config/hypr/keyboard_state.lua`, read by `input.lua` and `keybindings.lua`
 - 🏝️ The shell's panels and settings (`quickshell/.config/quickshell/hyprpunk/config/Session.qml`)
-- 📝 `nvim/.config/nvim/lua/config/keymaps.lua`
+- 📝 Neovim, from `nvim/.config/nvim/lua/hyprpunk/keyboard.lua`
 - 🐚 `zsh/.bindingrc` and `zsh/.zshrc` (fzf)
-- 💻 `tmux/.config/tmux/tmux.conf` (copy mode, panes, the session picker), generated
+- 💻 tmux's copy mode, its session picker and the panes plugin's keys (`tmux/.config/tmux/panes/`), generated
 - ⌨️ `kitty/.config/kitty/kitty.conf` (the `Ctrl` stand-ins), generated
 - 📁 Yazi, from `keyboard/yazi/keymap.toml`, generated
 - 📖 less, generated
@@ -598,7 +599,7 @@ customize (see [Philosophy](#-philosophy)): your apps can follow it, not change 
 - 😀 The emoji list comes from [rofi-emoji](https://github.com/Mange/rofi-emoji) 4.1.0 by Magnus Bergmark (MIT), generated from the Unicode CLDR data.
 - 🔡 The desktop and the login screens are written in [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) by Ahmed Hatem, built on Iosevka, and the titles and the lock and login screens' clock in [Orbitron](https://github.com/theleagueof/orbitron) by Matt McInerney, both under the SIL Open Font License 1.1. The shell's and the terminal's cuts are built on your machine under names of their own (`fontsctl.py`), the terminal's with the [Nerd Fonts](https://www.nerdfonts.com) icons Ioskeley ships.
 - 🔣 The shell's and the login screen's icons are Google's [Material Symbols](https://github.com/google/material-design-icons) Rounded, under the Apache License 2.0.
-- 💤 The Neovim configuration starts from the [LazyVim starter](https://github.com/LazyVim/starter), under the Apache License 2.0 (`nvim/.config/nvim/LICENSE`).
+- 💤 The Neovim configuration's options, keys and autocommands follow [LazyVim](https://github.com/LazyVim/LazyVim)'s defaults, under the Apache License 2.0 (`nvim/.config/nvim/LICENSE`).
 
 ---
 

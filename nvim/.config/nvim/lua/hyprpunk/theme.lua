@@ -10,9 +10,7 @@ local M = {}
 
 -- `fg` laid over `bg` at `alpha`, for tinted backgrounds and what reads at half (lualine too)
 local function blend(fg, bg, alpha)
-  local function channel(hex, i)
-    return tonumber(hex:sub(i, i + 1), 16)
-  end
+  local function channel(hex, i) return tonumber(hex:sub(i, i + 1), 16) end
   local out = "#"
   for i = 2, 6, 2 do
     out = out .. string.format("%02x", math.floor(channel(fg, i) * alpha + channel(bg, i) * (1 - alpha) + 0.5))
@@ -342,13 +340,6 @@ function M.groups(c)
     MasonMutedBlockBold = { fg = off, bg = c.surface_container, bold = true },
     MasonError = { fg = c.error },
 
-    LazyH1 = { fg = c.on_primary, bg = c.primary, bold = true },
-    LazyButton = { bg = c.surface_container },
-    LazyButtonActive = { fg = c.on_primary, bg = c.primary, bold = true },
-    LazySpecial = { fg = c.primary },
-    LazyProgressDone = { fg = c.primary },
-    LazyProgressTodo = { fg = c.surface_container_high },
-
     RenderMarkdownCode = { bg = float },
     RenderMarkdownCodeInline = { bg = c.surface_container },
     RenderMarkdownBullet = { link = "@markup.list" },
@@ -379,8 +370,22 @@ end
 -- The terminal inside Neovim, as kitty colors it
 local function terminal(c)
   local ansi = {
-    c.surface_container_high, c.error, c.green, c.yellow, c.blue, c.primary, c.tone_cyan, c.subtext1,
-    c.surface_container_highest, c.error, c.green, c.yellow, c.blue, c.primary, c.tone_cyan, c.subtext0,
+    c.surface_container_high,
+    c.error,
+    c.green,
+    c.yellow,
+    c.blue,
+    c.primary,
+    c.tone_cyan,
+    c.subtext1,
+    c.surface_container_highest,
+    c.error,
+    c.green,
+    c.yellow,
+    c.blue,
+    c.primary,
+    c.tone_cyan,
+    c.subtext0,
   }
   for i, color in ipairs(ansi) do
     vim.g["terminal_color_" .. (i - 1)] = color

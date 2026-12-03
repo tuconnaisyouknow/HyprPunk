@@ -250,17 +250,6 @@ resolve_keys() {
   permute keys_shift VIM_SHIFT moved_shift roles_shift
 }
 
-# The Ctrl keys the last choice gave tmux, to free them before the new ones
-read_previous_control() {
-  local line
-  previous_control=()
-  [[ -r "$KEYS_FILE" ]] || return 0
-  while IFS= read -r line; do
-    [[ "$line" == ctrl_*=* ]] && previous_control+=("${line#*=}")
-  done <"$KEYS_FILE"
-  return 0
-}
-
 ##############
 # GENERATORS #
 ##############
@@ -334,10 +323,12 @@ tmux_control() {
 }
 
 # tmux's copy mode starts again from its own keys, read from a server with no config,
-# then each key that moved takes its new job. The pane keys and the session picker's
-# scrolling follow the four keys.
+# then each key that moved takes its new job. The panes plugin (tmux's panes/panes.tmux)
+# reads its four Ctrl keys from here, and the session picker scrolls with the Vim keys.
+readonly -a PANE_WAYS=(left down up right)
+
 generate_tmux() {
-  local defaults="" line index key role command old
+  local defaults="" line index key role command
   local pattern='^bind-key[[:space:]]+(-r[[:space:]]+)?-T[[:space:]]+copy-mode-vi[[:space:]]+([^[:space:]]+)[[:space:]]+(.*)$'
   local -A commands=()
 
@@ -366,11 +357,8 @@ generate_tmux() {
         fi
       done
     fi
-    for old in "${previous_control[@]}" "${control[@]}"; do
-      printf 'unbind-key -q -n %s\n' "$(tmux_control "$old")"
-    done
     for index in 0 1 2 3; do
-      printf 'set -g @vim_navigator_mapping_%s "%s"\n' "${DIRECTIONS[index]}" "$(tmux_control "${control[index]}")"
+      printf 'set -g @hyprpunk-pane-%s %s\n' "${PANE_WAYS[index]}" "$(tmux_control "${control[index]}")"
     done
     printf 'set -g @sessionx-bind-scroll-down %s\n' "$(tmux_key "alt-${keys[1]}")"
     printf 'set -g @sessionx-bind-scroll-up %s\n' "$(tmux_key "alt-${keys[2]}")"
@@ -488,7 +476,6 @@ apply_system_layout() {
 
 apply() {
   mkdir -p "$STATE_DIR" "$GENERATED_DIR"
-  read_previous_control
   resolve_keys
   generate_keys
   generate_kitty
