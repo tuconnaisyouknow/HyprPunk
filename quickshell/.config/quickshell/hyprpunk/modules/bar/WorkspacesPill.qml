@@ -120,7 +120,7 @@ Pill {
             sourceComponent: WorkspacePreviewCard {
                 workspaceIds: workspacePill.previewIds
                 initialId: workspacePill.previewId
-                monitor: workspaceSwitcher.hyprlandMonitor
+                screen: workspacePill.bar.screen
                 wallpaper: Session.wallpaper
                 barImage: workspacePill.barSnapshot !== null ? workspacePill.barSnapshot.url : ""
                 barRect: Qt.rect(workspacePill.bar.content.x, workspacePill.bar.content.y, workspacePill.bar.content.width, workspacePill.bar.content.height)

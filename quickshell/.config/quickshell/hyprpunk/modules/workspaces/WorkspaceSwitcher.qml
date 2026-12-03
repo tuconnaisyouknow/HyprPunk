@@ -8,7 +8,7 @@ import qs.theme
 // ones another screen holds, so a dot's place says which workspace it is. One light shows the one
 // you're on. It's the only thing that travels: it stretches to the next workspace over
 // the dots, while each button only opens or closes its own place. The button under the
-// pointer is passed on to the preview card.
+// pointer is passed on to the preview card, which shows the row too, its dot grown.
 Item {
     id: workspaceSwitcher
 
@@ -16,6 +16,9 @@ Item {
     // Smaller, in the island, and taking the pointer there only while it's open.
     property bool compact: false
     property bool interactive: true
+    // The workspace whose dot grows as if pointed at, 0 for none: the one the preview
+    // card shows.
+    property int pointedId: 0
     // As wide as with all ten workspaces in use: the island keeps one size however many
     // you use.
     readonly property real fullWidth: buttons.count > 0 ? 9 * buttons.itemAt(0).restWidth + buttons.itemAt(0).activeWidth + 10 * Metrics.spacing.hairline - Metrics.spacing.hairline : 0
@@ -203,6 +206,7 @@ Item {
                 gap: Metrics.spacing.hairline
                 compact: workspaceSwitcher.compact
                 interactive: workspaceSwitcher.interactive
+                pointed: workspaceId === workspaceSwitcher.pointedId
                 lightLeft: light.x - x
                 lightRight: light.x + light.width - x
                 lightOpacity: light.visible ? light.opacity : 0

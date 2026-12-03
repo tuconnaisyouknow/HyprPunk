@@ -5,7 +5,8 @@ import qs.components
 import qs.theme
 
 // A peek at your other workspaces, one at a time. Swipe through them with the arrows,
-// a drag or the touchpad, the dots show where you are, and a click takes you there.
+// a drag or the touchpad, and a click takes you there. The island's row of workspaces
+// at its bottom says where it stands among them all.
 ClippingRectangle {
     id: card
 
@@ -13,7 +14,9 @@ ClippingRectangle {
     required property var workspaceIds
     // The one shown first, 0 for the first.
     property int initialId: 0
-    property var monitor: null
+    // The screen it previews.
+    required property var screen
+    readonly property var monitor: Hyprland.monitorFor(screen)
     property string wallpaper: ""
     property url barImage
     property rect barRect
@@ -100,50 +103,33 @@ ClippingRectangle {
         onTriggered: list.incrementCurrentIndex()
     }
 
-    // Where the preview stands among them.
+    // The number of the one you're looking at, as the island shows the one you go to: with
+    // the empty ones left out, where it stands among them no longer says which it is.
+    WorkspaceNumber {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.margins: Metrics.spacing.normal
+        workspaceId: card.currentId
+    }
+
+    // The island's row, as you'd see it there, the dot of the one you're looking at grown.
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Metrics.spacing.normal
-        visible: list.count > 1
-        width: dots.implicitWidth + 16
-        height: 16
+        width: row.implicitWidth + 2 * Metrics.spacing.normal
+        height: row.implicitHeight
         radius: height / 2
         color: Colors.alpha(Colors.crust, 0.65)
 
-        Row {
-            id: dots
+        WorkspaceSwitcher {
+            id: row
 
             anchors.centerIn: parent
-            spacing: Metrics.spacing.normal
-
-            Repeater {
-                model: list.count
-
-                Rectangle {
-                    required property int index
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: index === list.currentIndex ? 14 : 6
-                    height: 6
-                    radius: 3
-                    color: index === list.currentIndex ? Colors.primary : Colors.secondary
-
-                    Behavior on width {
-                        Anim {
-                            token: Motion.resize.normal
-                        }
-
-                    }
-
-                    ColorFade on color {
-                        token: Motion.color.normal
-                    }
-
-                }
-
-            }
-
+            screen: card.screen
+            compact: true
+            interactive: false
+            pointedId: card.currentId
         }
 
     }

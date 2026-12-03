@@ -29,6 +29,8 @@ Item {
     // A window there asks for you.
     readonly property bool urgent: workspace !== null && workspace.urgent && !active
     readonly property bool hovered: shown && hover.hovered
+    // Grown as under the pointer though it isn't there: the workspace the preview shows.
+    property bool pointed: false
     readonly property int size: compact ? 24 : Metrics.pill.size(32)
     // Room for a dot at rest, for the light once you're on it.
     readonly property int restWidth: compact ? 14 : Metrics.pill.size(24)
@@ -45,7 +47,7 @@ Item {
     // The shape the light takes on it.
     readonly property real shapeWidth: reveal * restWidth + extra
     // The dot grows under the pointer.
-    property real grow: hovered ? pointedScale : 1
+    property real grow: hovered || pointed ? pointedScale : 1
 
     // The dot, cut where the light's edge stands: the part outside stays, the part under
     // it goes out with the light. Neon's glass would show it through.
