@@ -119,13 +119,15 @@ Singleton {
         Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exec_cmd([" + level + "[" + line + "]" + level + "])"]);
     }
 
-    // Hyprland only reads the profile as it loads: it's reloaded when the profile changes
-    // what the windows look like. A change of choice reloads it from the script.
-    onSavingPowerChanged: {
-        if (opaqueWhenSaving && transparency !== "none")
-            Quickshell.execDetached([scripts + "/transparencyctl.sh", "apply"]);
-
+    // Hyprland can't wait on the power daemon as it loads, so it reads whether the computer
+    // saves power from a file the script keeps, told at start and at every change. The
+    // script reloads Hyprland when that changes what the windows look like.
+    function tellSavingPower() {
+        Quickshell.execDetached([scripts + "/transparencyctl.sh", "saving", savingPower ? "on" : "off"]);
     }
+
+    onSavingPowerChanged: tellSavingPower()
+    Component.onCompleted: tellSavingPower()
 
     FileView {
         path: session.stateDir + "/locale-regional"
