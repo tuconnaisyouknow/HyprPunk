@@ -12,8 +12,8 @@ local which = saving and "none" or state.line("transparency", "terminal")
 local see_through = 0.9
 
 return {
-	-- Every window's opacity
-	windows = which == "all" and see_through or 1,
-	-- The terminal's own, when it's the only one see-through
-	terminal = which ~= "all" and which ~= "none" and see_through or nil,
+  -- Every window's opacity
+  windows = which == "all" and see_through or 1,
+  -- The terminal's own, when it's the only one see-through
+  terminal = which ~= "all" and which ~= "none" and see_through or nil,
 }
