@@ -130,6 +130,7 @@ Item {
                     anchors.centerIn: parent
                     visible: slide.item.image === ""
                     text: slide.item.id
+                    textFormat: Text.PlainText
                     color: Colors.primary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.title

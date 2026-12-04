@@ -384,6 +384,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             text: card.artist
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body
@@ -456,7 +457,7 @@ Rectangle {
         ShaderEffect {
             readonly property vector2d size: Qt.vector2d(width, height)
             readonly property real level: width * progress.ratio
-            readonly property color trackColor: Colors.alpha(Colors.light, 0.14)
+            readonly property color trackColor: Colors.faint
             readonly property color fillColor: Colors.primary
 
             y: (parent.height - height) / 2
@@ -575,6 +576,7 @@ Rectangle {
         visible: opacity > 0
         opacity: card.pageOpacity * card.sourcesRoom / card.sourcesHeight
         text: card.player !== null ? (card.page === 0 ? "Auto · " : "") + card.player.identity : ""
+        textFormat: Text.PlainText
         color: Colors.secondary
         elide: Text.ElideRight
         font.family: Metrics.font

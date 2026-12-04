@@ -7,7 +7,7 @@ import qs.services
 
 // When the computer dims, locks and sleeps once you leave it, saved by powerctl.sh.
 // Each step has a delay plugged in and one on battery; the shell's idle monitors
-// follow the set for where the power comes from (shell.qml).
+// follow the set for where the power comes from (Idle).
 Singleton {
     id: power
 

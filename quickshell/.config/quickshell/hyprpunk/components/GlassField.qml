@@ -77,6 +77,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: parent.text === ""
             text: field.placeholder
+            textFormat: Text.PlainText
             color: field.placeholderColor
             font.family: Metrics.font
             font.pixelSize: parent.font.pixelSize
@@ -98,6 +99,7 @@ Rectangle {
         width: Math.min(implicitWidth, field.width / 2)
         elide: Text.ElideRight
         text: field.hint
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body

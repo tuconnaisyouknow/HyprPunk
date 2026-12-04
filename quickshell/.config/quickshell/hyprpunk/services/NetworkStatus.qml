@@ -46,6 +46,9 @@ Singleton {
         }
         return null;
     }
+    // A computer may have none (a desktop on Ethernet), whatever NetworkManager says of
+    // the radio: Wi-Fi is then unavailable, like Bluetooth without an adapter.
+    readonly property bool wifiPresent: wifiDevice !== null
     // Connected first, then the known ones, then the strongest.
     readonly property var wifiNetworks: {
         if (wifiDevice === null || !Networking.wifiEnabled)

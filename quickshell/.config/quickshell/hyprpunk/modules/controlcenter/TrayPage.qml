@@ -158,6 +158,7 @@ ControlPage {
                                     Text {
                                         width: parent.width
                                         text: Tray.name(app.modelData)
+                                        textFormat: Text.PlainText
                                         color: Colors.primary
                                         elide: Text.ElideRight
                                         font.family: Metrics.font
@@ -169,6 +170,7 @@ ControlPage {
                                         width: parent.width
                                         visible: text !== ""
                                         text: Tray.detail(app.modelData)
+                                        textFormat: Text.PlainText
                                         color: Colors.secondary
                                         elide: Text.ElideRight
                                         font.family: Metrics.font

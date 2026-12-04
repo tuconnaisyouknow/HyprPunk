@@ -26,6 +26,7 @@ ColumnLayout {
     Text {
         visible: field.label !== ""
         text: field.label
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
@@ -80,6 +81,7 @@ ColumnLayout {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: parent.text === ""
                 text: field.placeholder
+                textFormat: Text.PlainText
                 color: Colors.off
                 font.family: parent.font.family
                 font.pixelSize: parent.font.pixelSize

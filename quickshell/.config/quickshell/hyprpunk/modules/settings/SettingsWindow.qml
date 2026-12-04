@@ -16,8 +16,7 @@ import qs.theme
 Scope {
     id: settings
 
-    // In the sidebar's order, each with the file of its page. An icon fills in as its
-    // section is chosen: each is one Material fills cleanly (its rocket breaks apart).
+    // In the sidebar's order, each with the file of its page.
     readonly property var sections: [{
         "name": "displays",
         "page": "DisplaysPage.qml",
@@ -182,8 +181,11 @@ Scope {
 
             title: settings.windowTitle
             implicitWidth: 1080
-            // Tall enough for every section in the sidebar, which has no scroll of its own.
-            implicitHeight: Math.max(840, sidebar.implicitHeight + 2 * Metrics.spacing.section)
+            // Smaller on a small screen, where the sidebar and the page scroll.
+            implicitHeight: {
+                const screen = ShellState.focused()?.screen ?? null;
+                return screen !== null ? Math.min(840, Math.round(screen.height * 0.85)) : 840;
+            }
             color: Colors.base
             onClosed: settings.close()
 
@@ -203,117 +205,131 @@ Scope {
                     anchors.margins: Metrics.spacing.section
                     spacing: Metrics.spacing.section
 
-                    // Its rows fill it, which would make it share the width with the page.
-                    ColumnLayout {
-                        id: sidebar
+                    // On a small screen the sections don't all fit: the sidebar scrolls.
+                    Flickable {
+                        id: sidebarScroller
 
                         Layout.preferredWidth: 250
+                        // Its rows fill it, which would make it share the width with the page.
                         Layout.fillWidth: false
                         Layout.fillHeight: true
-                        spacing: Metrics.spacing.small
-                        opacity: question.asked ? Colors.offOpacity : 1
+                        contentHeight: sidebar.height
+                        boundsBehavior: Flickable.StopAtBounds
+                        interactive: contentHeight > height
+                        clip: true
 
-                        Behavior on opacity {
-                            Anim {
-                                token: Motion.color.normal
-                            }
+                        ColumnLayout {
+                            id: sidebar
 
-                        }
+                            width: sidebarScroller.width
+                            height: Math.max(implicitHeight, sidebarScroller.height)
+                            spacing: Metrics.spacing.small
+                            opacity: question.asked ? Colors.offOpacity : 1
 
-                        Heading {
-                            Layout.leftMargin: Metrics.spacing.normal
-                            Layout.bottomMargin: Metrics.spacing.large
-                            text: "Settings"
-                            font.pixelSize: Metrics.text.heading
-                        }
-
-                        Repeater {
-                            model: settings.sections
-
-                            // The section shown in the accent, like a chosen option; the
-                            // others bare, with a glass halo under the pointer.
-                            Item {
-                                id: tab
-
-                                required property var modelData
-                                readonly property bool chosen: settings.section === modelData.name
-                                readonly property real radius: Metrics.radius.normal
-
-                                function activate() {
-                                    tabBounce.restart();
-                                    settings.section = modelData.name;
+                            Behavior on opacity {
+                                Anim {
+                                    token: Motion.color.normal
                                 }
 
-                                Layout.fillWidth: true
-                                implicitHeight: 40
-                                activeFocusOnTab: true
+                            }
 
-                                GlassSurface {
-                                    radius: tab.radius
-                                    hovered: tabHover.hovered
-                                    backgroundColor: Colors.lit(Colors.primary, tab.chosen)
-                                    lit: true
-                                    opacity: tab.chosen || tabHover.hovered ? 1 : 0
+                            Heading {
+                                Layout.leftMargin: Metrics.spacing.normal
+                                Layout.bottomMargin: Metrics.spacing.large
+                                text: "Settings"
+                                font.pixelSize: Metrics.text.heading
+                            }
 
-                                    Behavior on opacity {
-                                        Anim {
-                                            token: Motion.color.small
+                            Repeater {
+                                model: settings.sections
+
+                                // The section shown in the accent, like a chosen option; the
+                                // others bare, with a glass halo under the pointer.
+                                Item {
+                                    id: tab
+
+                                    required property var modelData
+                                    readonly property bool chosen: settings.section === modelData.name
+                                    readonly property real radius: Metrics.radius.normal
+
+                                    function activate() {
+                                        tabBounce.restart();
+                                        settings.section = modelData.name;
+                                    }
+
+                                    Layout.fillWidth: true
+                                    implicitHeight: 40
+                                    activeFocusOnTab: true
+
+                                    GlassSurface {
+                                        radius: tab.radius
+                                        hovered: tabHover.hovered
+                                        backgroundColor: Colors.lit(Colors.primary, tab.chosen)
+                                        lit: true
+                                        opacity: tab.chosen || tabHover.hovered ? 1 : 0
+
+                                        Behavior on opacity {
+                                            Anim {
+                                                token: Motion.color.small
+                                            }
+
                                         }
 
                                     }
 
-                                }
+                                    RowLayout {
+                                        id: tabContent
 
-                                RowLayout {
-                                    id: tabContent
+                                        anchors.fill: parent
+                                        anchors.leftMargin: Metrics.spacing.large
+                                        anchors.rightMargin: Metrics.spacing.large
+                                        spacing: Metrics.spacing.large
 
-                                    anchors.fill: parent
-                                    anchors.leftMargin: Metrics.spacing.large
-                                    anchors.rightMargin: Metrics.spacing.large
-                                    spacing: Metrics.spacing.large
+                                        Icon {
+                                            Layout.preferredWidth: 24
+                                            text: tab.modelData.icon
+                                            color: tab.chosen ? Colors.over(Colors.primary) : Colors.secondary
+                                            size: Metrics.text.title
+                                        }
 
-                                    Icon {
-                                        Layout.preferredWidth: 24
-                                        text: tab.modelData.icon
-                                        color: tab.chosen ? Colors.over(Colors.primary) : Colors.secondary
-                                        size: Metrics.text.title
+                                        Text {
+                                            Layout.fillWidth: true
+                                            text: tab.modelData.label
+                                            textFormat: Text.PlainText
+                                            color: tab.chosen ? Colors.over(Colors.primary) : Colors.secondary
+                                            elide: Text.ElideRight
+                                            font.family: Metrics.font
+                                            font.pixelSize: Metrics.text.emphasis
+                                            font.weight: tab.chosen ? Font.Bold : Font.Medium
+                                        }
+
                                     }
 
-                                    Text {
-                                        Layout.fillWidth: true
-                                        text: tab.modelData.label
-                                        color: tab.chosen ? Colors.over(Colors.primary) : Colors.secondary
-                                        elide: Text.ElideRight
-                                        font.family: Metrics.font
-                                        font.pixelSize: Metrics.text.emphasis
-                                        font.weight: tab.chosen ? Font.Bold : Font.Medium
+                                    HoverHandler {
+                                        id: tabHover
+
+                                        cursorShape: Qt.PointingHandCursor
                                     }
 
-                                }
+                                    TapHandler {
+                                        gesturePolicy: TapHandler.ReleaseWithinBounds
+                                        onTapped: tab.activate()
+                                    }
 
-                                HoverHandler {
-                                    id: tabHover
+                                    BounceAnimation {
+                                        id: tabBounce
 
-                                    cursorShape: Qt.PointingHandCursor
-                                }
+                                        target: tabContent
+                                    }
 
-                                TapHandler {
-                                    gesturePolicy: TapHandler.ReleaseWithinBounds
-                                    onTapped: tab.activate()
-                                }
-
-                                BounceAnimation {
-                                    id: tabBounce
-
-                                    target: tabContent
                                 }
 
                             }
 
-                        }
+                            Item {
+                                Layout.fillHeight: true
+                            }
 
-                        Item {
-                            Layout.fillHeight: true
                         }
 
                     }

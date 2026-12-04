@@ -72,6 +72,7 @@ SettingsPage {
                 width: parent.width
                 visible: text !== ""
                 text: !ChargeLimit.writable ? "Read only: install battery-limit (battery/ in the dotfiles) to change it." : ChargeLimit.error
+                textFormat: Text.PlainText
                 color: Colors.peach
                 wrapMode: Text.Wrap
                 font.family: Metrics.font

@@ -175,6 +175,7 @@ Item {
                 visible: view.shownLines.length > 0
                 horizontalAlignment: view.centered ? Text.AlignHCenter : Text.AlignLeft
                 text: view.shownSynced ? "Lyrics from LRCLIB" : "Not synced · Lyrics from LRCLIB"
+                textFormat: Text.PlainText
                 color: view.creditColor
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.small

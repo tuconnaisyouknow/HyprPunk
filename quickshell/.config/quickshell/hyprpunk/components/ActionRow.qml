@@ -15,7 +15,7 @@ ControlBlock {
     property bool armed: false
     // What it acts on, read off the machine and shown at its end ("56 copies").
     property string detail: ""
-    readonly property color ink: armed ? Colors.base : !enabled ? Colors.secondary : destructive ? Colors.red : Colors.primary
+    readonly property color ink: armed ? Colors.over(Colors.red) : !enabled ? Colors.secondary : destructive ? Colors.red : Colors.primary
 
     signal triggered()
 
@@ -35,21 +35,10 @@ ControlBlock {
     activeFocusOnTab: true
     opacity: enabled ? 1 : Colors.offOpacity
     onEnabledChanged: armed = false
-
-    Rectangle {
-        anchors.fill: parent
-        radius: action.radius
-        color: Colors.lit(Colors.red, true)
-        opacity: action.armed ? 1 : 0
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 140
-            }
-
-        }
-
-    }
+    // Armed, it lights red like the button that answers: in neon from its edge inward.
+    glass.backgroundColor: Colors.lit(Colors.red, armed)
+    glass.lit: true
+    glass.inward: true
 
     RowLayout {
         anchors.fill: parent
@@ -67,6 +56,7 @@ ControlBlock {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: action.armed ? action.confirmLabel : action.label
+            textFormat: Text.PlainText
             color: action.ink
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
@@ -76,7 +66,7 @@ ControlBlock {
         Readout {
             visible: text !== ""
             text: action.detail
-            ink: action.armed ? Colors.base : Colors.secondary
+            ink: action.armed ? Colors.over(Colors.red) : Colors.secondary
         }
 
     }

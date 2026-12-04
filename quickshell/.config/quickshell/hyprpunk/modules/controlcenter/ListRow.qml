@@ -55,6 +55,7 @@ ControlBlock {
             Text {
                 width: parent.width
                 text: row.title
+                textFormat: Text.PlainText
                 color: Colors.primary
                 elide: Text.ElideRight
                 font.family: Metrics.font
@@ -66,6 +67,7 @@ ControlBlock {
                 width: parent.width
                 visible: text !== ""
                 text: row.subtitle
+                textFormat: Text.PlainText
                 color: Colors.secondary
                 elide: Text.ElideRight
                 font.family: Metrics.font

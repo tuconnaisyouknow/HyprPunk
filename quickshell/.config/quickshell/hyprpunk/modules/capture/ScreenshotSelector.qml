@@ -145,6 +145,7 @@ PanelWindow {
                 readonly property real scale: selector.request !== null ? selector.request.scale : 1
 
                 text: Math.round(dim.rect.width * scale) + " × " + Math.round(dim.rect.height * scale)
+                textFormat: Text.PlainText
                 color: Colors.primary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.body

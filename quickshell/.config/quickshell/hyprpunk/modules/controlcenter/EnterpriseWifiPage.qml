@@ -146,7 +146,8 @@ ControlPage {
     }
 
     // A saved network, from the saved profile (wifi-connection.py --read). Once
-    // connected, you're back on its details.
+    // connected, you're back on its details. An answer for a network you've left since
+    // is dropped, or another's settings would fill the form.
     function edit(network) {
         page.network = network;
         stack.push(pageName);
@@ -154,6 +155,9 @@ ControlPage {
         editing = true;
         loading = true;
         WifiProfiles.read(network.name, (settings) => {
+            if (page.network !== network)
+                return ;
+
             loading = false;
             if (settings !== null)
                 prefill(settings);
@@ -565,6 +569,7 @@ ControlPage {
         visible: text !== ""
         wrapMode: Text.WordWrap
         text: page.error
+        textFormat: Text.PlainText
         color: Colors.red
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
@@ -578,6 +583,7 @@ ControlPage {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: page.loading ? "Loading the saved settings…" : page.connecting ? "Connecting…" : page.missing !== "" ? page.missing.charAt(0).toUpperCase() + page.missing.slice(1) : ""
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body

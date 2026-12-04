@@ -92,6 +92,7 @@ SettingsPage {
                     Text {
                         Layout.fillWidth: true
                         text: app.entry !== null ? app.entry.name : app.modelData
+                        textFormat: Text.PlainText
                         color: app.muted ? Colors.off : Colors.secondary
                         elide: Text.ElideRight
                         font.family: Metrics.font

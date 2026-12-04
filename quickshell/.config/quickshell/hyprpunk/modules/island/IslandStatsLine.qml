@@ -82,6 +82,7 @@ IslandBlock {
 
             width: gauge.labelWidth
             text: gauge.label
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.small

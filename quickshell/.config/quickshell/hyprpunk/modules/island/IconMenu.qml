@@ -155,6 +155,7 @@ IslandPanel {
                 visible: menu.labelShown && menu.selectedIndex >= 0
                 verticalAlignment: Text.AlignBottom
                 text: menu.selectedIndex >= 0 ? menu.entries[menu.selectedIndex].name || "" : ""
+                textFormat: Text.PlainText
                 color: Colors.secondary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.emphasis

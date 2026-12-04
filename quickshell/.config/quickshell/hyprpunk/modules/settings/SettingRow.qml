@@ -55,6 +55,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: row.title
+                    textFormat: Text.PlainText
                     color: Colors.primary
                     elide: Text.ElideRight
                     font.family: Metrics.font
@@ -66,6 +67,7 @@ Item {
                     Layout.fillWidth: true
                     visible: text !== ""
                     text: row.description
+                    textFormat: Text.PlainText
                     color: Colors.secondary
                     wrapMode: Text.Wrap
                     font.family: Metrics.font

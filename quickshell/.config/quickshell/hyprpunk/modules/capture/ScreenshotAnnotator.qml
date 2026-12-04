@@ -286,6 +286,8 @@ Item {
         x: picture.x + (annotator.textAt !== null ? annotator.textAt.x : 0)
         y: picture.y + (annotator.textAt !== null ? annotator.textAt.y : 0)
         visible: annotator.textAt !== null
+        // Pasted rich text stays words, drawn as they'll be on the picture
+        textFormat: TextEdit.PlainText
         color: annotator.color
         font.family: Metrics.font
         font.pixelSize: [16, 24, 34][annotator.size]
@@ -316,7 +318,7 @@ Item {
         width: toolRow.implicitWidth + 16
         height: 48
         radius: 24
-        color: Colors.alpha(Colors.base, 0.92)
+        color: Colors.panel
 
         GlassSurface {
             radius: toolbar.radius
@@ -359,7 +361,7 @@ Item {
                 tipEdge: toolbar.tipEdge
                 chosen: annotator.filled
                 enabled: annotator.boxed(annotator.tool)
-                opacity: enabled ? 1 : 0.35
+                opacity: enabled ? 1 : Colors.offOpacity
                 onClicked: annotator.filled = !annotator.filled
             }
 
@@ -505,7 +507,7 @@ Item {
         Layout.rightMargin: Metrics.spacing.small
         implicitWidth: 1
         implicitHeight: 22
-        color: Colors.alpha(Colors.light, 0.15)
+        color: Colors.faint
     }
 
     component ToolButton: Rectangle {
@@ -522,7 +524,7 @@ Item {
         implicitWidth: 34
         implicitHeight: 34
         radius: 17
-        color: Colors.wash(Colors.light, false, !chosen && buttonHover.hovered)
+        color: Colors.wash(Colors.primary, false, !chosen && buttonHover.hovered)
 
         Light {
             anchors.fill: parent

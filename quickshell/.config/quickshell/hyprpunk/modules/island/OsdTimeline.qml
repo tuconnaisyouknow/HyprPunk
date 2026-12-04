@@ -18,7 +18,7 @@ Scope {
     // the time it had left: [{ content, remaining }].
     property var interrupted: []
     // The time of the one showing: running out at endsAt, or stopped with remaining left.
-    // -1 stays until something replaces it (the critical battery alert).
+    // -1 stays for as long as the battery is critical (its alert).
     property real endsAt: 0
     property real remaining: -1
     readonly property bool estimating: Osd.estimating(current)
@@ -88,7 +88,7 @@ Scope {
     }
 
     // Gone with what it interrupted (its screenshot opened, or the lock screen already
-    // showed them), but for what stays until replaced.
+    // showed them), but for the critical alert, which stays while it lasts.
     function dismiss() {
         interrupted = interrupted.filter((entry) => {
             return entry.remaining < 0;
@@ -119,6 +119,24 @@ Scope {
         }
 
         target: Osd
+    }
+
+    // Plugged in, or charged past the level, the critical alert goes, showing or waiting,
+    // whether the settings show the charging OSD or not.
+    Connections {
+        function onCriticalChanged() {
+            if (Battery.critical)
+                return ;
+
+            timeline.interrupted = timeline.interrupted.filter((entry) => {
+                return entry.content.kind !== "battery" || entry.remaining >= 0;
+            });
+            if (timeline.current !== null && timeline.current.kind === "battery" && timeline.timeLeft() < 0)
+                timeline.end();
+
+        }
+
+        target: Battery
     }
 
     ServiceRef {

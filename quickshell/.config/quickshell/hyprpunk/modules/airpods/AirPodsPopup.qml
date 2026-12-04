@@ -247,6 +247,7 @@ Card {
                     elide: Text.ElideRight
                     lineHeight: 0.95
                     text: popup.shownAirPods !== null ? popup.shownAirPods.name : ""
+                    textFormat: Text.PlainText
                     color: Colors.primary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.heading

@@ -124,6 +124,7 @@ Item {
 
                     Text {
                         text: segment.modelData.label
+                        textFormat: Text.PlainText
                         color: segment.chosen ? Colors.over(Colors.primary) : Colors.secondary
                         font.family: Metrics.font
                         font.pixelSize: control.compact ? 12 : 10

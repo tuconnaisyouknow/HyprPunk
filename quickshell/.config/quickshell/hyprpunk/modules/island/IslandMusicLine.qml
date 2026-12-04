@@ -55,6 +55,7 @@ IslandBlock {
             visible: text !== ""
             elide: Text.ElideRight
             text: line.artist
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.small

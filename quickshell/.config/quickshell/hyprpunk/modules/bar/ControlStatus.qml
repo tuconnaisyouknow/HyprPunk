@@ -187,9 +187,10 @@ RowLayout {
         text: Battery.percent + "%"
         counts: true
 
-        // Pulses once it's critical.
+        // Pulses once it's critical, while you can see it: hidden (the island closed, the
+        // pill left out), it'd keep the window drawing every frame for nothing.
         SequentialAnimation on opacity {
-            running: Battery.critical
+            running: Battery.critical && batteryPill.visible
             loops: Animation.Infinite
             onRunningChanged: {
                 if (!running)

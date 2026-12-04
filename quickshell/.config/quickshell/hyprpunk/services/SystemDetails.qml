@@ -68,13 +68,14 @@ Singleton {
 
     // top runs twice because its first pass only knows lifetime averages, and waits a
     // whole second in between, since a shorter wait makes the numbers jump in 2% steps.
-    // top itself is left out (it only shows up because it's measuring). Also run once at
-    // startup: a sample takes a second, and the first opening shouldn't wait for it.
+    // top itself is left out (it only shows up because it's measuring). A name runs to the
+    // end of the line, spaces and all (Firefox's "Web Content"). Also run once at startup:
+    // a sample takes a second, and the first opening shouldn't wait for it.
     Process {
         id: sample
 
         running: true
-        command: ["sh", "-c", "LC_ALL=C top -b -n 2 -d 1 -e k -w 512 | awk '/^top -/ {n++} n == 2 && /^ *[0-9]+ / && $12 != \"top\" {print $9, $6, $1, $12}'"]
+        command: ["sh", "-c", "LC_ALL=C top -b -n 2 -d 1 -e k -w 512 | awk '/^top -/ {n++} n == 2 && /^ *[0-9]+ / && $12 != \"top\" {name = $0; for (i = 1; i < 12; i++) sub(/^ *[^ ]+/, \"\", name); sub(/^ +/, \"\", name); print $9, $6, $1, name}'"]
 
         stdout: StdioCollector {
             onStreamFinished: details.parseProcesses(text)

@@ -105,7 +105,7 @@ Singleton {
     }
 
     function showBattery(title) {
-        // The critical alert stays until the computer is plugged in.
+        // The critical alert stays for as long as the battery is critical (OsdTimeline).
         const duration = title === "On battery" && Battery.timeLeft <= 0 ? 8000 : title === "Charging" || title === "On battery" ? 2500 : 6000;
         show({
             "kind": "battery",

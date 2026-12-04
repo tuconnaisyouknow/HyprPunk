@@ -12,7 +12,7 @@ Singleton {
     id: apps
 
     readonly property string searchUrl: "https://www.startpage.com/sp/search?query="
-    readonly property string historyPath: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/hyprpunk/launcher-history.json"
+    readonly property string historyPath: Session.stateDir + "/launcher-history.json"
     // { "<desktop id>": { "count": launches, "last": ms since epoch } }
     property var history: ({
     })

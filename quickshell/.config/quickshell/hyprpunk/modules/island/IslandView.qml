@@ -395,6 +395,7 @@ Item {
                     y: timeLabel.implicitHeight * view.timeScale
                     opacity: view.openness * view.openness
                     visible: opacity > 0
+                    textFormat: Text.PlainText
                     text: {
                         const day = view.date.toLocaleDateString(Session.regionalFormats, "ddd d MMM");
                         return day.charAt(0).toUpperCase() + day.slice(1);

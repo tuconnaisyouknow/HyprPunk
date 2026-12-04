@@ -81,27 +81,11 @@ Singleton {
 
     // The keyboard you type on: Hyprland keeps each one's locks apart. Read at startup,
     // then each time Hyprland says a lock key was handled (input.lua).
-    Process {
+    RereadProcess {
         id: locksRead
-
-        // A lock key pressed while the last answer was on its way: ask again after it.
-        property bool asked: false
-
-        function ask() {
-            if (running)
-                asked = true;
-            else
-                running = true;
-        }
 
         command: ["sh", "-c", "hyprctl devices -j 2>/dev/null | jq -r '.keyboards[] | select(.main) | .capsLock, .numLock'"]
         running: true
-        onExited: {
-            if (asked) {
-                asked = false;
-                running = true;
-            }
-        }
 
         stdout: StdioCollector {
             onStreamFinished: {
@@ -124,7 +108,7 @@ Singleton {
         target: Hyprland
     }
 
-    Process {
+    RereadProcess {
         id: brightnessRead
 
         // The screen's backlight only. A desktop has none, and brightnessctl would
@@ -167,7 +151,7 @@ Singleton {
             onRead: (line) => {
                 // Still writing what the slider asked for: read it back once written.
                 if (line.includes("(backlight)") && !brightnessWriteDelay.running)
-                    brightnessRead.running = true;
+                    brightnessRead.ask();
 
             }
         }
@@ -175,12 +159,16 @@ Singleton {
     }
 
     Process {
-        // Found the way idle-lights.sh does, since the name depends on the driver.
-        command: ["sh", "-c", "device=$(\"$1\" keyboard) && echo \"/sys/class/leds/$device\"", "sh", Session.scripts + "/idle-lights.sh"]
+        // Found the way idle-lights.sh does, since the name depends on the driver. No name
+        // means no keyboard light, and nothing to watch.
+        command: [Session.scripts + "/idle-lights.sh", "keyboard"]
         running: true
 
         stdout: StdioCollector {
-            onStreamFinished: devices.keyboardBacklightPath = text.trim()
+            onStreamFinished: {
+                const device = text.trim();
+                devices.keyboardBacklightPath = device !== "" ? "/sys/class/leds/" + device : "";
+            }
         }
 
     }

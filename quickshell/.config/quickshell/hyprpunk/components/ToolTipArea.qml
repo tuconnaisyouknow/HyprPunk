@@ -131,6 +131,7 @@ Item {
 
             anchors.centerIn: parent
             text: area.text
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body

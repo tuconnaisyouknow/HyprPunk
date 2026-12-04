@@ -56,6 +56,7 @@ Rectangle {
 
             anchors.verticalCenter: parent.verticalCenter
             text: button.label
+            textFormat: Text.PlainText
             color: Colors.over(Colors.primary)
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis

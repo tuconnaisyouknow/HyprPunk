@@ -119,6 +119,7 @@ SettingsPage {
                         Text {
                             Layout.fillWidth: true
                             text: app.entry.name
+                            textFormat: Text.PlainText
                             color: app.pinned ? Colors.primary : app.hidden ? Colors.off : Colors.secondary
                             elide: Text.ElideRight
                             font.family: Metrics.font

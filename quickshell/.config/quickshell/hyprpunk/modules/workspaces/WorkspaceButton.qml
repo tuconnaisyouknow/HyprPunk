@@ -92,9 +92,10 @@ Item {
         width: button.shapeWidth
         height: button.size
 
-        // It breathes until you go and see.
+        // It breathes until you go and see, while you can see it: hidden, it'd keep the
+        // window drawing every frame for nothing.
         SequentialAnimation on opacity {
-            running: button.urgent
+            running: button.urgent && button.visible
             loops: Animation.Infinite
             onRunningChanged: {
                 if (!running)

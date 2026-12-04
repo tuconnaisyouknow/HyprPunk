@@ -21,6 +21,7 @@ ColumnLayout {
 
     Text {
         text: file.label
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
@@ -64,6 +65,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideMiddle
             text: file.path !== "" ? file.path.split("/").pop() : "(None)"
+            textFormat: Text.PlainText
             color: file.path !== "" ? Colors.primary : Colors.off
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis

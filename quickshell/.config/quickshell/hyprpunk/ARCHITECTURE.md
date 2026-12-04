@@ -145,7 +145,7 @@ in that surface (a card's preview, its pinned state, the page shown).
   | `leave` | an element going away (accelerates, shorter) |
   | `color` | a color or an opacity changing |
   | `bounce` | an answer to a press (`BounceAnimation`) |
-  | `settle` | a card's shape going a little past its size, then back (`CardSettle`) |
+  | `settle` | something going back to rest once the pointer has left it, slower than it grew |
   | `drop` | a pill that comes and goes from above the bar: it falls in and bounces, then flies back up |
   | `pulse` | something breathing on its own while a state lasts |
 
@@ -153,12 +153,8 @@ in that surface (a card's preview, its pinned state, the page shown).
   are played with `Anim` and `ColorFade` (`Anim { token: Motion.leave.small }`,
   `ColorFade on color { token: Motion.color.small }`). A color only fades for a change
   of state: a new palette lands at once everywhere, and `ColorFade` lets it through.
-  `bounce`, `settle`, `drop` and `pulse` are gestures of their own, each with its
-  components.
-- **Springs for what follows a moving target.** A value that can change while it
-  animates (a drag, a size that changes mid-animation) follows it with a spring, which
-  keeps its speed when the target moves. A transition between two fixed states uses a
-  curve.
+  `settle` plays with `Anim` too. `bounce`, `drop` and `pulse` are gestures of their
+  own, each with its components.
 - **Every animation can be interrupted.** It starts from the current value, never from
   where it would have been, and a reversed animation turns back smoothly.
 - **What stays keeps living.** When the screen changes from one view to the next, each

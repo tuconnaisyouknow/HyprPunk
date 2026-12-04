@@ -1,6 +1,5 @@
-# cava's settings for the music waves: the desktop's CavaLevels reads the levels from
-# stdout and streams them to the lock. Your own ~/.config/cava/config stays for cava in
-# the terminal.
+# cava's settings for the music wave: the wave's shell (CavaLevels) reads the levels
+# from stdout. Your own ~/.config/cava/config stays for cava in the terminal.
 
 [general]
 framerate = 60

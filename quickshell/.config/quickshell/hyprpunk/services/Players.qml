@@ -80,7 +80,7 @@ Singleton {
 
     }
 
-    // Saved for the lock screen's shell, which follows the same player.
+    // Saved for the wave's shell (VisualizerShell), which follows the same player.
     function follow(nextPicked, nextRecent) {
         picked = nextPicked;
         recent = nextRecent;

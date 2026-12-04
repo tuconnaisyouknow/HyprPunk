@@ -50,6 +50,7 @@ SearchPanel {
         anchors.centerIn: parent
         visible: keybindings.results.length === 0
         text: Keybindings.loading && keybindings.binds.length === 0 ? "Loading…" : "No keybinding"
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.emphasis
@@ -91,6 +92,7 @@ SearchPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
                 text: row.modelData.description
+                textFormat: Text.PlainText
                 color: row.selected ? Colors.primary : Colors.secondary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.emphasis
@@ -125,6 +127,7 @@ SearchPanel {
 
                             anchors.centerIn: parent
                             text: parent.modelData
+                            textFormat: Text.PlainText
                             color: Colors.primary
                             font.family: Metrics.font
                             font.pixelSize: Metrics.text.body

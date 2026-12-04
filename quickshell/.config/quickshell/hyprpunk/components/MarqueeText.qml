@@ -36,12 +36,15 @@ Item {
 
         Text {
             id: label
+
+            textFormat: Text.PlainText
         }
 
         // The start coming back in behind the end.
         Text {
             visible: marquee.overflowing
             text: label.text
+            textFormat: Text.PlainText
             color: label.color
             font: label.font
         }

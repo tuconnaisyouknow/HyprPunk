@@ -434,6 +434,7 @@ SettingsPage {
             anchors.centerIn: parent
             visible: page.outputs.length === 0
             text: Displays.busy ? "Loading…" : "No screen found"
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
@@ -504,6 +505,7 @@ SettingsPage {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: screenRect.rect !== null ? screenRect.rect.output.slot || "?" : ""
+                        textFormat: Text.PlainText
                         color: screenRect.chosen ? Colors.over(Colors.primary) : Colors.primary
                         font.family: Metrics.font
                         font.pixelSize: Metrics.text.heading
@@ -513,6 +515,7 @@ SettingsPage {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: screenRect.modelData
+                        textFormat: Text.PlainText
                         color: screenRect.chosen ? Colors.over(Colors.primary) : Colors.secondary
                         font.family: Metrics.font
                         font.pixelSize: Metrics.text.small

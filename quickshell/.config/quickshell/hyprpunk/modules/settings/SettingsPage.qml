@@ -26,6 +26,7 @@ ColumnLayout {
         Layout.bottomMargin: Metrics.spacing.small
         visible: text !== ""
         text: page.description
+        textFormat: Text.PlainText
         color: Colors.secondary
         wrapMode: Text.Wrap
         font.family: Metrics.font

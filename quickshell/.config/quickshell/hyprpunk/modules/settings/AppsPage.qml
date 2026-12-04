@@ -57,6 +57,7 @@ SettingsPage {
                         return AppSettings.command(entry) !== AppSettings.values[role.modelData.name];
                     })
                     text: "Now: " + (AppSettings.values[role.modelData.name] || "nothing yet")
+                    textFormat: Text.PlainText
                     color: Colors.secondary
                     wrapMode: Text.Wrap
                     font.family: Metrics.font

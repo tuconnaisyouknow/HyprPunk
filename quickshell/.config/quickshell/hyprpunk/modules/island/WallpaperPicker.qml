@@ -87,6 +87,7 @@ IslandPanel {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: picker.centre ? Wallpapers.title(picker.centre.id) : ""
+            textFormat: Text.PlainText
             color: Colors.primary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis

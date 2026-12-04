@@ -179,6 +179,7 @@ IslandPanel {
                     anchors.horizontalCenter: parent.horizontalCenter
                     topPadding: Metrics.spacing.small
                     text: themeCard.theme.name
+                    textFormat: Text.PlainText
                     color: themeCard.selected ? Colors.primary : Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis
@@ -188,6 +189,7 @@ IslandPanel {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: picker.mottos[themeCard.theme.name] || ""
+                    textFormat: Text.PlainText
                     visible: text !== ""
                     color: Colors.secondary
                     font.family: Metrics.font

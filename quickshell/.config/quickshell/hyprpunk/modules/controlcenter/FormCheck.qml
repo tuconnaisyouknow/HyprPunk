@@ -68,6 +68,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: check.label
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body

@@ -19,6 +19,9 @@ ControlPage {
     signal trayRequested(var item)
 
     function wifiSubtitle() {
+        if (!NetworkStatus.wifiPresent)
+            return NetworkStatus.wiredConnected ? "Ethernet" : "Unavailable";
+
         if (!Networking.wifiEnabled)
             return "Off";
 
@@ -94,14 +97,18 @@ ControlPage {
 
             ControlTile {
                 Layout.fillWidth: true
-                icon: Networking.wifiEnabled ? (NetworkStatus.activeWifi !== null ? Icons.wifi(NetworkStatus.activeWifi.signalStrength, Vpn.connection !== null) : "signal_wifi_0_bar") : "signal_wifi_off"
+                icon: NetworkStatus.wifiPresent && Networking.wifiEnabled ? (NetworkStatus.activeWifi !== null ? Icons.wifi(NetworkStatus.activeWifi.signalStrength, Vpn.connection !== null) : "signal_wifi_0_bar") : "signal_wifi_off"
                 title: "Wi-Fi"
                 subtitle: page.wifiSubtitle()
                 name: Networking.wifiEnabled && NetworkStatus.activeWifi !== null ? NetworkStatus.activeWifi.name : ""
-                active: Networking.wifiEnabled
+                active: NetworkStatus.wifiPresent && Networking.wifiEnabled
                 // Its page also holds the VPNs, Wi-Fi or not.
                 expandable: true
-                onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
+                onToggled: {
+                    if (NetworkStatus.wifiPresent)
+                        Networking.wifiEnabled = !Networking.wifiEnabled;
+
+                }
                 onExpandRequested: page.stack.push("wifi")
             }
 

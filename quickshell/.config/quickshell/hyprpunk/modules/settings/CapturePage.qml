@@ -14,8 +14,6 @@ SettingsPage {
     title: "Screenshots and recordings"
     description: "Screenshots are saved to Screenshots in your pictures folder, recordings to Recordings in your videos folder, unless you choose others."
 
-    // The shell's file picker, to choose the folders.
-
     // "~/Pictures/Screenshots" rather than the full path.
     function shortPath(path) {
         const home = Quickshell.env("HOME");

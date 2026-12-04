@@ -10,8 +10,7 @@ Singleton {
     // Everything you read: Ioskeley Mono, semi-condensed, which fontsctl.py builds under
     // this name.
     readonly property string font: "HyprPunk Text"
-    // Every icon, written by its name (Icon): Material Symbols Rounded, variable, so an
-    // icon fills in as it lights up.
+    // Every icon, written by its name (Icon): Material Symbols Rounded, always outlined.
     readonly property string iconFont: "Material Symbols Rounded"
     // A window's titles and the lock's clock, in capitals: Orbitron Bold, which
     // fontsctl.py builds with digits that all take one width.

@@ -13,6 +13,8 @@ Item {
     // Its icons draw as pictures, which zoom without thickening (Icon).
     readonly property bool zoomsContent: true
     property real pressScale: 1
+    // Its glass, for a block that lights up (an armed action).
+    readonly property alias glass: glass
 
     function bounce() {
         bounceAnimation.restart();
@@ -23,8 +25,15 @@ Item {
     z: hovered ? 1 : 0
 
     GlassSurface {
+        id: glass
+
         radius: block.radius
         hovered: block.hovered
+
+        ColorFade on backgroundColor {
+            token: Motion.color.small
+        }
+
     }
 
     HoverHandler {

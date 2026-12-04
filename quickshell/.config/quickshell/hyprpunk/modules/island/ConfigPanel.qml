@@ -143,6 +143,7 @@ SearchPanel {
                     width: parent.width
                     elide: Text.ElideRight
                     text: row.modelData.name
+                    textFormat: Text.PlainText
                     color: row.selected ? Colors.primary : Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis
@@ -153,6 +154,7 @@ SearchPanel {
                     width: parent.width
                     elide: Text.ElideMiddle
                     text: row.modelData.path
+                    textFormat: Text.PlainText
                     color: Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.small

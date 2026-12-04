@@ -208,6 +208,7 @@ Rectangle {
                     // Clear of the close cross.
                     Layout.rightMargin: Metrics.spacing.huge
                     text: card.summary || card.appName
+                    textFormat: Text.PlainText
                     color: card.critical ? Colors.red : Colors.primary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.title

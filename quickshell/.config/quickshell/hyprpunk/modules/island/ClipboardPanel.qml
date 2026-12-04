@@ -51,6 +51,7 @@ SearchPanel {
         anchors.centerIn: parent
         visible: clipboard.results.length === 0
         text: Clipboard.loading && clipboard.entries.length === 0 ? "Loading…" : clipboard.entries.length === 0 ? "The clipboard is empty" : "No match"
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.emphasis

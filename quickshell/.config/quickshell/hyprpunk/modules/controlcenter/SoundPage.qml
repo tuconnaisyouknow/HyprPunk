@@ -402,14 +402,14 @@ ControlPage {
                                 Layout.rightMargin: Metrics.spacing.small
                                 implicitHeight: 6
                                 radius: 3
-                                color: Colors.alpha(Colors.light, 0.12)
+                                color: Colors.faint
 
                                 Rectangle {
                                     height: parent.height
                                     width: Math.max(parent.height, parent.width * level)
                                     radius: parent.radius
                                     color: page.sourceAudio !== null && page.sourceAudio.muted ? Colors.off : Colors.green
-                                    opacity: level > 0.01 ? 1 : 0.4
+                                    opacity: level > 0.01 ? 1 : Colors.offOpacity
                                     property real level: {
                                         const peak = page.sourceAudio !== null && page.sourceAudio.muted ? 0 : sourcePeak.peak;
                                         // From -60 dB (empty) to 0 dB (full).
@@ -544,8 +544,10 @@ ControlPage {
 
     }
 
+    // Bound, so their properties are known: the apps' names, and whether a device is on
+    // USB. The devices only while the page shows them.
     PwObjectTracker {
-        objects: page.source !== null ? page.streams.concat([page.source]) : page.streams
+        objects: (page.source !== null ? page.streams.concat([page.source]) : page.streams).concat(page.active ? page.outputs.concat(page.inputs) : [])
     }
 
     PwNodePeakMonitor {

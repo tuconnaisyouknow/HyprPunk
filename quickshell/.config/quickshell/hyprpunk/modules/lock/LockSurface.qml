@@ -555,7 +555,7 @@ WlSessionLockSurface {
             Connections {
                 // Neon only: the machine awake faults, the dream just shakes its head.
                 function onFailed() {
-                    if (Colors.theme === "neon")
+                    if (Colors.emits)
                         glitchAnimation.restart();
 
                 }
@@ -808,6 +808,7 @@ WlSessionLockSurface {
                         visible: text !== ""
                         opacity: timeRow.opacity
                         text: Session.meridiemText(clock.date)
+                        textFormat: Text.PlainText
                         color: Colors.secondary
                         font.family: Metrics.displayFont
                         font.pixelSize: 52

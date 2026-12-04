@@ -132,6 +132,7 @@ Row {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Osd.formatDuration(chips.bar.recordingElapsed)
+                textFormat: Text.PlainText
                 color: Colors.red
                 font.family: Metrics.font
                 font.pixelSize: Metrics.pill.chipLabel
@@ -204,6 +205,7 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.verticalCenterOffset: implicitHeight / 2 - baselineOffset - digits.top - digits.height / 2
                 text: chips.bar.notificationCount
+                textFormat: Text.PlainText
                 color: ShellState.doNotDisturb ? Colors.secondary : Colors.primary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.pill.chipLabel
@@ -264,6 +266,7 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
                 // Keeps the last count while the chip closes.
                 text: updatesCount.value
+                textFormat: Text.PlainText
                 color: Colors.primary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.pill.chipLabel

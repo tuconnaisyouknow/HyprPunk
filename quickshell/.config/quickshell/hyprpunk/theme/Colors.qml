@@ -54,6 +54,9 @@ Singleton {
     // the secondary for its words, the whole of it for a control.
     readonly property real offOpacity: 0.5
     readonly property color off: alpha(secondary, offOpacity)
+    // The faint lines and grooves: a level's empty track, what parts a menu or a row of
+    // buttons.
+    readonly property color faint: alpha(secondary, 0.2)
 
     // A color with its alpha replaced, for the see-through variants above and the like.
     function alpha(color, opacity) {

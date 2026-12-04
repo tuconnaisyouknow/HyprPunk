@@ -42,14 +42,27 @@ Scope {
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        onLoadFailed: ensure.running = true
+        // Asked of the script once: one that can't write the file would otherwise be run
+        // again and again, and the values stay empty either way.
+        onLoadFailed: {
+            if (!ensure.asked) {
+                ensure.asked = true;
+                ensure.running = true;
+            }
+        }
     }
 
     Process {
         id: ensure
 
+        property bool asked: false
+
         command: [Session.scripts + "/" + settingsFile.script, "ensure"]
-        onExited: file.reload()
+        onExited: (code) => {
+            if (code === 0)
+                file.reload();
+
+        }
     }
 
 }

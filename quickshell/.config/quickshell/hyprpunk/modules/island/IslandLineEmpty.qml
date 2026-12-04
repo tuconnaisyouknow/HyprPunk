@@ -36,6 +36,7 @@ Item {
         width: empty.width - x
         elide: Text.ElideRight
         text: empty.label
+        textFormat: Text.PlainText
         color: Colors.off
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body

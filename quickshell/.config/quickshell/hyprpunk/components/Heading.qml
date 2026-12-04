@@ -5,6 +5,7 @@ import qs.theme
 // machine naming its parts. Small by default, for what heads a block: a page or a window
 // sets its own size. It decodes as it arrives (Decode), so its color is set as its ink.
 Text {
+    textFormat: Text.PlainText
     property color ink: Colors.primary
 
     color: decode.running ? "transparent" : ink

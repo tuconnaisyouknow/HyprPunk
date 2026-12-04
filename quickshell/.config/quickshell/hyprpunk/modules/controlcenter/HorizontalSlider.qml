@@ -11,7 +11,7 @@ Item {
     required property real value
     required property string icon
     property color accent: Colors.primary
-    property color trackColor: Colors.alpha(Colors.light, 0.12)
+    property color trackColor: Colors.faint
     property color iconColor: Colors.base
     // Makes the icon a round button inside the fill (mute, on the volume slider),
     // with a glass halo on hover like the player's controls.
@@ -120,6 +120,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: control.label !== ""
             text: control.label
+            textFormat: Text.PlainText
             color: Colors.secondary
             elide: Text.ElideRight
             font.family: Metrics.font
@@ -141,6 +142,7 @@ Item {
                 width: sliderLabel.width
                 anchors.verticalCenter: parent.verticalCenter
                 text: sliderLabel.text
+                textFormat: Text.PlainText
                 color: control.iconColor
                 elide: Text.ElideRight
                 font: sliderLabel.font

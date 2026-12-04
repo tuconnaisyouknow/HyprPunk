@@ -171,6 +171,7 @@ ControlPage {
         visible: text !== ""
         wrapMode: Text.WordWrap
         text: page.error
+        textFormat: Text.PlainText
         color: Colors.red
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
@@ -184,6 +185,7 @@ ControlPage {
             Layout.fillWidth: true
             elide: Text.ElideRight
             text: WifiProfiles.busy ? "Connecting…" : page.missing
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body

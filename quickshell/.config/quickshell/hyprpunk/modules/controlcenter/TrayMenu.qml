@@ -53,7 +53,7 @@ Column {
                     x: 10
                     width: parent.width - 20
                     height: 1
-                    color: Colors.alpha(Colors.secondary, 0.2)
+                    color: Colors.faint
                 }
 
             }
@@ -123,6 +123,7 @@ Column {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         text: entry.modelData.text
+                        textFormat: Text.PlainText
                         color: entry.current ? Colors.primary : Colors.secondary
                         font.family: Metrics.font
                         font.pixelSize: Metrics.text.emphasis

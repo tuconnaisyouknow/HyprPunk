@@ -12,8 +12,9 @@ import qs.theme
 // Quickshell (shell.qml starts it with `qs -n -p …/VisualizerShell.qml`): in the shell,
 // it would share its thread with the bar and drop a frame every few dozen. It settles
 // into the floor while the lock screen is on its way or up, telling it when it lies flat
-// so its snapshot doesn't keep it (WaveRest), and rises once unlocked. It only lives while the wave is wanted (MusicSettings): turned off,
-// it quits, and the shell starts it again once turned back on.
+// so its snapshot doesn't keep it (WaveRest), and rises once unlocked. It only lives
+// while the wave is wanted (MusicSettings): turned off, it quits, and the shell starts
+// it again once turned back on.
 ShellRoot {
     function quitUnlessWanted() {
         if (!MusicSettings.wave)

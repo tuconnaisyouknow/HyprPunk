@@ -229,6 +229,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideMiddle
                 text: row.modelData.name
+                textFormat: Text.PlainText
                 color: row.lit ? Colors.primary : Colors.secondary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.emphasis
@@ -241,6 +242,7 @@ Item {
                 anchors.rightMargin: Metrics.spacing.large
                 anchors.verticalCenter: parent.verticalCenter
                 text: row.modelData.isDir ? "" : Files.size(row.modelData.size)
+                textFormat: Text.PlainText
                 color: Colors.secondary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.small
@@ -264,6 +266,7 @@ Item {
         visible: folderList.entries.length === 0 && folderList.shownFolder !== ""
         opacity: list.opacity
         text: folderList.query !== "" ? "Nothing matches" : "Empty folder"
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.emphasis

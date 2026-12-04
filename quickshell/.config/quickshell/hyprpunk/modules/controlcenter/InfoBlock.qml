@@ -36,6 +36,7 @@ ControlBlock {
 
                 Text {
                     text: modelData.label
+                    textFormat: Text.PlainText
                     color: Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis
@@ -46,6 +47,7 @@ ControlBlock {
                     horizontalAlignment: Text.AlignRight
                     elide: Text.ElideRight
                     text: modelData.value
+                    textFormat: Text.PlainText
                     color: Colors.primary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis

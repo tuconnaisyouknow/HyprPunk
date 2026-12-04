@@ -59,7 +59,7 @@ ControlPage {
             title: modelData.label
             // The chosen duration ends at: "Until 22:10".
             subtitle: chosen && ShellState.caffeineUntil > 0 ? "Until " + Session.shortTime(new Date(ShellState.caffeineUntil)) : ""
-            trailing: chosen ? "\uf00c" : ""
+            trailing: chosen ? "check" : ""
             highlighted: chosen
             onClicked: ShellState.setCaffeine(modelData.minutes)
         }

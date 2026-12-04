@@ -33,6 +33,7 @@ RowLayout {
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
         text: header.detail
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body

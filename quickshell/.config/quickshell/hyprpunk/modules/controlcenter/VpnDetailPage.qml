@@ -116,6 +116,7 @@ ControlPage {
         visible: text !== ""
         wrapMode: Text.WordWrap
         text: Vpn.errors[page.uuid] || ""
+        textFormat: Text.PlainText
         color: Colors.red
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body

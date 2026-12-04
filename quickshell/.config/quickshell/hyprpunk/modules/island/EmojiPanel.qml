@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.components
+import qs.config
 import qs.theme
 
 // The emoji picker: every emoji from data/emojis.tsv, your recent ones first, searchable
@@ -9,7 +10,7 @@ import qs.theme
 SearchPanel {
     id: picker
 
-    readonly property string historyPath: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/hyprpunk/emoji-history.json"
+    readonly property string historyPath: Session.stateDir + "/emoji-history.json"
     readonly property int cellSize: 88
     readonly property int visibleRows: 4
     readonly property int maxRecent: 30
@@ -166,6 +167,7 @@ SearchPanel {
                 Text {
                     anchors.centerIn: parent
                     text: cell.modelData.emoji
+                    textFormat: Text.PlainText
                     font.family: "Apple Color Emoji"
                     font.pixelSize: 48
                 }

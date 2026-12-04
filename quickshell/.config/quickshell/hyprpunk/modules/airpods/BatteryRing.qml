@@ -26,7 +26,7 @@ Column {
             preferredRendererType: Shape.CurveRenderer
 
             ShapePath {
-                strokeColor: Colors.alpha(Colors.surface1, 0.8)
+                strokeColor: Colors.faint
                 strokeWidth: 4
                 fillColor: "transparent"
 
@@ -80,6 +80,7 @@ Column {
             visible: !ring.charging
             anchors.centerIn: parent
             text: ring.battery !== null && ring.battery.label ? ring.battery.label : ""
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body
@@ -91,6 +92,7 @@ Column {
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         text: ring.level === null ? "--" : ring.level + "%"
+        textFormat: Text.PlainText
         color: ring.low ? Colors.red : Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.title

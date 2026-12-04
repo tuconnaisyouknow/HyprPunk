@@ -6,6 +6,7 @@ import qs.theme
 // readout: it keeps its own case. It decodes as it arrives (Decode), so its color is set
 // as its ink.
 Text {
+    textFormat: Text.PlainText
     property color ink: Colors.secondary
     property alias wait: decode.wait
     // A name in a state's place (the network you're on, the device connected): as written.

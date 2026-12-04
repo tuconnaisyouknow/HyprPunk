@@ -53,6 +53,7 @@ RowLayout {
         Layout.leftMargin: Metrics.spacing.small
         Layout.rightMargin: Metrics.spacing.small
         text: view.content.label
+        textFormat: Text.PlainText
         color: Colors.primary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.emphasis
@@ -127,6 +128,7 @@ RowLayout {
 
         Text {
             text: view.content.title
+            textFormat: Text.PlainText
             color: Colors.primary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
@@ -135,6 +137,7 @@ RowLayout {
 
         Text {
             text: view.content.label
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.small
@@ -191,6 +194,7 @@ RowLayout {
 
         Text {
             text: view.batteryDetail()
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.small

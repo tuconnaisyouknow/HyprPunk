@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.config
 
 // Keeps the notifications waiting in a file, so they come back when Quickshell is
 // killed and started again. They come back without their buttons: those only work
@@ -9,7 +10,7 @@ Scope {
     id: history
 
     required property var notificationServer
-    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/hyprpunk/notifications.json"
+    readonly property string path: Session.stateDir + "/notifications.json"
     readonly property var live: notificationServer.trackedNotifications.values
     // The ones from before the restart, as plain data with negative ids, so they never
     // meet a live notification's.

@@ -160,6 +160,7 @@ Item {
 
             anchors.centerIn: parent
             text: chip.label
+            textFormat: Text.PlainText
             color: chip.chosen ? Colors.over(Colors.primary) : Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.small
@@ -293,7 +294,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: 24
                         radius: 4
-                        color: Colors.alpha(Colors.light, 0.08)
+                        color: Colors.faint
 
                         Rectangle {
                             anchors.left: parent.left
@@ -495,6 +496,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: row.name
+                        textFormat: Text.PlainText
                         color: Colors.primary
                         elide: Text.ElideRight
                         font: rowFont.font

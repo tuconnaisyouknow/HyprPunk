@@ -7,8 +7,9 @@ import Quickshell.Networking
 import qs.config
 
 // Creates and reads Wi-Fi profiles through wifi-connection.py, for every page that sends
-// a secret or a hidden network's name, and knows what each kind of security asks for. A request goes on the script's input, so no
-// secret shows in the process list. One connection at a time: the script answers once.
+// a secret or a hidden network's name, and knows what each kind of security asks for.
+// A request goes on the script's input, so no secret shows in the process list. One
+// connection at a time: the script answers once.
 Singleton {
     id: profiles
 

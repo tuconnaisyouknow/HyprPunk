@@ -77,6 +77,7 @@ ColumnLayout {
     Text {
         visible: text !== ""
         text: select.label
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.body
@@ -106,6 +107,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
             text: select.current ? select.current.label : ""
+            textFormat: Text.PlainText
             color: Colors.primary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
@@ -217,6 +219,7 @@ ColumnLayout {
                         anchors.verticalCenter: parent.verticalCenter
                         elide: Text.ElideRight
                         text: option.modelData.option.label
+                        textFormat: Text.PlainText
                         color: option.optionIndex === select.currentIndex ? Colors.primary : Colors.secondary
                         font.family: Metrics.font
                         font.pixelSize: Metrics.text.emphasis

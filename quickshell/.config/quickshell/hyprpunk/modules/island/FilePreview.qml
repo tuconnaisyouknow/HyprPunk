@@ -62,6 +62,7 @@ Column {
         maximumLineCount: 3
         elide: Text.ElideRight
         text: preview.entry ? preview.entry.name : Files.name(preview.folder)
+        textFormat: Text.PlainText
         color: Colors.primary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.emphasis
@@ -71,6 +72,7 @@ Column {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         text: !preview.entry ? preview.count + (preview.count === 1 ? " item" : " items") : (preview.entry.isDir ? "Folder" : Files.size(preview.entry.size)) + " · " + preview.entry.modified.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+        textFormat: Text.PlainText
         color: Colors.secondary
         font.family: Metrics.font
         font.pixelSize: Metrics.text.small

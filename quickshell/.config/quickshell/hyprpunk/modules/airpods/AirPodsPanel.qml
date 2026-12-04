@@ -47,6 +47,7 @@ ControlBlock {
             Text {
                 width: parent.width
                 text: panel.device.name
+                textFormat: Text.PlainText
                 color: Colors.primary
                 elide: Text.ElideRight
                 font.family: Metrics.font
@@ -57,6 +58,7 @@ ControlBlock {
             Text {
                 width: parent.width
                 text: panel.device.connected ? panel.device.model : panel.device.model + " · Nearby"
+                textFormat: Text.PlainText
                 color: Colors.secondary
                 elide: Text.ElideRight
                 font.family: Metrics.font
