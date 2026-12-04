@@ -124,8 +124,9 @@ hl.config({
 
 hl.config({
   misc = {
-    force_default_wallpaper = -1, -- Hyprland's own wallpaper; awww draws ours on top anyway
-    disable_hyprland_logo = true, -- No logo or anime mascot behind the wallpaper
+    -- None of Hyprland's logo, mascot or wallpapers: until awww fades ours in, the
+    -- background color shows (accent.lua)
+    disable_hyprland_logo = true,
     -- If the shell crashes while locked, it can take the lock back once restarted
     allow_session_lock_restore = true,
     -- Screens turned off while you were away come back at your first key or move, from

@@ -61,8 +61,8 @@ output_path = "~/.local/state/hyprpunk/folder-colors"
 input_path = "./templates/sddm.conf.template"
 output_path = "~/.local/state/hyprpunk/login-colors.conf"
 
-# Hyprland's accent and the wallpaper's theme, which accent.lua reads to recolor the
-# borders and light the glow
+# Hyprland's accent, its background and the wallpaper's theme, which accent.lua reads to
+# recolor the borders, light the glow and fill the screen before the wallpaper
 [templates.hyprland]
 input_path = "./templates/hyprland.template"
 output_path = "~/.local/state/hyprpunk/hypr-colors"

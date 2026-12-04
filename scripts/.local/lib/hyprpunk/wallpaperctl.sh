@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Remembers the wallpaper and hands it to awww, which forgets it on every restart.
+# Remembers the wallpaper and hands it to awww, which starts without one (autostart.lua).
 # Wallpapers live in ~/Pictures/Wallpapers/<theme>/<subtheme>/, and the one you pick
 # decides the whole look: the theme, the colors, Brave's and the login screen. Each
 # theme remembers its last wallpaper, starts on the one defaults.conf names, and lists them
 # in the order its order.conf gives.
-#   wallpaperctl.sh apply          puts the saved one back, at once (login, new screen)
+#   wallpaperctl.sh apply          puts the saved one back, fading in (login, new screen)
 #   wallpaperctl.sh set <image>    saves it and shows it with a transition (the shell's selector)
 #   wallpaperctl.sh theme <theme>  switches to the theme's last wallpaper, or its default one
 #   wallpaperctl.sh themes         prints each theme, the wallpaper it would switch to and its thumbnail (the theme picker)
@@ -35,6 +35,9 @@ LOGIN_SCREEN="/usr/local/bin/hyprpunk-login-screen"
 LOGIN_COLORS="$STATE_DIR/login-colors.conf"
 # The new wallpaper grows as a circle out of the island, where the selector opens
 TRANSITION=(--transition-type grow --transition-pos top --transition-duration 1.2 --transition-fps 60)
+# The saved one comes back out of the background Hyprland shows before it, the login
+# screen's own color, rather than appearing at once
+ARRIVAL=(--transition-type fade --transition-duration 1 --transition-fps 60)
 
 usage() {
   cat <<EOF
@@ -396,9 +399,9 @@ apply:1)
   wallpaper="$(saved_wallpaper)"
   # Its look is already in place, unless the saved one is gone and the default replaces it
   if [[ "$wallpaper" == "$(read_key wallpaper)" ]]; then
-    show_wallpaper "$wallpaper" --transition-type none
+    show_wallpaper "$wallpaper" "${ARRIVAL[@]}"
   else
-    switch_to "$wallpaper" --transition-type none
+    switch_to "$wallpaper" "${ARRIVAL[@]}"
   fi
   ;;
 set:2)
