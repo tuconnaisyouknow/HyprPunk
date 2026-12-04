@@ -38,7 +38,6 @@ local dashboard = {
         -- Only when the folder Neovim started in has one
         enabled = function() return require("hyprpunk.session").file() ~= nil end,
       },
-      { icon = "󰒲 ", key = "u", desc = "Update Plugins", action = ":lua vim.pack.update()" },
       { icon = "\u{f121} ", key = "m", desc = "Mason", action = ":Mason" },
       { icon = "\u{f426} ", key = "q", desc = "Quit", action = ":qa" },
     },
