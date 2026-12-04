@@ -44,6 +44,9 @@ Card {
     property string returnedFrom: ""
     // It answers an app (a password, a file, a screen to share).
     property bool isPrompt: false
+    // A prompt's app still waits on it. One asked for before the panels were built may
+    // be over by then: it stays shut rather than open on nothing.
+    property bool pending: true
     readonly property var screenState: ShellState.forScreen(screen)
     // It holds its screen's island.
     readonly property bool owns: screenState !== null && screenState.islandOwner === panelName
@@ -68,6 +71,9 @@ Card {
             close();
             return ;
         }
+        if (!pending)
+            return ;
+
         // Coming back keeps where this one was opened from: the way back goes on.
         returnedFrom = action === "return" ? origin : "";
         if (action !== "return")

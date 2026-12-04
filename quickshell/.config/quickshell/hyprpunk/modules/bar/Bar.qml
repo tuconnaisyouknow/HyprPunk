@@ -57,9 +57,11 @@ Item {
         return claim.name === "osd";
     })
     readonly property bool islandOsdShown: osdClaimed && !lockShown && screenState.islandOwner === "osd"
-    // Nothing moving that the lock would freeze: no card folding back (but the prompts,
-    // which stay), the island not between two faces. The lock waits for it (Lock.resting).
-    readonly property bool resting: !island.swapping && !cards.some((card) => {
+    // Nothing moving that the lock would freeze: the bar not arriving, no card folding back
+    // (but the prompts, which stay), the island not between two faces. The lock waits for
+    // it (Lock.resting). Not for an arrival that hasn't started: a screen that's off draws
+    // no frame to start it.
+    readonly property bool resting: !arrival.running && !island.swapping && !cards.some((card) => {
         return card.covering && !card.keptUnderFullscreen;
     })
     // The island resizes at once while hidden under a card: animating it there made the
@@ -80,6 +82,13 @@ Item {
     // while they cover them (PillContent).
     readonly property alias islandItem: island
     readonly property alias controlItem: control
+    // The bar arrives as the shell starts: the island drops into its place, then the pills
+    // beside it, from the middle out. Until then they wait above the screen. Not under the
+    // lock, which takes the bar as it is: there it's simply in place. The screen builds
+    // the island's panels once it has arrived (ScreenShell).
+    property bool arrived: false
+    // How far above its place the island is, 0 once there.
+    property real islandLift: 0
 
     // Where each pill sits on screen, so the lock screen can start from there: the island it
     // keeps and the ones it lets go. Where they rest, like islandPill and controlPill.
@@ -143,10 +152,41 @@ Item {
         placeOsd();
     }
 
+    // The pills kept on a side, from the bar's middle out.
+    function slotsFromMiddle(group, reversed) {
+        const slots = Array.from(group.children).filter((child) => {
+            return child.arrive !== undefined && child.shown;
+        });
+        return reversed ? slots.reverse() : slots;
+    }
+
+    function arrive() {
+        const left = slotsFromMiddle(leftGroup, true);
+        const right = slotsFromMiddle(rightGroup, false);
+        const ranks = Math.max(left.length, right.length);
+        for (let rank = 0; rank < ranks; rank++) {
+            for (const slot of [left[rank], right[rank]]) {
+                if (slot !== undefined)
+                    slot.arrive((rank + 1) * Motion.drop.arrivalStep);
+
+            }
+        }
+        lastPillPause.duration = ranks * Motion.drop.arrivalStep;
+        arrival.restart();
+    }
+
     Component.onCompleted: {
         if (screenState !== null)
             screenState.bar = bar;
 
+        if (Lock.locked) {
+            arrived = true;
+            return ;
+        }
+        islandLift = Motion.drop.height;
+        for (const slot of slotsFromMiddle(leftGroup).concat(slotsFromMiddle(rightGroup)))
+            slot.awaitArrival();
+        arrivalStart.start();
     }
     Component.onDestruction: {
         if (screenState !== null && screenState.bar === bar)
@@ -257,7 +297,7 @@ Item {
             // to take an OSD.
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
-            anchors.topMargin: Metrics.barTop
+            anchors.topMargin: Metrics.barTop - bar.islandLift
             spacing: Metrics.spacing.normal
 
             IslandPill {
@@ -332,6 +372,45 @@ Item {
     IdleInhibitor {
         window: bar
         enabled: ShellState.caffeine || Power.awakeForMedia
+    }
+
+    // The first frame comes late, while the window is set up: a drop started with it
+    // would skip its start. It starts on the second, like the lock's moves.
+    FrameAnimation {
+        id: arrivalStart
+
+        onTriggered: {
+            if (currentFrame < 2)
+                return ;
+
+            stop();
+            bar.arrive();
+        }
+    }
+
+    // The island falls like the pills, and the bar has arrived once the last pill has
+    // landed after it.
+    SequentialAnimation {
+        id: arrival
+
+        NumberAnimation {
+            target: bar
+            property: "islandLift"
+            to: 0
+            duration: Motion.drop.fallDuration
+            easing.type: Motion.drop.fallEasing
+        }
+
+        PauseAnimation {
+            id: lastPillPause
+        }
+
+        PropertyAction {
+            target: bar
+            property: "arrived"
+            value: true
+        }
+
     }
 
 }

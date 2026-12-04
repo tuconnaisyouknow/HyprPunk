@@ -26,12 +26,10 @@ SearchPanel {
     readonly property string mode: trimmedQuery.startsWith(">") ? "menus" : trimmedQuery.startsWith("?") ? "web" : "apps"
     readonly property string modeArgument: mode === "apps" ? trimmedQuery : trimmedQuery.slice(1).trim()
     readonly property var calculation: mode === "apps" ? Apps.calculate(trimmedQuery) : null
-    // Built once the shell has settled after startup, then kept: built at the first
-    // opening, the list and its icons froze the card for ~300 ms. Not right away either:
-    // building the list as the shell starts held up the bar's first values.
-    property bool listWanted: false
-    // The apps or the menus: a row tells them apart by the panel a menu opens.
-    readonly property var results: !listWanted ? [] : mode === "apps" ? Apps.search(trimmedQuery) : mode === "menus" ? Menus.search(modeArgument) : []
+    // The apps or the menus: a row tells them apart by the panel a menu opens. Built with
+    // the panel, once the bar has arrived (ScreenPanels), then kept: built at the first
+    // opening, the list and its icons froze the card for ~300 ms.
+    readonly property var results: mode === "apps" ? Apps.search(trimmedQuery) : mode === "menus" ? Menus.search(modeArgument) : []
     // calc, web or "" when there is no special row.
     readonly property string special: mode === "web" ? "web" : calculation !== null ? "calc" : trimmedQuery !== "" && results.length === 0 ? "web" : ""
     readonly property int listRows: Math.min(maxRows, results.length)
@@ -153,13 +151,6 @@ SearchPanel {
         event.accepted = true;
     }
 
-    // Like the control center's pages, once the bar has its values.
-    Timer {
-        interval: 1500
-        running: true
-        onTriggered: launcher.listWanted = true
-    }
-
     // Calculation or web search.
     Rectangle {
         id: specialRow
@@ -204,6 +195,7 @@ SearchPanel {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
             text: launcher.special === "calc" ? "= " + launcher.calculation : launcher.modeArgument !== "" ? launcher.modeArgument : "Type a search"
+            textFormat: Text.PlainText
             color: launcher.modeArgument !== "" ? Colors.secondary : Colors.off
             font.family: Metrics.font
             font.pixelSize: launcher.special === "calc" ? Metrics.text.title : Metrics.text.emphasis
@@ -217,6 +209,7 @@ SearchPanel {
             anchors.rightMargin: Metrics.spacing.huge
             anchors.verticalCenter: parent.verticalCenter
             text: launcher.special === "calc" ? "Enter copies" : "Search the web"
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body
@@ -327,6 +320,7 @@ SearchPanel {
                         width: parent.width
                         elide: Text.ElideRight
                         text: row.modelData.name
+                        textFormat: Text.PlainText
                         color: row.selected ? Colors.primary : Colors.secondary
                         font.family: Metrics.font
                         font.pixelSize: Metrics.text.emphasis
@@ -471,6 +465,7 @@ SearchPanel {
                     anchors.verticalCenter: parent.verticalCenter
                     elide: Text.ElideRight
                     text: actionRow.modelData.name
+                    textFormat: Text.PlainText
                     color: actionRow.selected ? Colors.primary : Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis

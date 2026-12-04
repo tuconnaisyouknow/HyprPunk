@@ -32,6 +32,7 @@ IslandPanel {
 
     panelName: "polkit"
     isPrompt: true
+    pending: flow !== null
     cardWidth: 400
     cardHeight: content.implicitHeight + 2 * cardPadding
     onOpening: {
@@ -126,6 +127,7 @@ IslandPanel {
                 Text {
                     width: parent.width
                     text: prompt.message
+                    textFormat: Text.PlainText
                     wrapMode: Text.Wrap
                     maximumLineCount: 4
                     elide: Text.ElideRight
@@ -140,6 +142,7 @@ IslandPanel {
                     width: parent.width
                     visible: prompt.actionId !== ""
                     text: prompt.actionId
+                    textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     color: Colors.secondary
                     font.family: Metrics.font
@@ -186,6 +189,7 @@ IslandPanel {
             width: parent.width
             visible: text !== ""
             text: prompt.flow ? prompt.flow.supplementaryMessage : ""
+            textFormat: Text.PlainText
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignHCenter
             color: prompt.flow && prompt.flow.supplementaryIsError ? Colors.red : Colors.secondary

@@ -26,9 +26,6 @@ Card {
     required property Item islandFrame
     readonly property bool inIsland: bar.islandOnly
     readonly property rect frameContent: islandFrame.contentRect(controlCenter)
-    // The pages are built once the bar has its first values, or right away if you open
-    // the panel before. Kept from then on.
-    property bool pagesWanted: false
     readonly property int padding: Metrics.spacing.large
     readonly property int pageWidth: 424
     readonly property int panelWidth: pageWidth + 2 * padding
@@ -101,7 +98,6 @@ Card {
 
     onOpenedChanged: {
         if (opened) {
-            pagesWanted = true;
             keyboardFocus.forget();
             panel.forceActiveFocus();
         } else {
@@ -237,12 +233,12 @@ Card {
 
             }
 
-            // Built bit by bit soon after the shell starts and kept, so the panel opens as
-            // fast as the bar's cards, with Super+C too. Finished at once if opened before.
+            // Built bit by bit with the panel, once the bar has arrived (ScreenPanels), and
+            // kept, so the panel opens as fast as the bar's cards, with Super+C too.
+            // Finished at once if opened before.
             Loader {
                 id: pagesLoader
 
-                active: controlCenter.pagesWanted
                 // On the pill's side, or in the island still on screen around its middle
                 // while the shape grows around them, like the island's panels.
                 x: controlCenter.inIsland ? Math.round(controlCenter.width / 2 + controlCenter.bar.islandPill.centerOffset - controlCenter.panelWidth / 2) - panelSpot.x + controlCenter.padding : panel.width - controlCenter.padding - panel.startX - width
@@ -373,14 +369,6 @@ Card {
 
         }
 
-    }
-
-    // Building them takes the shell's time bit by bit, which delayed the bar's values
-    // when it began at startup.
-    Timer {
-        interval: 1500
-        running: true
-        onTriggered: controlCenter.pagesWanted = true
     }
 
     Unfold {

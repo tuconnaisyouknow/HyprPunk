@@ -84,6 +84,9 @@ Singleton {
         readonly property int fallEasing: Easing.OutBounce
         readonly property int riseDuration: 300
         readonly property int riseEasing: Easing.InBack
+        // As the shell starts, the island drops in first, then the pills beside it from
+        // the middle out, this far apart.
+        readonly property int arrivalStep: 110
     }
 
     // Going from one page of a panel into another, through the glass you opened it from:

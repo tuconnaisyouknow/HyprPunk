@@ -44,6 +44,11 @@ QtObject {
     // The surfaces you can open on this screen, by name (the IPC's panel names).
     property var surfaces: ({
     })
+    // The surfaces asked to open before they were there (the island's panels are built
+    // once the bar has arrived), by name, with who asked. Closed is how they start, so
+    // only an open waits: a toggle cancels the one waiting, a close drops it.
+    property var waitingOpens: ({
+    })
 
     // Who the island shows, the one rule for all of them: the first prompt, which can't be
     // pushed away; else the panel; else the latest thing that happened, over the ones it
@@ -110,6 +115,16 @@ QtObject {
         surfaces[name] = surface;
     }
 
+    // The island's panels are in, and part of the screen (ScreenShell): what was asked of
+    // them meanwhile opens now, so they make room like any panel you open.
+    function openWaiting() {
+        const waiting = waitingOpens;
+        waitingOpens = {
+        };
+        for (const name in waiting)
+            request(name, "open", waiting[name]);
+    }
+
     function unregister(name, surface) {
         if (surfaces[name] === surface)
             delete surfaces[name];
@@ -120,7 +135,14 @@ QtObject {
     // over a fullscreen window. The settings window isn't a screen's: ShellState has it.
     function request(name, action, origin) {
         const surface = surfaces[name] ?? ShellState.surfaces[name];
-        if (surface === undefined || (action !== "close" && fullscreen && surface.keptUnderFullscreen === false))
+        if (surface === undefined) {
+            if (action === "open" || (action === "toggle" && !(name in waitingOpens)))
+                waitingOpens[name] = origin;
+            else
+                delete waitingOpens[name];
+            return ;
+        }
+        if (action !== "close" && fullscreen && surface.keptUnderFullscreen === false)
             return ;
 
         surface.requestAction(action, origin ?? "");

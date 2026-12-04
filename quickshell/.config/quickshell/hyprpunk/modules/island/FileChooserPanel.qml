@@ -314,6 +314,7 @@ IslandPanel {
 
     panelName: "filechooser"
     isPrompt: true
+    pending: FileChooser.request !== null
     cardWidth: 860
     cardHeight: 540
     onOpening: {
@@ -380,6 +381,7 @@ IslandPanel {
             width: Math.min(implicitWidth, parent.width / 2)
             elide: Text.ElideRight
             text: picker.request && picker.request.title !== "" ? picker.request.title : picker.saving ? "Save" : "Open"
+            textFormat: Text.PlainText
             color: Colors.primary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.emphasis
@@ -395,6 +397,7 @@ IslandPanel {
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideLeft
             text: Files.collapse(picker.folder)
+            textFormat: Text.PlainText
             color: Colors.secondary
             font.family: Metrics.font
             font.pixelSize: Metrics.text.body
@@ -581,6 +584,7 @@ IslandPanel {
                     anchors.verticalCenter: parent.verticalCenter
                     elide: Text.ElideRight
                     text: place.modelData.name
+                    textFormat: Text.PlainText
                     color: place.current ? Colors.primary : Colors.secondary
                     font.family: Metrics.font
                     font.pixelSize: Metrics.text.emphasis

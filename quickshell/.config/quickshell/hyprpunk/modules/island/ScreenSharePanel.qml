@@ -83,6 +83,7 @@ IslandPanel {
 
     panelName: "screenshare"
     isPrompt: true
+    pending: ScreenShare.request !== null
     keyTargets: [keys]
     cardWidth: columns * tileWidth + 2 * cardPadding
     cardHeight: 2 * cardPadding + headerHeight + 2 * sectionSpacing + rows * tileHeight + footerHeight
@@ -307,6 +308,7 @@ IslandPanel {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: tile.isScreen ? tile.modelData.name : tile.modelData.title || tile.modelData.class
+                textFormat: Text.PlainText
                 color: grid.currentIndex === tile.index ? Colors.primary : Colors.secondary
                 font.family: Metrics.font
                 font.pixelSize: Metrics.text.body

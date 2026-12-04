@@ -9,6 +9,8 @@ import qs.theme
 // grows from there. It brings the gap that parts it from the next pill toward the bar's
 // middle, which opens and closes with its room: a gap left behind closed at once as the
 // room did, and the pills beside it jumped.
+// As the shell starts, the pill already has its room and waits above it, until the bar
+// arrives and drops it in (Bar.arrive).
 Item {
     id: slot
 
@@ -24,6 +26,7 @@ Item {
 
     function show() {
         leave.stop();
+        arrival.stop();
         // From above, unless it was still on its way out.
         if (room === 0)
             lift = Motion.drop.height;
@@ -33,14 +36,32 @@ Item {
 
     function hide() {
         enter.stop();
+        arrival.stop();
         leave.restart();
+    }
+
+    // Out of sight above its place, until the bar arrives.
+    function awaitArrival() {
+        if (shown)
+            lift = Motion.drop.height;
+
+    }
+
+    // Drops in after the pills nearer the bar's middle. One shown since the shell started
+    // is already dropping in on its own (show).
+    function arrive(delay) {
+        if (!shown || lift === 0 || enter.running)
+            return ;
+
+        arrivalPause.duration = delay;
+        arrival.restart();
     }
 
     implicitWidth: pill !== null ? (pill.implicitWidth + gap) * room : 0
     implicitHeight: pill !== null ? pill.implicitHeight : 0
     visible: room > 0
     onShownChanged: shown ? show() : hide()
-    // Already there when the shell starts: no drop.
+    // Its room is there when the shell starts: only the pill drops in.
     Component.onCompleted: {
         if (shown)
             room = 1;
@@ -67,6 +88,23 @@ Item {
             property: "room"
             to: 1
             token: Motion.resize.normal
+        }
+
+        NumberAnimation {
+            target: slot
+            property: "lift"
+            to: 0
+            duration: Motion.drop.fallDuration
+            easing.type: Motion.drop.fallEasing
+        }
+
+    }
+
+    SequentialAnimation {
+        id: arrival
+
+        PauseAnimation {
+            id: arrivalPause
         }
 
         NumberAnimation {

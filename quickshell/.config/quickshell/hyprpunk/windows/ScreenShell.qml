@@ -5,12 +5,8 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.components
 import qs.config
-import qs.modules.airpods
 import qs.modules.bar
-import qs.modules.capture
-import qs.modules.controlcenter
 import qs.modules.island
-import qs.modules.notifications
 import qs.state
 import qs.services
 import qs.theme
@@ -102,7 +98,7 @@ Scope {
     PanelWindow {
         id: window
 
-        readonly property var cards: bar.ownCards.concat([controlCenter, sessionMenu, wallpaperPicker, themePicker, appLauncher, clipboardPanel, emojiPanel, keybindingsPanel, configPanel, screenshotMenu, polkitPrompt, fileChooserPanel, screenSharePanel, notifications, airPodsCard, islandFrame])
+        readonly property var cards: bar.ownCards.concat(panels.item !== null ? panels.item.cards : [], [islandFrame])
         // The bar is cut out under the open cards only when their glass would let it
         // through: a solid card already hides it, and the cut-out redraws the bar into a
         // picture at every frame.
@@ -246,124 +242,20 @@ Scope {
                 })
             }
 
-            ControlCenter {
-                id: controlCenter
+            // The island's panels, once the bar has arrived (ScreenPanels). Its path is
+            // given now, but nothing is read before the loader is active.
+            Loader {
+                id: panels
 
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            SessionMenu {
-                id: sessionMenu
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            WallpaperPicker {
-                id: wallpaperPicker
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            ThemePicker {
-                id: themePicker
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            AppLauncher {
-                id: appLauncher
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            ClipboardPanel {
-                id: clipboardPanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            EmojiPanel {
-                id: emojiPanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            KeybindingsPanel {
-                id: keybindingsPanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            ConfigPanel {
-                id: configPanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            ScreenshotMenu {
-                id: screenshotMenu
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            PolkitPrompt {
-                id: polkitPrompt
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            FileChooserPanel {
-                id: fileChooserPanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            ScreenSharePanel {
-                id: screenSharePanel
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            IslandNotifications {
-                id: notifications
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
-            }
-
-            AirPodsPopup {
-                id: airPodsCard
-
-                screen: shell.screen
-                bar: bar
-                islandFrame: islandFrame
+                anchors.fill: parent
+                active: bar.arrived
+                asynchronous: true
+                onLoaded: shell.screenState?.openWaiting()
+                Component.onCompleted: setSource(Qt.resolvedUrl("ScreenPanels.qml"), {
+                    "screen": shell.screen,
+                    "bar": bar,
+                    "islandFrame": islandFrame
+                })
             }
 
         }
