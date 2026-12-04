@@ -170,7 +170,7 @@ signs. The selection in a list and the button that answers light up from their e
 
 The shell's glass comes in two styles: **Classic**, solid with crisp rims, and **Liquid**, see-through and blurred
 like the lock screen's minutes, with a soft rim. Switch between them live from the settings' Appearance page, or with
-`hyprpunk glass set classic|liquid|toggle`. The login screen takes the same glass.
+`hyprpunk glass set classic|liquid` (or `hyprpunk glass toggle`). The login screen takes the same glass.
 
 Windows can let the wallpaper show through, blurred: **all** of them, your **terminal** alone (the default), or
 **none**. Pick it on the same page, or with `hyprpunk transparency set all|terminal|none`. While the computer is in
@@ -335,7 +335,7 @@ you'd bind to your own shortcuts.
 | `workspaces` (preview of the others) | `Super + W` |
 | `systemmonitor` | `Ctrl + Shift + Escape` |
 | `player` (the bar's player card, while a player runs) | `Super + Shift + P` |
-| `config`, `screenshot` | From the launcher, after `>` |
+| `config`, and `screenshot` (its IPC opens it with `screenshot menu`) | From the launcher, after `>` |
 
 ### 📸 Screenshots and recordings
 
