@@ -83,6 +83,9 @@ export STARSHIP_CONFIG="${XDG_STATE_HOME:-$HOME/.local/state}/hyprpunk/starship.
 type starship_zle-keymap-select >/dev/null || \
   {
     eval "$(starship init zsh)"
+    # Its own prompts, kept for the transient prompt to bring back: they hand starship
+    # the last command's status, duration and jobs, so the arrow turns red on a failure
+    _starship_prompt=$PROMPT _starship_rprompt=$RPROMPT
   }
 
 # Transient prompt: once a command is sent, its prompt shrinks to keep the history tidy
@@ -95,15 +98,15 @@ _prompt_mark() {
 }
 
 _transient_prompt() {
-  PROMPT='$(starship prompt --profile transient --terminal-width=$COLUMNS --keymap=${KEYMAP:-})'
+  PROMPT=${_starship_prompt/ prompt / prompt --profile transient }
   RPROMPT=''
   _prompt_mark
   zle reset-prompt
 }
 
 _restore_prompt() {
-  PROMPT='$(starship prompt --terminal-width=$COLUMNS --keymap=${KEYMAP:-})'
-  RPROMPT='$(starship prompt --right --terminal-width=$COLUMNS --keymap=${KEYMAP:-})'
+  PROMPT=$_starship_prompt
+  RPROMPT=$_starship_rprompt
   _prompt_mark
   zle reset-prompt
 }
