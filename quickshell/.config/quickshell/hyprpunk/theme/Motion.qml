@@ -193,11 +193,33 @@ Singleton {
         readonly property string signs: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
     }
 
-    // Something breathing on its own while a state lasts (a recording, a wait).
+    // Something breathing on its own while a state lasts (a recording, a critical
+    // battery): down to its faintest and back (Pulse).
     readonly property QtObject pulse: QtObject {
         readonly property int duration: 700
         readonly property int easing: Easing.InOutSine
+        readonly property real low: 0.3
     }
+
+    // A text field's block cursor, blinking while you can type: out and back each half.
+    readonly property QtObject blink: QtObject {
+        readonly property int duration: 400
+        readonly property real low: 0.1
+    }
+
+    // Something waiting on the machine (the network connecting): a turning arc that
+    // stretches and shrinks as it goes.
+    readonly property QtObject spin: QtObject {
+        readonly property int turn: 900
+        readonly property var stretch: ({
+            "duration": 700,
+            "easing": Easing.InOutCubic
+        })
+    }
+
+    // A line too long for its place (MarqueeText): how long you read its start before it
+    // goes round.
+    readonly property int marqueePause: 1800
 
     // The island's cover on a track change, like a record (IslandCover): the old one rolls
     // out as the next one rolls in, and the cover pops.
@@ -251,6 +273,26 @@ Singleton {
     // How long the desktop's music wave takes to settle into the floor or rise from it,
     // around the lock screen: the lock waits for it before its snapshot.
     readonly property int waveSettle: 150
+    // The wave coming in as the music plays and going as it stops, gently both ways.
+    readonly property var waveFade: ({
+        "duration": 600,
+        "easing": Easing.InOutSine
+    })
+
+    // The lock screen coming and going (LockSurface): it's revealed slowly over the
+    // desktop, the pills move between the bar's places and the lock's, and a beat lets the
+    // time's place in the island open before the clock heads back to it.
+    readonly property QtObject lock: QtObject {
+        readonly property var reveal: ({
+            "duration": 1100,
+            "easing": Easing.OutQuad
+        })
+        readonly property var morph: ({
+            "duration": 550,
+            "easing": Easing.InOutCubic
+        })
+        readonly property int beat: 200
+    }
 
     // How far a press squeezes something that big (bounce): the same few pixels for every
     // size, at most 10% for the small ones.

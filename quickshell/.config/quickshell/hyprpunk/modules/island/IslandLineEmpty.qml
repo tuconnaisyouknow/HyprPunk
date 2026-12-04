@@ -18,7 +18,7 @@ Item {
         width: empty.slot
         height: empty.slot
         radius: Metrics.spacing.normal
-        color: Colors.alpha(Colors.secondary, 0.1)
+        color: Colors.wash(Colors.secondary, true)
 
         Icon {
             x: (parent.width - implicitWidth) / 2

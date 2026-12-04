@@ -162,11 +162,11 @@ ControlPage {
         spacing: Metrics.spacing.normal
 
         add: Transition {
-            NumberAnimation {
+            Anim {
                 property: "opacity"
                 from: 0
                 to: 1
-                duration: 220
+                token: Motion.enter.normal
             }
 
             Anim {
@@ -179,19 +179,18 @@ ControlPage {
         }
 
         remove: Transition {
-            NumberAnimation {
+            Anim {
                 property: "opacity"
                 to: 0
-                duration: 160
+                token: Motion.leave.normal
             }
 
         }
 
         displaced: Transition {
-            NumberAnimation {
+            Anim {
                 property: "y"
-                duration: 220
-                easing.type: Easing.OutCubic
+                token: Motion.move.normal
             }
 
         }

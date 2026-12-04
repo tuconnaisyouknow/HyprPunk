@@ -50,9 +50,8 @@ Item {
     }
 
     Behavior on zoom {
-        NumberAnimation {
-            duration: 160
-            easing.type: Easing.OutCubic
+        Anim {
+            token: Motion.resize.small
         }
 
     }

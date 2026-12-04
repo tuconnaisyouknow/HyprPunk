@@ -68,7 +68,7 @@ RowLayout {
 
             ShapePath {
                 fillColor: "transparent"
-                strokeColor: Colors.alpha(Colors.primary, 0.25)
+                strokeColor: Colors.faint
                 strokeWidth: 2
 
                 PathAngleArc {
@@ -105,7 +105,7 @@ RowLayout {
                 running: networkSpinner.visible
                 from: 0
                 to: 360
-                duration: 900
+                duration: Motion.spin.turn
                 loops: Animation.Infinite
             }
 
@@ -114,16 +114,14 @@ RowLayout {
                 running: networkSpinner.visible
                 loops: Animation.Infinite
 
-                NumberAnimation {
+                Anim {
                     to: 270
-                    duration: 700
-                    easing.type: Easing.InOutCubic
+                    token: Motion.spin.stretch
                 }
 
-                NumberAnimation {
+                Anim {
                     to: 40
-                    duration: 700
-                    easing.type: Easing.InOutCubic
+                    token: Motion.spin.stretch
                 }
 
             }
@@ -187,29 +185,11 @@ RowLayout {
         text: Battery.percent + "%"
         counts: true
 
-        // Pulses once it's critical, while you can see it: hidden (the island closed, the
-        // pill left out), it'd keep the window drawing every frame for nothing.
-        SequentialAnimation on opacity {
+        // Pulses once it's critical, while you can see it (the island closed or the pill
+        // left out hide it).
+        Pulse {
+            target: batteryPill
             running: Battery.critical && batteryPill.visible
-            loops: Animation.Infinite
-            onRunningChanged: {
-                if (!running)
-                    batteryPill.opacity = 1;
-
-            }
-
-            NumberAnimation {
-                to: 0.4
-                duration: 900
-                easing.type: Easing.InOutSine
-            }
-
-            NumberAnimation {
-                to: 1
-                duration: 900
-                easing.type: Easing.InOutSine
-            }
-
         }
 
     }

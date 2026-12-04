@@ -92,29 +92,10 @@ Item {
         width: button.shapeWidth
         height: button.size
 
-        // It breathes until you go and see, while you can see it: hidden, it'd keep the
-        // window drawing every frame for nothing.
-        SequentialAnimation on opacity {
+        // It breathes until you go and see, while you can see it.
+        Pulse {
+            target: shape
             running: button.urgent && button.visible
-            loops: Animation.Infinite
-            onRunningChanged: {
-                if (!running)
-                    shape.opacity = 1;
-
-            }
-
-            NumberAnimation {
-                to: 0.3
-                duration: Motion.pulse.duration
-                easing.type: Motion.pulse.easing
-            }
-
-            NumberAnimation {
-                to: 1
-                duration: Motion.pulse.duration
-                easing.type: Motion.pulse.easing
-            }
-
         }
 
         // Empty reads as off, a window asking for you as the accent.

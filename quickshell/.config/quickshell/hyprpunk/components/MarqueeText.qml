@@ -1,4 +1,5 @@
 import QtQuick
+import qs.theme
 
 // A line of text that scrolls around when it's too long, like an old MP3 player's display.
 Item {
@@ -58,7 +59,7 @@ Item {
         loops: Animation.Infinite
 
         PauseAnimation {
-            duration: 1800
+            duration: Motion.marqueePause
         }
 
         NumberAnimation {

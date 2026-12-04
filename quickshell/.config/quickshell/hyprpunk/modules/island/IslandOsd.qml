@@ -115,7 +115,7 @@ RowLayout {
             text: "play_arrow"
             color: Colors.primary
             style: Text.Outline
-            styleColor: Colors.alpha(Colors.crust, 0.6)
+            styleColor: Colors.veil(false)
             size: Metrics.text.emphasis
         }
 
@@ -155,27 +155,9 @@ RowLayout {
         color: view.batteryColor()
         size: 22
 
-        SequentialAnimation on opacity {
+        Pulse {
+            target: batteryOsdIcon
             running: Battery.critical && batteryOsdIcon.visible
-            loops: Animation.Infinite
-            onRunningChanged: {
-                if (!running)
-                    batteryOsdIcon.opacity = 1;
-
-            }
-
-            NumberAnimation {
-                to: 0.35
-                duration: Motion.pulse.duration
-                easing.type: Motion.pulse.easing
-            }
-
-            NumberAnimation {
-                to: 1
-                duration: Motion.pulse.duration
-                easing.type: Motion.pulse.easing
-            }
-
         }
 
     }

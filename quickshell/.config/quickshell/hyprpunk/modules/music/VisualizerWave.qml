@@ -23,8 +23,8 @@ ShaderEffect {
     readonly property vector4d levels3: group(3)
     readonly property vector4d levels4: group(4)
     readonly property vector4d levels5: group(5)
-    readonly property color topColor: Colors.alpha(Colors.primary, 0.85)
-    readonly property color bottomColor: Colors.alpha(Colors.secondary, 0.15)
+    readonly property color topColor: Colors.lit(Colors.primary, true)
+    readonly property color bottomColor: Colors.wash(Colors.secondary, true)
 
     // Four levels at a time, as the shader takes them: none while nothing plays.
     function group(index) {
@@ -38,9 +38,8 @@ ShaderEffect {
     opacity: music.playing ? 1 : 0
 
     Behavior on opacity {
-        NumberAnimation {
-            duration: 600
-            easing.type: Easing.InOutSine
+        Anim {
+            token: Motion.waveFade
         }
 
     }

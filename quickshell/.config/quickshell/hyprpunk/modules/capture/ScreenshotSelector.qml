@@ -74,7 +74,7 @@ PanelWindow {
     Item {
         id: dim
 
-        readonly property color shade: Colors.alpha(Colors.crust, 0.55)
+        readonly property color shade: Colors.veil(false)
         readonly property var rect: selector.focusRect !== null ? selector.focusRect : {
             "x": 0,
             "y": 0,

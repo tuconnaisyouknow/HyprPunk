@@ -264,9 +264,9 @@ IslandPanel {
                     width: capture.hasContent ? capture.implicitWidth : parent.width
                     height: capture.hasContent ? capture.implicitHeight : parent.height
                     radius: Metrics.inner(picker.highlightRadius, picker.previewInset - picker.highlightInset)
-                    color: Colors.alpha(Colors.crust, 0.6)
+                    color: Colors.veil(false)
                     border.width: Metrics.stroke
-                    border.color: grid.currentIndex === tile.index ? Colors.primary : Colors.alpha(Colors.secondary, 0.25)
+                    border.color: grid.currentIndex === tile.index ? Colors.primary : Colors.faint
 
                     // Before the first frame, or for a window that can't be captured.
                     IconImage {

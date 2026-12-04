@@ -44,7 +44,8 @@ Singleton {
     // The cards and pills: the base, solid, or at 0.9 for the see-through glass, blurred
     // behind by Hyprland where the shell asks (ScreenShell).
     readonly property color panel: alpha(base, Session.seeThrough ? 0.9 : 1)
-    // Search and password fields, a little see-through inside the card.
+    // Glass a little see-through: the search and password fields inside a card, the lock
+    // screen's player over the blurred desktop.
     readonly property color field: alpha(base, 0.6)
     // Selected text in the fields.
     readonly property color selection: alpha(primary, 0.35)
@@ -55,7 +56,7 @@ Singleton {
     readonly property real offOpacity: 0.5
     readonly property color off: alpha(secondary, offOpacity)
     // The faint lines and grooves: a level's empty track, what parts a menu or a row of
-    // buttons.
+    // buttons, the outline of a swatch or of a window not chosen.
     readonly property color faint: alpha(secondary, 0.2)
 
     // A color with its alpha replaced, for the see-through variants above and the like.
@@ -73,6 +74,12 @@ Singleton {
     // The pointer brings it in, or deepens one already there.
     function wash(color, on, hovered) {
         return alpha(color, [0, 0.16, 0.28][(on ? 1 : 0) + (hovered ? 1 : 0)]);
+    }
+
+    // Dark behind what sits on a picture (a window's capture, the dimmed screen around a
+    // region), so it reads whatever the picture, a little deeper under the pointer.
+    function veil(hovered) {
+        return alpha(crust, hovered ? 0.85 : 0.65);
     }
 
     // The forms' boxes, sunk into the glass, a little deeper under the pointer.

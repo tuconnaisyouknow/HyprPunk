@@ -19,7 +19,7 @@ IslandBlock {
         width: line.slot
         height: line.slot
         radius: line.radius
-        color: Colors.alpha(Colors.secondary, 0.1)
+        color: Colors.wash(Colors.secondary, true)
         visible: Wallpapers.current !== ""
 
         Image {
@@ -66,7 +66,7 @@ IslandBlock {
                     radius: 4
                     color: modelData
                     border.width: 1
-                    border.color: Colors.alpha(Colors.secondary, 0.3)
+                    border.color: Colors.faint
                 }
 
             }

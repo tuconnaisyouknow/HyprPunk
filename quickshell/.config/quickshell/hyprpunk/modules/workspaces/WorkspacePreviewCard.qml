@@ -120,7 +120,7 @@ ClippingRectangle {
         width: row.implicitWidth + 2 * Metrics.spacing.normal
         height: row.implicitHeight
         radius: height / 2
-        color: Colors.alpha(Colors.crust, 0.65)
+        color: Colors.veil(false)
 
         WorkspaceSwitcher {
             id: row
@@ -146,7 +146,7 @@ ClippingRectangle {
         width: 30
         height: 30
         radius: height / 2
-        color: Colors.alpha(Colors.crust, arrowMouse.containsMouse ? 0.85 : 0.65)
+        color: Colors.veil(arrowMouse.containsMouse)
         opacity: shown ? 1 : 0
         visible: opacity > 0
         scale: arrowMouse.pressed ? 0.88 : 1

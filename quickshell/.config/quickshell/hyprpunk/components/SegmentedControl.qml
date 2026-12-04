@@ -165,8 +165,8 @@ Item {
                     opacity: segmentHover.hovered && !segment.chosen ? 1 : 0
 
                     Behavior on opacity {
-                        NumberAnimation {
-                            duration: 120
+                        Anim {
+                            token: Motion.color.small
                         }
 
                     }
@@ -184,10 +184,8 @@ Item {
     Behavior on highlightIndex {
         enabled: control.highlightIndex !== -1 && targetValue !== -1
 
-        NumberAnimation {
-            duration: 320
-            easing.type: Easing.OutBack
-            easing.overshoot: 1.2
+        Anim {
+            token: Motion.place
         }
 
     }

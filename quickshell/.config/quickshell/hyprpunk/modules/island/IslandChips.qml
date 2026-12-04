@@ -97,27 +97,9 @@ Row {
                 radius: recordingHover.hovered ? 2 : 4
                 color: Colors.red
 
-                SequentialAnimation on opacity {
+                Pulse {
+                    target: recordingDot
                     running: recordingChip.shown && !recordingHover.hovered
-                    loops: Animation.Infinite
-                    onRunningChanged: {
-                        if (!running)
-                            recordingDot.opacity = 1;
-
-                    }
-
-                    NumberAnimation {
-                        to: 0.3
-                        duration: Motion.pulse.duration
-                        easing.type: Motion.pulse.easing
-                    }
-
-                    NumberAnimation {
-                        to: 1
-                        duration: Motion.pulse.duration
-                        easing.type: Motion.pulse.easing
-                    }
-
                 }
 
                 Behavior on radius {

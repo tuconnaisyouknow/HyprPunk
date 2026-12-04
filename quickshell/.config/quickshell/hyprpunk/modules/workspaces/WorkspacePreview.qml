@@ -59,7 +59,7 @@ ClippingRectangle {
             radius: 4
             color: Colors.surface0
             border.width: 1
-            border.color: modelData.activated ? Colors.primary : Colors.alpha(Colors.secondary, 0.25)
+            border.color: modelData.activated ? Colors.primary : Colors.faint
 
             // While the capture comes, or when the window cannot be captured.
             IconImage {
@@ -101,7 +101,7 @@ ClippingRectangle {
         width: emptyLabel.implicitWidth + 24
         height: emptyLabel.implicitHeight + 12
         radius: height / 2
-        color: Colors.alpha(Colors.crust, 0.7)
+        color: Colors.veil(false)
 
         Text {
             id: emptyLabel

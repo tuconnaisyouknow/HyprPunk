@@ -48,9 +48,8 @@ Rectangle {
         }
 
         Behavior on x {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutCubic
+            Anim {
+                token: Motion.move.small
             }
 
         }

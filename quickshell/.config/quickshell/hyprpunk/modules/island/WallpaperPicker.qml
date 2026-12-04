@@ -111,7 +111,7 @@ IslandPanel {
                     radius: 7
                     color: modelData
                     border.width: 1
-                    border.color: Colors.alpha(Colors.secondary, 0.3)
+                    border.color: Colors.faint
                 }
 
             }

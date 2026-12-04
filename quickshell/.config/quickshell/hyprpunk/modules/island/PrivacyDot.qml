@@ -55,27 +55,9 @@ Item {
             radius: 4
             color: Colors.red
 
-            SequentialAnimation on opacity {
+            Pulse {
+                target: recordingDot
                 running: recordingDot.visible && dot.visible
-                loops: Animation.Infinite
-                onRunningChanged: {
-                    if (!running)
-                        recordingDot.opacity = 1;
-
-                }
-
-                NumberAnimation {
-                    to: 0.3
-                    duration: Motion.pulse.duration
-                    easing.type: Motion.pulse.easing
-                }
-
-                NumberAnimation {
-                    to: 1
-                    duration: Motion.pulse.duration
-                    easing.type: Motion.pulse.easing
-                }
-
             }
 
         }

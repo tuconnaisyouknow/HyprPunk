@@ -19,7 +19,7 @@ IslandBlock {
         width: line.slot
         height: line.slot
         radius: line.radius
-        color: Colors.alpha(Colors.secondary, 0.1)
+        color: Colors.wash(Colors.secondary, true)
 
         Icon {
             x: (parent.width - implicitWidth) / 2
@@ -97,7 +97,7 @@ IslandBlock {
             width: gauge.width - x
             height: 4
             radius: height / 2
-            color: Colors.alpha(Colors.secondary, 0.2)
+            color: Colors.faint
 
             Rectangle {
                 width: Math.max(track.height, track.width * Math.max(0, Math.min(1, gauge.share)))

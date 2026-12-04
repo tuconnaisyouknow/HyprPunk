@@ -24,16 +24,16 @@ Rectangle {
             target: cursor
             property: "opacity"
             from: 1
-            to: 0.1
-            duration: 400
+            to: Motion.blink.low
+            duration: Motion.blink.duration
         }
 
         NumberAnimation {
             target: cursor
             property: "opacity"
-            from: 0.1
+            from: Motion.blink.low
             to: 1
-            duration: 400
+            duration: Motion.blink.duration
         }
 
     }

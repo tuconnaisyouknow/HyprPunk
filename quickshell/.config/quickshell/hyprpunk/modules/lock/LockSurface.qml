@@ -208,8 +208,8 @@ WlSessionLockSurface {
         target: surface
         property: "reveal"
         to: 1
-        duration: 1100
-        easing.type: Easing.OutQuad
+        duration: Motion.lock.reveal.duration
+        easing.type: Motion.lock.reveal.easing
     }
 
     NumberAnimation {
@@ -218,8 +218,8 @@ WlSessionLockSurface {
         target: surface
         property: "morph"
         to: 1
-        duration: 550
-        easing.type: Easing.InOutCubic
+        duration: Motion.lock.morph.duration
+        easing.type: Motion.lock.morph.easing
     }
 
     NumberAnimation {
@@ -247,22 +247,22 @@ WlSessionLockSurface {
                 target: surface
                 property: "reveal"
                 to: 0
-                duration: morphIn.duration
-                easing.type: revealIn.easing.type
+                duration: Motion.lock.morph.duration
+                easing.type: Motion.lock.reveal.easing
             }
 
             NumberAnimation {
                 target: surface
                 property: "morph"
                 to: 0
-                duration: morphIn.duration
-                easing.type: morphIn.easing.type
+                duration: Motion.lock.morph.duration
+                easing.type: Motion.lock.morph.easing
             }
 
             // A beat for the time's place to open before the clock heads for it.
             SequentialAnimation {
                 PauseAnimation {
-                    duration: 200
+                    duration: Motion.lock.beat
                 }
 
                 NumberAnimation {
@@ -704,9 +704,8 @@ WlSessionLockSurface {
                 Behavior on y {
                     enabled: surface.drawn
 
-                    NumberAnimation {
-                        duration: 300
-                        easing.type: Easing.OutCubic
+                    Anim {
+                        token: Motion.move.large
                     }
 
                 }
@@ -897,7 +896,7 @@ WlSessionLockSurface {
                     tooltipHost: tips
                     active: player !== null
                     player: LockSettings.player ? Music.player : null
-                    backgroundColor: Colors.alpha(Colors.base, 0.55)
+                    backgroundColor: Colors.field
                 }
 
                 LyricsView {
@@ -927,8 +926,8 @@ WlSessionLockSurface {
                     }
 
                     Behavior on opacity {
-                        NumberAnimation {
-                            duration: 220
+                        Anim {
+                            token: Motion.color.normal
                         }
 
                     }

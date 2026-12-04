@@ -28,7 +28,7 @@ IslandPart {
         y: Metrics.islandBlockHeight + (Metrics.spacing.normal - height) / 2
         width: side.openWidth - 2 * Metrics.spacing.large
         height: 1
-        color: Colors.alpha(Colors.secondary, 0.2)
+        color: Colors.faint
     }
 
     Item {

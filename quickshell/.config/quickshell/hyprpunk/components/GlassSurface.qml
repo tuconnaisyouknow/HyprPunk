@@ -67,9 +67,8 @@ Item {
     z: -1
 
     Behavior on accent {
-        NumberAnimation {
-            duration: 160
-            easing.type: Easing.OutCubic
+        Anim {
+            token: Motion.color.small
         }
 
     }
@@ -124,8 +123,8 @@ Item {
         }
 
         Behavior on opacity {
-            NumberAnimation {
-                duration: 150
+            Anim {
+                token: Motion.color.small
             }
 
         }

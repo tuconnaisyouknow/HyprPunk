@@ -235,7 +235,7 @@ Item {
             ctx.lineTo(startX, height);
             ctx.closePath();
             const fill = ctx.createLinearGradient(0, 0, 0, height);
-            fill.addColorStop(0, Colors.alpha(Colors.primary, 0.28));
+            fill.addColorStop(0, Colors.wash(Colors.primary, true, true));
             fill.addColorStop(1, Colors.alpha(Colors.primary, 0));
             ctx.fillStyle = fill;
             ctx.fill();
