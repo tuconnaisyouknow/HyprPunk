@@ -7,7 +7,7 @@ import Quickshell.Services.Pipewire
 
 // Is anything using the microphone or the camera? Feeds the privacy dot.
 // PipeWire tells us most of it; browsers open the camera themselves, out of
-// PipeWire's sight, so the camera device is checked too.
+// PipeWire's sight, so the camera's device is watched too.
 Singleton {
     id: privacy
 
@@ -39,21 +39,72 @@ Singleton {
         return names;
     }
 
-    // Who has the camera open, every few seconds. A USB camera sleeps while nothing has it
-    // open, which a cheap read of its power state tells: only an awake one is looked into,
-    // fuser going through every process. One with no such state always is.
-    Timer {
+    // The camera's device nodes (/dev/video*), read at start and again whenever one comes or
+    // goes. None, and nothing below runs.
+    property var cameraNodes: []
+
+    onCameraNodesChanged: cameraProcess.ask()
+
+    RereadProcess {
+        id: nodesRead
+
+        command: ["sh", "-c", "ls /dev/video* 2>/dev/null"]
         running: true
-        interval: 3000
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: cameraProcess.running = true
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const nodes = text.split("\n").filter((node) => {
+                    return node !== "";
+                });
+                if (JSON.stringify(nodes) !== JSON.stringify(privacy.cameraNodes))
+                    privacy.cameraNodes = nodes;
+
+            }
+        }
+
     }
 
-    Process {
+    // A camera plugged in or out, told once udev has let you read it.
+    TiedProcess {
+        program: ["udevadm", "monitor", "--udev", "--subsystem-match=video4linux"]
+        running: true
+
+        stdout: SplitParser {
+            onRead: (line) => {
+                if (line.includes("(video4linux)"))
+                    nodesRead.ask();
+
+            }
+        }
+
+    }
+
+    // The kernel tells each time a node is opened or closed (inotify), so a camera nobody
+    // uses costs nothing: who has it is only looked for then. A new set of nodes gets a
+    // new watch, the old one ending with its object.
+    Variants {
+        model: privacy.cameraNodes.length > 0 ? [privacy.cameraNodes] : []
+
+        TiedProcess {
+            required property var modelData
+
+            program: ["inotifywait", "--monitor", "--quiet", "--event", "open,close"].concat(modelData)
+            running: true
+
+            stdout: SplitParser {
+                onRead: cameraProcess.ask()
+            }
+
+        }
+
+    }
+
+    // Who has a node open, by process name. fuser goes through /proc, so it opens no camera
+    // and sets off no event of its own.
+    RereadProcess {
         id: cameraProcess
 
-        command: ["sh", "-c", 'for video in /sys/class/video4linux/video*; do [ -e "$video" ] || exit 0; state=active; read -r state 2>/dev/null <"$video/device/../power/runtime_status"; [ "$state" = suspended ] && continue; for pid in $(fuser /dev/video* 2>/dev/null); do cat "/proc/$pid/comm"; done; exit 0; done']
+        command: ["sh", "-c", 'for pid in $(fuser /dev/video* 2>/dev/null); do cat "/proc/$pid/comm"; done']
 
         stdout: StdioCollector {
             onStreamFinished: {
