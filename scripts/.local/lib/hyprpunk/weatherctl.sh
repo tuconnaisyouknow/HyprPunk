@@ -86,21 +86,22 @@ fetch() {
   # A city chosen before any was typed has nowhere to go yet: your connection meanwhile
   if [[ "${SETTINGS[mode]}" == auto || -z "$latitude" ]]; then
     local located location
-    located=$(get https://ipinfo.io/json | jq -r '[.city // "", .loc // ""] | @tsv')
+    located=$(get https://ipinfo.io/json | jq -r '[.city // "", .loc // ""] | @tsv') || return 1
     IFS=$'\t' read -r city location <<<"$located"
     latitude="${location%,*}" longitude="${location#*,}"
     [[ -n "$location" ]] || return 1
   fi
 
   # Unix times, so the shell lays the hours out in your own time zone. The days follow
-  # the place's, so today's low and high are its own.
+  # the place's, so today's low and high are its own. Offline, the last forecast stays:
+  # this runs under `|| true` from set, where a failure wouldn't stop it by itself.
   local forecast
   forecast=$(get -G https://api.open-meteo.com/v1/forecast \
     -d "latitude=$latitude" -d "longitude=$longitude" \
     -d current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m \
     -d hourly=temperature_2m,weather_code,is_day,precipitation_probability \
     -d daily=temperature_2m_min,temperature_2m_max \
-    -d forecast_days=2 -d timezone=auto -d timeformat=unixtime)
+    -d forecast_days=2 -d timezone=auto -d timeformat=unixtime) || return 1
 
   # Written whole and swapped in, so the shell never reads half a file
   local temporary
@@ -125,7 +126,10 @@ fetch() {
       day: ($h.is_day[.] == 1),
       rain: $h.precipitation_probability[.]
     }]
-  }' <<<"$forecast" >"$temporary"
+  }' <<<"$forecast" >"$temporary" || {
+    rm -f "$temporary"
+    return 1
+  }
   mv -f "$temporary" "$CACHE_FILE"
 }
 

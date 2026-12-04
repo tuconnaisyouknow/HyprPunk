@@ -180,22 +180,16 @@ list)
   mapfile -t locales < <(supported_locales)
   locale_names "${locales[@]}"
   ;;
-set)
-  [[ $# -eq 2 ]] || {
+# A choice, yours or the installer's: the login screen's clock follows too. The installer
+# told it the default formats before you answered.
+set | init)
+  if [[ "$1" == set && $# -ne 2 ]] || [[ $# -gt 2 ]]; then
     usage >&2
     exit 2
-  }
-  apply_profile "$2"
-  # The login screen's clock follows too
+  fi
+  apply_profile "${2:-$LANGUAGE_LOCALE}"
   "$HOME/.local/lib/hyprpunk/wallpaperctl.sh" login ||
     echo "Warning: the login screen keeps its old clock." >&2
-  ;;
-init)
-  [[ $# -le 2 ]] || {
-    usage >&2
-    exit 2
-  }
-  apply_profile "${2:-$LANGUAGE_LOCALE}"
   ;;
 ensure)
   apply_profile "$(read_profile)"

@@ -4,6 +4,8 @@
 # They're written rather than linked because the apps rewrite their file whenever you
 # touch a setting, which would scribble over the dotfiles, and the icon theme follows
 # the wallpaper (foldersctl.sh writes them again for each new one).
+#   qt-configctl.sh generate [qt5|qt6|kde|all]   writes the ones missing, keeps the others
+#   qt-configctl.sh restore [qt5|qt6|kde|all]    writes them again as HyprPunk ships them
 
 set -euo pipefail
 

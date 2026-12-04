@@ -113,7 +113,7 @@ readonly -a PACKAGES=(
   adw-gtk-theme matugen imagemagick
   papirus-icon-theme
   rose-pine-cursor
-  rose-pine-hyprcursor nwg-look
+  rose-pine-hyprcursor
 
   python-fonttools
   otf-font-awesome ttf-material-symbols-variable-git
@@ -822,8 +822,8 @@ install_grub_theme() {
 }
 
 # Brave's managed settings, when Brave is installed. Copied rather than linked, so only
-# root can change what applies to every account, like the rest of /etc. matugen gives
-# its theme the wallpaper's accent through the tool and its polkit rule.
+# root can change what applies to every account, like the rest of /etc. wallpaperctl.sh
+# gives its theme the wallpaper's accent through the tool and its polkit rule.
 # The policy's extension is Brave's own copy of uBlock Origin (jcokkipk…), which Brave
 # keeps running on Manifest V2 and serves through the Web Store's update URL.
 install_brave_policy() {

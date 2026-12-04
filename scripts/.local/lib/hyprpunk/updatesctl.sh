@@ -34,10 +34,11 @@ valid() {
 case "${1:-}" in
 version) exec git -C "$DOTFILES_DIR" log -1 --format='%cs %h' ;;
 # The terminal stays open at the end so you can read how it went. The installer reaches
-# the inner shell as an argument, so its path is never parsed.
+# the inner shell as an argument, so its path is never parsed. $TERMINAL is a command
+# line (a desktop entry's, arguments and all), so it's split like the shell does.
 run)
-  # shellcheck disable=SC2016
-  exec "${TERMINAL:-kitty}" -e sh -c '"$1" update; printf "\nPress Enter to close."; read -r _' \
+  # shellcheck disable=SC2016,SC2086
+  exec ${TERMINAL:-kitty} -e sh -c '"$1" update; printf "\nPress Enter to close."; read -r _' \
     sh "$DOTFILES_DIR/install.sh"
   ;;
 *) settings_main "$@" ;;

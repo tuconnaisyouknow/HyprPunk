@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Saves the apps HyprPunk opens for you: the terminal (Super+Enter, and $TERMINAL for
+# Saves the apps HyprPunk opens for you: the terminal (Super+T, and $TERMINAL for
 # every app and the shell), the browser, the file manager and the music app, each as
 # the command that starts it. Hyprland reads the file (apps_state.lua) and is reloaded
 # to follow it; your personal/keybindings.lua still wins. Given its desktop entry, the
