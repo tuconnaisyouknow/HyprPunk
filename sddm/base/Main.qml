@@ -623,9 +623,13 @@ Rectangle {
 
         }
 
-        // The pills fall into place, the island first, and the time comes.
+        // The pills fall into place, the island first, and the time comes. The video
+        // starts once they're there: its start holds the screen still a moment, which
+        // would stop them mid-fall.
         ParallelAnimation {
             id: arrival
+
+            onFinished: background.started = true
 
             NumberAnimation {
                 target: clockBlock

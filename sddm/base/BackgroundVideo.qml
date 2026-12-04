@@ -1,20 +1,19 @@
-import QtMultimedia
 import QtQuick
 
-// The theme's video, looping, cropped to fill the screen
+// The theme's video behind the login screen. Starting it takes longer than drawing the
+// whole screen: QtMultimedia loads FFmpeg and opens the file before the first frame can
+// show. So the screen comes first, on its own color, and the video once asked to start,
+// loaded by its path so that even its import waits (VideoPlayer).
 Item {
-    MediaPlayer {
-        source: "bg.mp4"
-        autoPlay: true
-        loops: MediaPlayer.Infinite
-        videoOutput: videoOutput
-    }
+    id: background
 
-    VideoOutput {
-        id: videoOutput
+    // The screen has arrived: the video may start.
+    property bool started: false
 
+    Loader {
         anchors.fill: parent
-        fillMode: VideoOutput.PreserveAspectCrop
+        active: background.started
+        source: "VideoPlayer.qml"
     }
 
 }

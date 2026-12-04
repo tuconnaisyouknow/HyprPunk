@@ -17,6 +17,11 @@ QtObject {
     })
     // A color or an opacity changing in place.
     readonly property var color: move
+    // The video coming out of the screen's color with its first frame.
+    readonly property var videoIn: ({
+        "duration": 900,
+        "easing": Easing.InOutQuad
+    })
     // The island's parts coming and going where they stand: eased in as well as out, so
     // one change flows on from another.
     readonly property var swap: ({
