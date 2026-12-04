@@ -11,8 +11,9 @@
 
 foreground           {{colors.text.default.hex}}
 background           {{colors.surface.default.hex}}
+# What you select in the accent, as in tmux and the shell
 selection_foreground {{colors.on_primary.default.hex}}
-selection_background {{colors.secondary.default.hex}}
+selection_background {{colors.primary.default.hex}}
 
 # The cursor and the links in the accent, like what you type and point at in the shell
 cursor            {{colors.primary.default.hex}}
@@ -23,7 +24,8 @@ url_color         {{colors.primary.default.hex}}
 # WINDOWS & TABS #
 ##################
 
-active_border_color   {{colors.secondary.default.hex}}
+# The window you're in in the accent, the others off, in the faintest ink a terminal has
+active_border_color   {{colors.primary.default.hex}}
 inactive_border_color {{colors.overlay0.default.hex}}
 bell_border_color     {{colors.yellow.default.hex}}
 wayland_titlebar_color system
