@@ -31,13 +31,29 @@ function binds.bind(keys, dispatcher, description, opts)
   return hl.bind(keys, dispatcher, opts)
 end
 
+-- Whether another key combination still runs this description (Super+period and
+-- Super+semicolon both open the emoji selector)
+local function stillBound(description)
+  for _, descriptions in pairs(descriptionsByKeys) do
+    for _, held in ipairs(descriptions) do
+      if held == description then
+        return true
+      end
+    end
+  end
+  return false
+end
+
 -- Frees a key combination, written the same way it was bound ("SUPER + P")
 function binds.unbind(keys)
   hl.unbind(keys)
-  for _, description in ipairs(descriptionsByKeys[keys] or {}) do
-    actions[description] = nil
-  end
+  local freed = descriptionsByKeys[keys] or {}
   descriptionsByKeys[keys] = nil
+  for _, description in ipairs(freed) do
+    if not stillBound(description) then
+      actions[description] = nil
+    end
+  end
 end
 
 -- Gives a key combination a new action, instead of stacking a second one on it
