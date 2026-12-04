@@ -263,36 +263,24 @@ Item {
             current.activate();
     }
 
+    // Worn by the control itself, so it moves with it as the page zooms, the list scrolls
+    // or it bounces, and nothing redraws while it rests. It lines the control's edge from
+    // inside: outside, a list would cut it and the next control cover it. A control whose
+    // root is a layout would lay it out like its other children: it wraps its layout.
     Rectangle {
         id: ring
 
         readonly property Item target: keyboardFocus.current !== null && keyboardFocus.current.drawsFocus !== true ? keyboardFocus.current : null
 
-        // Follows the control as the page zooms, the list scrolls or it bounces.
-        function follow() {
-            const r = target.mapToItem(keyboardFocus, 0, 0, target.width, target.height);
-            x = r.x - 3;
-            y = r.y - 3;
-            width = r.width + 6;
-            height = r.height + 6;
-        }
-
+        parent: target ?? keyboardFocus
+        anchors.fill: parent
+        // Over the control's own content.
+        z: 100
         visible: target !== null
-        radius: (target !== null && target.radius !== undefined ? target.radius : 10) + 3
+        radius: target !== null && target.radius !== undefined ? target.radius : Metrics.radius.normal
         color: "transparent"
         border.width: 1.5
         border.color: Colors.lit(Colors.primary, true)
-        onTargetChanged: {
-            if (target !== null)
-                follow();
-
-        }
-
-        FrameAnimation {
-            running: ring.visible
-            onTriggered: ring.follow()
-        }
-
     }
 
 }

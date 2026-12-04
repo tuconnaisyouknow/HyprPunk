@@ -5,8 +5,9 @@ import qs.theme
 
 // The header of a main-page block that has a page of its own: its title, a detail on the
 // right and an arrow lit while you're on the block. The keyboard's way into the page
-// (KeyboardFocus activates it), next to the block's own controls.
-RowLayout {
+// (KeyboardFocus activates it), next to the block's own controls. Its row sits inside, so
+// the keyboard's ring it wears isn't laid out with the title.
+Item {
     id: header
 
     // The block it heads, which bounces as its page opens.
@@ -22,30 +23,39 @@ RowLayout {
     }
 
     Layout.fillWidth: true
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
     activeFocusOnTab: true
 
-    Heading {
-        text: header.title
-    }
+    RowLayout {
+        id: row
 
-    Text {
-        Layout.fillWidth: true
-        horizontalAlignment: Text.AlignRight
-        elide: Text.ElideRight
-        text: header.detail
-        textFormat: Text.PlainText
-        color: Colors.secondary
-        font.family: Metrics.font
-        font.pixelSize: Metrics.text.body
-    }
+        anchors.fill: parent
 
-    Icon {
-        text: "keyboard_arrow_right"
-        color: header.block.hovered ? Colors.primary : Colors.secondary
-        size: Metrics.text.emphasis
+        Heading {
+            text: header.title
+        }
 
-        ColorFade on color {
-            token: Motion.color.small
+        Text {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignRight
+            elide: Text.ElideRight
+            text: header.detail
+            textFormat: Text.PlainText
+            color: Colors.secondary
+            font.family: Metrics.font
+            font.pixelSize: Metrics.text.body
+        }
+
+        Icon {
+            text: "keyboard_arrow_right"
+            color: header.block.hovered ? Colors.primary : Colors.secondary
+            size: Metrics.text.emphasis
+
+            ColorFade on color {
+                token: Motion.color.small
+            }
+
         }
 
     }
