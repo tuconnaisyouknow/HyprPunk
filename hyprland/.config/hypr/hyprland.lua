@@ -9,15 +9,15 @@ hyprpunk = {}
 -- HyprPunk's scripts, for the commands that run them
 hyprpunk.scripts = os.getenv("HOME") .. "/.local/lib/hyprpunk"
 
-require("monitors")    -- Screens
-require("workspaces")  -- Which workspace lives on which screen, per machine
-require("input")       -- Keyboard, mouse, touchpad and gestures
-require("looknfeel")   -- Gaps, borders, blur, animations and layout
-require("accent")      -- The wallpaper's accent on the borders, and the background before it
-require("rules")       -- Where apps open, and the shell's blurred layers
+require("monitors") -- Screens
+require("workspaces") -- Which workspace lives on which screen, per machine
+require("input") -- Keyboard, mouse, touchpad and gestures
+require("looknfeel") -- Gaps, borders, blur, animations and layout
+require("accent") -- The wallpaper's accent on the borders, and the background before it
+require("rules") -- Where apps open, and the shell's blurred layers
 require("keybindings") -- Shortcuts
-require("env")         -- Environment variables
-require("autostart")   -- What starts with the session, and screen hotplug
+require("env") -- Environment variables
+require("autostart") -- What starts with the session, and screen hotplug
 
 -- Your files come last, so whatever they set wins. Each one is skipped if it doesn't exist.
 for _, name in ipairs({ "input", "rules", "keybindings", "env", "autostart" }) do

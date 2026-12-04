@@ -118,7 +118,7 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1, spring = "glide",
 hl.config({
   dwindle = {
     preserve_split = true, -- A split keeps its direction when windows come and go
-    force_split = 2,       -- New windows always open to the right or below, wherever the mouse is
+    force_split = 2, -- New windows always open to the right or below, wherever the mouse is
   },
 })
 
