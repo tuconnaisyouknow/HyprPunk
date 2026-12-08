@@ -6,14 +6,16 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.config
 
-// The hardware the island's OSDs report on: Caps Lock and Num Lock, the screen's
-// brightness, the keyboard's backlight and the touchpad. Watched once for the whole
+// The hardware the island's OSDs report on: Caps Lock and Num Lock, the keyboard layout
+// you type in, the screen's brightness, the keyboard's backlight and the touchpad. Watched once for the whole
 // shell, and each change you make comes out as a signal for every screen's island.
 Singleton {
     id: devices
 
     property bool capsLock: false
     property bool numLock: false
+    // The layout as Hyprland names it ("Russian"), empty until known.
+    property string keyboardLayout: ""
     property bool touchpadEnabled: true
     // touchpadctl.sh found one, for the settings' touchpad part.
     property bool hasTouchpad: false
@@ -35,6 +37,7 @@ Singleton {
 
     signal capsLockToggled(bool enabled)
     signal numLockToggled(bool enabled)
+    signal keyboardLayoutSwitched(string name)
     signal touchpadToggled(bool enabled)
     signal brightnessShown(int percent)
     signal keyboardBacklightShown(int level, int max)
@@ -62,6 +65,17 @@ Singleton {
         locksKnown = true;
     }
 
+    // Every keyboard says it switched, but only the first one changes the name.
+    function updateLayout(name) {
+        if (name === "" || name === "error")
+            return ;
+
+        if (keyboardLayout !== "" && name !== keyboardLayout)
+            keyboardLayoutSwitched(name);
+
+        keyboardLayout = name;
+    }
+
     // A change Idle announced is not shown, only that one.
     function screenOsdMuted() {
         const muted = Date.now() < screenOsdMutedUntil;
@@ -80,11 +94,12 @@ Singleton {
     }
 
     // The keyboard you type on: Hyprland keeps each one's locks apart. Read at startup,
-    // then each time Hyprland says a lock key was handled (input.lua).
+    // then each time Hyprland says a lock key was handled (input.lua). Its layout too,
+    // which Hyprland then reports as it switches.
     RereadProcess {
         id: locksRead
 
-        command: ["sh", "-c", "hyprctl devices -j 2>/dev/null | jq -r '.keyboards[] | select(.main) | .capsLock, .numLock'"]
+        command: ["sh", "-c", "hyprctl devices -j 2>/dev/null | jq -r '.keyboards[] | select(.main) | .capsLock, .numLock, .active_keymap'"]
         running: true
 
         stdout: StdioCollector {
@@ -92,6 +107,9 @@ Singleton {
                 const lines = text.trim().split("\n");
                 if (lines.length >= 2)
                     devices.updateLocks(lines[0] === "true", lines[1] === "true");
+
+                if (lines.length >= 3)
+                    devices.updateLayout(lines[2]);
 
             }
         }
@@ -102,6 +120,9 @@ Singleton {
         function onRawEvent(event) {
             if (event.name === "custom" && event.data === "hyprpunk-locks")
                 locksRead.ask();
+            else if (event.name === "activelayout")
+                // "keyboard,layout", and a layout's name can hold a comma
+                devices.updateLayout(event.data.slice(event.data.indexOf(",") + 1));
 
         }
 

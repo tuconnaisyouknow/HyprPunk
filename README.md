@@ -233,8 +233,9 @@ Reboot after the installation completes.
 
 > [!NOTE]
 > HyprPunk is in **English only**, by choice: the shell is written in it, and the session sets every app to it so
-> the whole desktop speaks one language. Every Latin keyboard layout is supported, and every regional format glibc
-> has (`de_CH`, `pt_BR`, `ja_JP`…).
+> the whole desktop speaks one language. Every keyboard layout is supported, the non-Latin ones next to
+> a Latin one (see [Typing in another layout](#-typing-in-another-layout)), and every regional format glibc has
+> (`de_CH`, `pt_BR`, `ja_JP`…).
 
 ### 📦 What gets installed
 
@@ -468,9 +469,25 @@ Elsewhere, on the home row for example (`j k l m` on AZERTY), they move app by a
 `Ctrl` + a key that has no code in a terminal (`Ctrl + M` is Enter) needs Kitty to send another one in its place,
 `map ctrl+m send_key f12` in `~/.config/kitty/personal.conf`, which tmux and Neovim then take as that key.
 
-> [!NOTE]
-> Layouts that don't write Latin letters (Russian, Greek, Arabic…) aren't supported yet: they'd need a second
-> layout to switch to, for `h j k l` and the shortcuts named after a letter (`Super + T`).
+### 🔤 Typing in another layout
+
+The settings' layout is Latin: the shortcuts are named after its letters (`Super + T`, `h j k l`). To type in
+another one too, Russian, Greek, Arabic or any of XKB's, add it after it in `~/.config/hypr/personal/input.lua`,
+whose example has it commented out:
+
+```lua
+hl.config({
+  input = {
+    kb_layout = hyprpunk.keyboard.layout .. ",ru",
+    kb_variant = hyprpunk.keyboard.variant .. ",",
+    kb_options = "grp:alt_shift_toggle",
+  },
+})
+```
+
+`Alt + Shift` switches between them, and the island shows the one you're on. Hyprland reads the shortcuts on the
+first layout, the settings', so they keep their letters whichever you type in. In Neovim and the terminal, the
+commands are letters: switch back to type them.
 
 ### 🌍 Language and regional formats
 
@@ -537,8 +554,8 @@ without touching your preferences:
     Ghostty…).
   - 🪟 `rules.lua` to send your apps to a workspace with `hyprpunk.app("org.gnome.Geary", 6)`, float the dialogs of
     an app that lets them get tiled with `hyprpunk.float_dialogs(class, main window's title)`, plus any window rule.
-  - 🖱️ `input.lua` for the mouse, touchpad and gestures, over what the settings set. The keyboard layout comes
-    from the shell's settings.
+  - 🖱️ `input.lua` for the mouse, touchpad and gestures, over what the settings set, and a second keyboard
+    layout to type in (`hyprpunk.keyboard` is the settings' one).
   - 🌱 `env.lua` for environment variables, like a bigger cursor. Your own scripts go in `~/.local/bin`, already in
     your `PATH`. The interface stays in English, the formats come from the shell's settings, and the terminal and editor from `hyprpunk.programs`.
   - 🚀 `autostart.lua` to start more with the session with `hyprpunk.autostart.add`, or drop a default with

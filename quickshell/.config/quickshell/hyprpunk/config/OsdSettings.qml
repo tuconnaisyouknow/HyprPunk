@@ -14,8 +14,8 @@ Singleton {
     })[file.values.duration] || 1
     readonly property string duration: file.values.duration || "normal"
 
-    // "volume", "microphone", "brightness", "keys", "power", "airpods", "screenshots" or
-    // "workspaces".
+    // "volume", "microphone", "brightness", "keys", "layout", "power", "airpods",
+    // "screenshots" or "workspaces".
     function shows(change) {
         return file.values[change] !== "false";
     }

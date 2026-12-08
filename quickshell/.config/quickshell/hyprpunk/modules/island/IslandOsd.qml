@@ -7,9 +7,9 @@ import qs.components
 import qs.theme
 
 // Everything that takes the island over for a moment (Osd): a level (volume, brightness),
-// the screenshot you just took, battery alerts and the AirPods. A switch only opens its
-// ends (IslandView.glance). The bar's island
-// and the lock screen's both draw it.
+// a name alone (the keyboard layout), the screenshot you just took, battery alerts and
+// the AirPods. A switch only opens its ends (IslandView.glance). The bar's island and the
+// lock screen's both draw it.
 RowLayout {
     id: view
 

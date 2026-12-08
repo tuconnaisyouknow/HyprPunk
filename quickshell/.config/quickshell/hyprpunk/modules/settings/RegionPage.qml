@@ -57,7 +57,7 @@ SettingsPage {
         Layout.fillWidth: true
         icon: "keyboard"
         title: "Keyboard layout"
-        description: "Any Latin layout, found by its name or its code. The login screen and the TTYs take it too."
+        description: "Any Latin layout, found by its name or its code: the shortcuts' letters. The login screen and the TTYs take it too. Another one to type in goes in your personal/input.lua."
 
         FormSelect {
             id: layoutSelect

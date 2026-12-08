@@ -2,7 +2,10 @@
 -- before your personal/input.lua.
 
 local keyboard = __require("keyboard_state") -- Keyboard layout, reloaded when you switch it
-local mouse = __require("input_state")       -- The settings' mouse and touchpad
+local mouse = __require("input_state") -- The settings' mouse and touchpad
+
+-- The settings' layout, for a personal/input.lua that adds one to type in
+hyprpunk.keyboard = keyboard
 
 -----------
 -- INPUT --
@@ -18,7 +21,7 @@ hl.config({
 
     follow_mouse = mouse.focus and 1 or 0, -- Focus follows the mouse, or waits for a click
 
-    sensitivity = mouse.sensitivity,       -- From -1.0 to 1.0, 0 leaves the mouse as it is
+    sensitivity = mouse.sensitivity, -- From -1.0 to 1.0, 0 leaves the mouse as it is
     accel_profile = mouse.acceleration,
     natural_scroll = mouse.mouse_natural,
 

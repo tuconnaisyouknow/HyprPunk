@@ -6,11 +6,11 @@ import qs.config
 import qs.theme
 
 // What the island briefly shows as things happen: a level (volume, brightness), the
-// screenshot just taken, the battery and the AirPods take it over (OsdTimeline); a switch
-// you turn (the microphone, Caps Lock, Num Lock, the touchpad) only opens its ends, around
-// the time (IslandView.glance). Decided once for the whole shell and announced to every
-// island, which shows it for as long as it says when it's meant for every screen or for
-// its own. Always on: the changes come whether or not you look.
+// keyboard layout you switch to, the screenshot just taken, the battery and the AirPods
+// take it over (OsdTimeline); a switch you turn (the microphone, Caps Lock, Num Lock, the
+// touchpad) only opens its ends, around the time (IslandView.glance). Decided once for
+// the whole shell and announced to every island, which shows it for as long as it says
+// when it's meant for every screen or for its own. Always on: the changes come whether or not you look.
 Singleton {
     id: osd
 
@@ -176,6 +176,16 @@ Singleton {
         function onNumLockToggled(enabled) {
             if (OsdSettings.shows("keys"))
                 osd.showSwitch("looks_one", enabled);
+
+        }
+
+        // Only its name: a layout isn't on or off.
+        function onKeyboardLayoutSwitched(name) {
+            if (OsdSettings.shows("layout"))
+                osd.show({
+                "icon": "language",
+                "label": name
+            }, osd.time(1500));
 
         }
 

@@ -35,6 +35,11 @@ SettingsPage {
         "title": "Caps Lock, Num Lock and the touchpad key",
         "description": "On or off."
     }, {
+        "name": "layout",
+        "icon": "language",
+        "title": "Keyboard layout",
+        "description": "The one you switch to, when you type in more than one."
+    }, {
         "name": "power",
         "icon": "power",
         "title": "Plugged in or on battery",

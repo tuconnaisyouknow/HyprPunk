@@ -4,7 +4,8 @@
 # (OsdSettings.qml); its settings window and `hyprpunk osd` come here.
 #   osdctl.sh get                              every setting, as key=value
 #   osdctl.sh set <change> <true|false>        volume, microphone, brightness, keys,
-#                                              power, airpods, screenshots or workspaces
+#                                              layout, power, airpods, screenshots or
+#                                              workspaces
 #   osdctl.sh set duration <short|normal|long>
 #   osdctl.sh ensure                           fills in what's missing (install.sh)
 set -euo pipefail
@@ -20,13 +21,14 @@ declare -A DEFAULTS=(
   [microphone]=true
   [brightness]=true
   [keys]=true
+  [layout]=true
   [power]=true
   [airpods]=true
   [screenshots]=true
   [workspaces]=true
   [duration]=normal
 )
-KEYS=(volume microphone brightness keys power airpods screenshots workspaces duration)
+KEYS=(volume microphone brightness keys layout power airpods screenshots workspaces duration)
 
 valid() {
   case "$1" in
