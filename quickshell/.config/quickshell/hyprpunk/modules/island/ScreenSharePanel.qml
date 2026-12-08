@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Widgets
 import qs.components
+import qs.config
 import qs.theme
 import qs.services
 
@@ -134,9 +135,9 @@ IslandPanel {
                 grid.moveCurrentIndexLeft();
             else if (event.key === Qt.Key_Right || move > 0)
                 grid.moveCurrentIndexRight();
-            else if (event.key === Qt.Key_Up || event.key === picker.vimKeyCodes[3])
+            else if (event.key === Qt.Key_Up || event.key === Personal.vimKeys.up)
                 grid.moveCurrentIndexUp();
-            else if (event.key === Qt.Key_Down || event.key === picker.vimKeyCodes[2])
+            else if (event.key === Qt.Key_Down || event.key === Personal.vimKeys.down)
                 grid.moveCurrentIndexDown();
             else
                 return ;

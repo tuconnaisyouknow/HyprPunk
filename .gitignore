@@ -11,9 +11,13 @@ bat/.config/bat/config
 btop/.config/btop/themes/
 yazi/.config/yazi/theme.toml
 
-# Your own tmux and kitty settings, read by their configs
+# Your own shell, tmux, kitty and Neovim settings, read by their configs, and Yazi's
+# keys, which Yazi reads on its own
+quickshell/.config/quickshell/hyprpunk/personal.conf
 tmux/.config/tmux/personal.conf
 kitty/.config/kitty/personal.conf
+nvim/.config/nvim/lua/personal.lua
+yazi/.config/yazi/keymap.toml
 
 # Your own apps' colors, which wallpaperctl.sh renders after HyprPunk's
 matugen/.config/matugen/personal.toml

@@ -7,7 +7,7 @@
 #   hyprpunk apply         applies the repository as it is, after you edit it
 #   hyprpunk glass ...     the shell's glass (glassctl.sh)
 #   hyprpunk transparency ...  which windows are see-through (transparencyctl.sh)
-#   hyprpunk keyboard ...  the keyboard layout and its Vim keys (keyboard-layoutctl.sh)
+#   hyprpunk keyboard ...  the keyboard layout (keyboard-layoutctl.sh)
 #   hyprpunk locale ...    the regional formats (locale-profilectl.sh)
 #   hyprpunk display ...   screens, resolutions and layout (displayctl.sh)
 #   hyprpunk power ...     when the computer dims, locks and sleeps (powerctl.sh)
@@ -38,7 +38,7 @@ Usage: hyprpunk <command> [arguments]
   apply      apply the repository as it is, after you edit it
   glass      the shell's glass: get, set <classic|liquid>, toggle
   transparency  the see-through windows: get, set <all|terminal|none>, saver get|set <on|off>, saving <on|off>
-  keyboard   the keyboard layout and the Vim keys: get, list, set <layout> [variant], keys <vim|home>
+  keyboard   the keyboard layout: get, list, set <layout> [variant]
   locale     the regional formats: get, list, set <locale>
   display    screens, resolutions and layout (run it alone to list its commands)
   power      idle and sleep: get, set <key> <seconds|true|false>

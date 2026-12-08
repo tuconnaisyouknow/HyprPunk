@@ -1,6 +1,7 @@
 -- HyprPunk's Neovim, with no distribution: Neovim's own settings (lua/config), then
 -- every plugin it uses, installed by vim.pack (Neovim's built-in manager) and set up in
--- lua/plugins. HyprPunk's own pieces, which both use, live in lua/hyprpunk.
+-- lua/plugins. HyprPunk's own pieces, which both use, live in lua/hyprpunk, and yours in
+-- lua/personal.lua.
 -- nvim-pack-lock.json pins the plugins' versions, which move with HyprPunk's updates:
 -- updating them yourself (:lua vim.pack.update()) changes the repository, and git then
 -- refuses `hyprpunk update`.
@@ -78,3 +79,8 @@ require("plugins.ui")
 require("plugins.lsp")
 require("plugins.code")
 require("plugins.editor")
+
+-- Your own settings, kept out of git and skipped if missing. Read last, so they win.
+if #vim.api.nvim_get_runtime_file("lua/personal.lua", false) > 0 then
+  require("personal")
+end

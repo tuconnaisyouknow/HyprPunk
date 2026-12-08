@@ -54,6 +54,22 @@ SearchPanel {
         "icon": "terminal",
         "name": "Kitty",
         "path": "~/.config/kitty/personal.conf"
+    }, {
+        "icon": "edit_note",
+        "name": "Neovim",
+        "path": "~/.config/nvim/lua/personal.lua"
+    }, {
+        "icon": "folder_open",
+        "name": "Yazi keys",
+        "path": "~/.config/yazi/keymap.toml"
+    }, {
+        "icon": "space_dashboard",
+        "name": "Shell",
+        "path": "~/.config/quickshell/hyprpunk/personal.conf"
+    }, {
+        "icon": "palette",
+        "name": "Your apps' colors",
+        "path": "~/.config/matugen/personal.toml"
     }]
     readonly property var results: {
         const words = query.toLowerCase().split(/\s+/).filter((word) => {

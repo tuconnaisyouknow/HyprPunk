@@ -84,14 +84,14 @@ PillPopup {
     // Opened with its shortcut: left and right (Vim's too) turn the players' pages, up and
     // down scroll the lyrics.
     onKeyPressed: (key) => {
-        const keys = Session.vimKeyCodes;
-        if (key === Qt.Key_Left || key === keys[0])
+        const vim = Personal.vimKeys;
+        if (key === Qt.Key_Left || key === vim.left)
             musicPlayerCard.turnTo(musicPlayerCard.page - 1);
-        else if (key === Qt.Key_Right || key === keys[1])
+        else if (key === Qt.Key_Right || key === vim.right)
             musicPlayerCard.turnTo(musicPlayerCard.page + 1);
-        else if (key === Qt.Key_Down || key === keys[2])
+        else if (key === Qt.Key_Down || key === vim.down)
             musicPlayerCard.scrollLyrics(1);
-        else if (key === Qt.Key_Up || key === keys[3])
+        else if (key === Qt.Key_Up || key === vim.up)
             musicPlayerCard.scrollLyrics(-1);
     }
 

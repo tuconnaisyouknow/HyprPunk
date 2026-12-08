@@ -4,39 +4,19 @@
 -- What acts on a selection is for visual mode (x), never v: v takes select mode along,
 -- where a snippet's field waits for you to type, and a letter would act instead.
 
-local keyboard = require("hyprpunk.keyboard")
 local map = require("hyprpunk.map")
 
 -----------
 -- MOVES --
 -----------
 
--- Each key does what the letter of Vim's it replaces did, and nothing when it's the same.
--- Alt + down and up carry the line or the selection along.
-keyboard.follow(function(follow_map)
-  local moves = {
-    { keyboard.left, "h", "Left" },
-    { keyboard.down, "j", "Down" },
-    { keyboard.up, "k", "Up" },
-    { keyboard.right, "l", "Right" },
-  }
-  for _, spare in ipairs(keyboard.spare) do
-    table.insert(moves, { spare[1], spare[2], "What " .. spare[2] .. " did" })
-  end
-  for _, move in ipairs(moves) do
-    if move[1] ~= move[2] then
-      follow_map({ "n", "x" }, keyboard.lhs(move[1]), keyboard.lhs(move[2]), move[3])
-    end
-  end
-
-  local down, up = "<A-" .. keyboard.lhs(keyboard.down) .. ">", "<A-" .. keyboard.lhs(keyboard.up) .. ">"
-  follow_map("n", down, "<cmd>execute 'move .+' . v:count1<cr>==", "Move the line down")
-  follow_map("n", up, "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", "Move the line up")
-  follow_map("i", down, "<esc><cmd>m .+1<cr>==gi", "Move the line down")
-  follow_map("i", up, "<esc><cmd>m .-2<cr>==gi", "Move the line up")
-  follow_map("x", down, ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", "Move the selection down")
-  follow_map("x", up, ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", "Move the selection up")
-end)
+-- Alt + j and k carry the line or the selection along
+map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", "Move the line down")
+map("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", "Move the line up")
+map("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", "Move the line down")
+map("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", "Move the line up")
+map("x", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", "Move the selection down")
+map("x", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", "Move the selection up")
 
 ---------------
 -- CLIPBOARD --

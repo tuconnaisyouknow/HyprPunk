@@ -23,7 +23,6 @@ PACKAGES_FILE="$LOG_DIR/packages"
 current_step="Initialisation"
 sudo_keepalive_pid=""
 keyboard_layout=""
-vim_keys=""
 locale_regional=""
 # A layout as it's typed and saved: XKB's code, then its variant if any ("fr bepo")
 readonly KEYBOARD_LAYOUT_FORMAT='^[A-Za-z0-9_/-]+( [A-Za-z0-9_.-]+)?$'
@@ -151,7 +150,6 @@ save_state() {
   {
     printf 'version=1\n'
     printf 'keyboard_layout=%s\n' "$keyboard_layout"
-    printf 'vim_keys=%s\n' "$vim_keys"
     printf 'locale_regional=%s\n' "$locale_regional"
   } >"$state_tmp"
   mv -f "$state_tmp" "$STATE_FILE"
@@ -164,7 +162,6 @@ load_state() {
     case "$key" in
     version) version="$value" ;;
     keyboard_layout) keyboard_layout="$value" ;;
-    vim_keys) vim_keys="$value" ;;
     locale_regional) locale_regional="$value" ;;
     esac
   done <"$STATE_FILE"
@@ -175,10 +172,6 @@ load_state() {
   }
   [[ -z "$keyboard_layout" || "$keyboard_layout" =~ $KEYBOARD_LAYOUT_FORMAT ]] || {
     echo "Invalid keyboard layout in installation state: $keyboard_layout" >&2
-    return 1
-  }
-  [[ -z "$vim_keys" || "$vim_keys" == "vim" || "$vim_keys" == "home" ]] || {
-    echo "Invalid Vim keys in installation state: $vim_keys" >&2
     return 1
   }
   [[ -z "$locale_regional" || "$locale_regional" =~ $LOCALE_FORMAT ]] || {
@@ -323,7 +316,7 @@ require_installed() {
   fi
 }
 
-# The three questions, asked once at the start. The layout is any of XKB's that writes
+# The two questions, asked once at the start. The layout is any of XKB's that writes
 # the Latin alphabet, by its code and its variant if it has one ("us", "de", "fr bepo"),
 # and the one the system already has when you just press Enter. On a system too bare to list them yet, it's only
 # checked once the packages are in (see seed_answers).
@@ -352,25 +345,6 @@ known_keyboard_layout() {
   layouts="$("$DOTFILES_DIR/scripts/.local/lib/hyprpunk/keyboard-layoutctl.sh" list 2>/dev/null)" || return 0
   [[ -n "$layouts" ]] || return 0
   grep -qxF -- "$1"$'\t'"$2" <(cut -f 1,2 <<<"$layouts")
-}
-
-ask_vim_keys() {
-  while true; do
-    read -rp "Vim keys, on Vim's letters (h j k l) or on the home row, from your right index [vim/home] (default: vim): " vim_keys
-    vim_keys="${vim_keys,,}"
-    case "$vim_keys" in
-    "" | vim)
-      vim_keys="vim"
-      break
-      ;;
-    home)
-      break
-      ;;
-    *)
-      echo "Invalid answer. Please enter 'vim' or 'home'."
-      ;;
-    esac
-  done
 }
 
 # Any UTF-8 locale glibc supports, checked against its list, in any case: glibc-locales
@@ -581,7 +555,7 @@ generate_qt_configs() {
 }
 
 # The polkit rule lets the shell send a new layout to the login screen and the TTYs
-# without a password. The files generated from your layout and Vim keys are written again.
+# without a password. Your layout is written again, in case an update changed its file.
 configure_keyboard() {
   sudo install -Dm644 "$DOTFILES_DIR/keyboard/polkit/50-hyprpunk-keymap.rules" \
     /etc/polkit-1/rules.d/50-hyprpunk-keymap.rules
@@ -669,9 +643,9 @@ seed_answers() {
   local layout variant
 
   read -r layout variant <<<"$keyboard_layout"
-  "$LIB_DIR/keyboard-layoutctl.sh" init "$layout" "$variant" "$vim_keys" || {
+  "$LIB_DIR/keyboard-layoutctl.sh" init "$layout" "$variant" || {
     echo "Warning: the keyboard layout '$keyboard_layout' couldn't be set, US kept. Pick yours in the settings."
-    "$LIB_DIR/keyboard-layoutctl.sh" init us "" "$vim_keys"
+    "$LIB_DIR/keyboard-layoutctl.sh" init us ""
   }
   "$LIB_DIR/locale-profilectl.sh" init "$locale_regional"
 }
@@ -956,8 +930,6 @@ install_hyprpunk() {
   initialize_state
 
   [[ -n "$keyboard_layout" ]] || run_step "Selecting the keyboard layout" ask_keyboard_layout
-  save_state
-  [[ -n "$vim_keys" ]] || run_step "Placing the Vim keys" ask_vim_keys
   save_state
   [[ -n "$locale_regional" ]] || run_step "Selecting regional formats" ask_locale_regional
   save_state

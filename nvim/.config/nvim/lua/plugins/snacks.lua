@@ -2,7 +2,6 @@
 -- and the explorer, notifications, closing buffers, and the small helpers around the
 -- code (indent guides, the other uses of a word, the sign column)
 
-local keyboard = require("hyprpunk.keyboard")
 local map = require("hyprpunk.map")
 
 ---------------
@@ -75,52 +74,39 @@ local function typing(keys)
   return typed
 end
 
--- Built from the keyboard layout. Snacks reads these options each time a picker opens,
--- so a layout switch only has to build them again.
-local function picker()
-  -- The pane keys keep moving between windows (panes.lua), so the lists move with Alt +
-  -- the Vim keys, and the explorer with the keys themselves
-  local pane_keys = {
-    [keyboard.pane_left] = false,
-    [keyboard.pane_down] = false,
-    [keyboard.pane_up] = false,
-    [keyboard.pane_right] = false,
-  }
-  return {
-    enabled = true,
-    win = {
-      input = {
-        keys = vim.tbl_extend("force", pane_keys, typing(open_keys), {
-          ["<m-" .. keyboard.down .. ">"] = { "list_down", mode = { "i", "n" } },
-          ["<m-" .. keyboard.up .. ">"] = { "list_up", mode = { "i", "n" } },
-        }),
-      },
-      list = { keys = vim.tbl_extend("force", pane_keys, open_keys) },
+-- Ctrl + h j k l keep moving between windows (panes.lua), so the lists move with Alt + j
+-- and k, and the explorer with the letters themselves
+local pane_keys = {
+  ["<c-h>"] = false,
+  ["<c-j>"] = false,
+  ["<c-k>"] = false,
+  ["<c-l>"] = false,
+}
+
+local picker = {
+  enabled = true,
+  win = {
+    input = {
+      keys = vim.tbl_extend("force", pane_keys, typing(open_keys), {
+        ["<m-j>"] = { "list_down", mode = { "i", "n" } },
+        ["<m-k>"] = { "list_up", mode = { "i", "n" } },
+      }),
     },
-    actions = {
-      trouble_open = function(...) return require("trouble.sources.snacks").actions.trouble_open.action(...) end,
+    list = { keys = vim.tbl_extend("force", pane_keys, open_keys) },
+  },
+  actions = {
+    trouble_open = function(...) return require("trouble.sources.snacks").actions.trouble_open.action(...) end,
+  },
+  -- Hidden files are always shown
+  sources = {
+    explorer = {
+      hidden = true,
+      win = { list = { keys = pane_keys } },
     },
-    -- Hidden files are always shown
-    sources = {
-      explorer = {
-        hidden = true,
-        win = {
-          list = {
-            keys = vim.tbl_extend("force", pane_keys, {
-              [keyboard.left] = "explorer_close",
-              [keyboard.down] = "list_down",
-              [keyboard.up] = "list_up",
-              [keyboard.right] = "confirm",
-              [keyboard.key("m")] = "explorer_move",
-            }),
-          },
-        },
-      },
-      files = { hidden = true },
-      grep = { hidden = true },
-    },
-  }
-end
+    files = { hidden = true },
+    grep = { hidden = true },
+  },
+}
 
 -----------
 -- SETUP --
@@ -138,9 +124,8 @@ require("snacks").setup({
   scope = { enabled = true },
   words = { enabled = true },
   dashboard = dashboard,
+  picker = picker,
 })
-
-keyboard.follow(function() Snacks.config.picker = picker() end)
 
 ----------
 -- KEYS --

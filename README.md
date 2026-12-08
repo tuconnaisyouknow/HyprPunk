@@ -223,9 +223,9 @@ blur everything behind it (switch to **Classic**, solid, in the settings' Appear
 bash <(curl -fsSL https://raw.githubusercontent.com/tuconnaisyouknow/HyprPunk/refs/heads/master/install.sh)
 ```
 
-The script asks for the keyboard layout, where the Vim keys sit and the regional formats first, then your password once.
+The script asks for the keyboard layout and the regional formats first, then your password once.
 After that it runs on its own until it offers to reboot, so you can leave it during the long package builds. Left empty, the
-answers give the layout your system already has (US when it has none), the Vim keys on `h j k l` and US formats (`en_US.UTF-8`). Every
+answers give the layout your system already has (US when it has none) and US formats (`en_US.UTF-8`). Every
 locale comes installed (`glibc-locales`), so you can switch later in the settings (`Super + I`). If the installation stops, run the
 same command again and it picks up where it left off.
 
@@ -278,7 +278,7 @@ ago catches up on everything at once.
   GRUB theme, Brave's policy, the services and system files, btop's theme, and the links into your home, a new module
   included. Links left broken by a file HyprPunk removed go away, and what apps wrote into the repository through a
   folder an older version linked whole (`~/.local/share`, `~/Pictures`) comes back to your home.
-- 🎛️ **Kept as you set it:** what you picked in the shell (layout, Vim keys, regional formats, displays, touchpad, wallpaper), the
+- 🎛️ **Kept as you set it:** what you picked in the shell (layout, regional formats, displays, touchpad, wallpaper), the
   default apps, and your personal files (see [Customization](#-customization)). An example HyprPunk adds to
   `~/.config/hypr/personal/` is copied in, the files you have stay.
 - 📦 **Packages:** the system and the AUR are upgraded, and only the packages new to HyprPunk's list since your last
@@ -311,9 +311,8 @@ repository that the update changes, git refuses the pull and nothing changes.
 | `Super + Escape` | Open the session menu (lock, log out, reboot, shut down) |
 | `Super + Ctrl + K` | Show all the keybindings |
 
-`Super` is the Windows key. The arrows follow Vim, on `h j k l` or on the home row (`j k l m` on AZERTY, see
-[Keyboard Layout](#️-keyboard-layout)): `Super` with one of them, or with a real arrow, moves the focus, and adding
-`Shift` moves the window.
+`Super` is the Windows key. The arrows follow Vim, `h j k l`: `Super` with one of them, or with a real arrow, moves
+the focus, and adding `Shift` moves the window.
 
 ### 🏝️ Shell panels
 
@@ -409,7 +408,7 @@ from other people's nearby.
 ├── hypridle/            # Locking for logind, and before sleep
 ├── hyprland/            # Hyprland Lua config, keybindings, and monitors
 ├── icons/               # Papirus's Nextcloud sync emblems, centered at full size for Nautilus
-├── keyboard/            # Yazi's keymap, rewritten when the Vim keys move, and the keymap polkit rule
+├── keyboard/            # The polkit rule that lets the session change the system keymap
 ├── kitty/               # Kitty terminal configuration
 ├── kvantum/             # Kvantum's theme choice
 ├── matugen/             # Each wallpaper's palette, and the templates matugen fills for the apps, the shell and the terminal tools
@@ -435,46 +434,39 @@ Every top-level directory is a GNU Stow module that symlinks into `$HOME`, excep
 ## ⌨️ Keyboard Layout
 
 Every layout XKB knows that writes the Latin alphabet is supported, with its variants: QWERTY, AZERTY, QWERTZ,
-Dvorak, Colemak, BÉPO and the rest. Two settings, independent of each other:
-
-- **The layout**, what the keys write. The installer proposes the one your system already has.
-- **The Vim keys**, the arrows of every window, panel and terminal app:
-  - `vim` (the default): Vim's own letters, `h j k l`, wherever the layout puts them.
-  - `home`: the home row, by position. The key your right index rests on, then the three to its right, whatever
-    the layout writes there: `j k l m` on AZERTY, `j k l ö` on QWERTZ, `j k l ;` on QWERTY, `h t n s` on Dvorak.
-
-On the home row the arrows take keys that did something else. Each of those jobs moves to a letter of `h j k l`
-the arrows left free: on AZERTY, `m` moves right, so `h` sets Vim's marks. The same goes for a `Super` shortcut
-the arrows land on (`Super + T` on Dvorak opens the terminal with `Super + J` instead). `Ctrl` + a key the terminal
-has no code for (`Ctrl + M` is Enter, `Ctrl + ö` doesn't exist) is sent by Kitty as `F9` to `F12`, left to right.
-
-Both are changed in the settings (`Super + I`, Keyboard and region), or from the command line:
+Dvorak, Colemak, BÉPO and the rest. The installer proposes the one your system already has, and you change it in the
+settings (`Super + I`, Keyboard and region) or from the command line:
 
 ```bash
 hyprpunk keyboard list            # the layouts: code, variant, name
 hyprpunk keyboard set de
 hyprpunk keyboard set fr bepo
-hyprpunk keyboard keys home
 ```
 
-The choice is stored in `$XDG_STATE_HOME/hyprpunk/keyboard-layout` (or `~/.local/state/hyprpunk/keyboard-layout`),
-and what's worked out from it (the four keys, read from the layout with `xkbcli`) in `keyboard/keys` beside it.
-The layout also becomes the system keymap through `localectl`, for the SDDM login screen and the TTYs, without asking
-for a password: the installer adds a polkit rule (`keyboard/polkit/`) that lets the session change the keymap, and only that.
-Hyprland, the shell, Kitty, and tmux pick up the change immediately. New Zsh and Yazi processes use it on startup;
-an open Neovim takes it with `:KeyboardLayoutReload`, which makes every key built from the layout again, the
-explorer's and the pickers' included.
+The choice is stored in `$XDG_STATE_HOME/hyprpunk/keyboard-layout` (or `~/.local/state/hyprpunk/keyboard-layout`).
+It also becomes the system keymap through `localectl`, for the SDDM login screen and the TTYs, without asking for a
+password: the installer adds a polkit rule (`keyboard/polkit/`) that lets the session change the keymap, and only that.
+Hyprland (`hyprland/.config/hypr/keyboard_state.lua`) and the shell pick up the change immediately.
 
-What follows the Vim keys:
+The arrows of every window, panel and terminal app are Vim's own letters, `h j k l`, wherever the layout puts them.
 
-- 🪟 `hyprland/.config/hypr/keyboard_state.lua`, read by `input.lua` and `keybindings.lua`
-- 🏝️ The shell's panels and settings (`quickshell/.config/quickshell/hyprpunk/config/Session.qml`)
-- 📝 Neovim, from `nvim/.config/nvim/lua/hyprpunk/keyboard.lua`
-- 🐚 `zsh/.bindingrc` and `zsh/.zshrc` (fzf)
-- 💻 tmux's copy mode, its session picker and the panes plugin's keys (`tmux/.config/tmux/panes/`), generated
-- ⌨️ `kitty/.config/kitty/kitty.conf` (the `Ctrl` stand-ins), generated
-- 📁 Yazi, from `keyboard/yazi/keymap.toml`, generated
-- 📖 less, generated
+### 🧭 Moving the Vim keys
+
+Elsewhere, on the home row for example (`j k l m` on AZERTY), they move app by app, each in its
+[personal file](#-customization):
+
+| Where | File | What moves them |
+|:--|:--|:--|
+| Windows | `~/.config/hypr/personal/keybindings.lua` | `hyprpunk.unbind` then `hyprpunk.bind` the focus, move and music shortcuts |
+| The shell's panels | `~/.config/quickshell/hyprpunk/personal.conf` | `vim_keys = j k l m`, left, down, up, right |
+| Neovim | `~/.config/nvim/lua/personal.lua` | your mappings; the moves between windows and tmux's panes are kept by `vim.fn.maparg("<C-h>", "n", false, true).callback` and its three others |
+| tmux | `~/.config/tmux/personal.conf` | copy mode's keys, and `@hyprpunk-pane-left`, `-down`, `-up`, `-right` followed by `run-shell ~/.config/tmux/panes/panes.tmux` |
+| Zsh | `~/.personalrc` | `bindkey -M vicmd`, and `FZF_DEFAULT_OPTS` for fzf's lists |
+| Yazi | `~/.config/yazi/keymap.toml` | `prepend_keymap` in each section |
+| less | `~/.config/lesskey` | less's own file: `k forw-line` |
+
+`Ctrl` + a key that has no code in a terminal (`Ctrl + M` is Enter) needs Kitty to send another one in its place,
+`map ctrl+m send_key f12` in `~/.config/kitty/personal.conf`, which tmux and Neovim then take as that key.
 
 > [!NOTE]
 > Layouts that don't write Latin letters (Russian, Greek, Arabic…) aren't supported yet: they'd need a second
@@ -529,7 +521,7 @@ The installer enables or configures:
 Everything you're meant to change lives outside the dotfiles, so an [update](#-updating) brings you every change
 without touching your preferences:
 
-- 🎛️ **The shell's settings** (keyboard layout, Vim keys, displays, the mouse and touchpad, glass style, see-through windows, regional formats, when the
+- 🎛️ **The shell's settings** (keyboard layout, displays, the mouse and touchpad, glass style, see-through windows, regional formats, when the
   computer dims, locks and sleeps, which apps' notifications pop up, the bar's layout and pills, what the island shows, the default apps, the
   launcher's pinned and hidden apps, how screenshots and recordings are kept, the clipboard history, the night light,
   the volume limit…) are saved in `~/.local/state/hyprpunk/` as you pick them, in the control center or the settings
@@ -551,9 +543,17 @@ without touching your preferences:
     your `PATH`. The interface stays in English, the formats come from the shell's settings, and the terminal and editor from `hyprpunk.programs`.
   - 🚀 `autostart.lua` to start more with the session with `hyprpunk.autostart.add`, or drop a default with
     `hyprpunk.autostart.remove`.
-- 🖥️ **Your tmux and Kitty settings** go in `~/.config/tmux/personal.conf` and `~/.config/kitty/personal.conf`,
-  read last so they win, kept out of git and skipped when they don't exist. Plugins you add to tmux's get installed
-  by tpm too.
+- 🏝️ **The shell's own** go in `~/.config/quickshell/hyprpunk/personal.conf`, for what the settings window doesn't
+  have: `key = value` lines, `#` for a comment, read again as you save. For now there's one, `vim_keys`, the panels'
+  arrows (see [Moving the Vim keys](#-moving-the-vim-keys)).
+- 🖥️ **Your terminal apps' settings** go in files of their own, read last so they win, kept out of git and skipped
+  when they don't exist:
+  - `~/.config/tmux/personal.conf` for tmux's options, keys and plugins, which tpm installs too.
+  - `~/.config/kitty/personal.conf` for Kitty's keys and behaviour.
+  - `~/.config/nvim/lua/personal.lua` for Neovim's options and keys, run once every plugin is set up, so you can
+    change theirs too (`Snacks.config.picker`).
+  - `~/.config/yazi/keymap.toml` for Yazi's keys: a `prepend_keymap` list in a section (`[mgr]`, `[input]`…) wins
+    over Yazi's own.
 - 🎨 **Your own apps can follow the wallpaper's colors** too: add their templates to `~/.config/matugen/personal.toml`,
   which the installer copies from a commented example listing every color and what it's for. Each new palette fills
   them after HyprPunk's apps, and a `post_hook` tells the open app. Your templates go in `~/.config/matugen/personal/`,
@@ -563,6 +563,8 @@ without touching your preferences:
   - `~/.personalrc`, read at the very end of `.zshrc`, so your aliases, functions, options and variables win over
     HyprPunk's, fzf's and the prompt's.
   - `~/.completionrc`, read before Oh My Zsh sets up completion, the place to add your own completions to `fpath`.
+
+Every one of these files opens in your editor from the launcher: type `>config`, then its name.
 
 We advise you to leave the rest of the dotfiles as they are. They're linked straight from the repository, so any
 edit there stops the next update, and the modules expect each other as they ship. If something you need

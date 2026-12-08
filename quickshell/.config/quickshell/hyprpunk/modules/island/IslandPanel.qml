@@ -35,8 +35,6 @@ Card {
     readonly property var island: bar.islandPill
     readonly property Item shape: islandFrame.shape
     readonly property rect contentRect: islandFrame.contentRect(panel)
-    // The Vim keys as Qt names them, left, right, down, up: h/l/j/k, or the home row's.
-    readonly property var vimKeyCodes: Session.vimKeyCodes
     // Panel whose request opened this one (the launcher, for the menus it lists),
     // where Escape goes back to.
     property string openedFrom: ""
@@ -99,16 +97,18 @@ Card {
         if (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
             return 0;
 
-        return event.key === vimKeyCodes[0] ? -1 : event.key === vimKeyCodes[1] ? 1 : 0;
+        const vim = Personal.vimKeys;
+        return event.key === vim.left ? -1 : event.key === vim.right ? 1 : 0;
     }
 
-    // [dx, dy] for Ctrl + the Vim keys (Ctrl+h/j/k/l, or the home row's), null
-    // otherwise. For the panels with a search field, where the letters alone are typed.
+    // [dx, dy] for Ctrl + the Vim keys, null otherwise. For the panels with a search
+    // field, where the letters alone are typed.
     function controlMove(event) {
         if (!(event.modifiers & Qt.ControlModifier))
             return null;
 
-        const keys = vimKeyCodes;
+        const vim = Personal.vimKeys;
+        const keys = [vim.left, vim.right, vim.down, vim.up];
         const moves = [[-1, 0], [1, 0], [0, 1], [0, -1]];
         const index = keys.indexOf(event.key);
         return index >= 0 ? moves[index] : null;

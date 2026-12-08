@@ -7,9 +7,8 @@ import qs.config
 import qs.services
 import qs.theme
 
-// The settings' keyboard and region page: the keyboard layout, any Latin one, where the
-// Vim keys sit on it, the regional formats, any locale glibc has, and where the weather is
-// for. The interface itself is in English, so there's no language to pick. The scripts
+// The settings' keyboard and region page: the keyboard layout, any Latin one, the
+// regional formats, any locale glibc has, and where the weather is for. The interface itself is in English, so there's no language to pick. The scripts
 // apply them (keyboard-layoutctl.sh, locale-profilectl.sh, weatherctl.sh).
 SettingsPage {
     id: page
@@ -54,12 +53,6 @@ SettingsPage {
         citySetter.running = true;
     }
 
-    function keysLabel(keys) {
-        return keys.map((key) => {
-            return key.toUpperCase();
-        }).join(" ");
-    }
-
     SettingRow {
         Layout.fillWidth: true
         icon: "keyboard"
@@ -86,32 +79,6 @@ SettingsPage {
                 value: page.currentLayout
             }
 
-        }
-
-    }
-
-    SettingRow {
-        Layout.fillWidth: true
-        icon: "keyboard_alt"
-        title: "Vim keys"
-        description: "The arrows of every panel, window and terminal app. On the home row they start under your right index, whatever the layout writes there, and the keys they take move to the letters left free."
-
-        SegmentedControl {
-            width: parent.width
-            compact: true
-            options: [{
-                "value": "vim",
-                "icon": "keyboard",
-                "label": "Vim's letters  " + page.keysLabel(["h", "j", "k", "l"])
-            }, {
-                "value": "home",
-                "icon": "home",
-                "label": "Home row  " + page.keysLabel(Session.homeKeys)
-            }]
-            value: Session.vimKeysPlace
-            onSelected: (value) => {
-                return Quickshell.execDetached([Session.scripts + "/keyboard-layoutctl.sh", "keys", value]);
-            }
         }
 
     }

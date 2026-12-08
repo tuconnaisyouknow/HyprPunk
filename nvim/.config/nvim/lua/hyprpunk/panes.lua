@@ -3,7 +3,7 @@
 -- past Neovim's edge to the next pane; a resize pushes the window's border, or the
 -- pane's once there's no other window that way. tmux hands the keys over to any pane
 -- running Neovim. Loaded once by init.lua, it makes its own keys:
---   Ctrl + left down up right   go to the next window or pane, with the keyboard layout
+--   Ctrl + h j k l              go to the next window or pane
 --   Ctrl+\                      go back to the last one
 --   Ctrl + the arrows           push the border that way
 --
@@ -11,7 +11,6 @@
 -- so coming into Neovim from the right lands on its rightmost window, and going round
 -- past tmux's last pane lands on the window at the other end.
 
-local keyboard = require("hyprpunk.keyboard")
 local map = require("hyprpunk.map")
 
 local pane = vim.env.TMUX_PANE
@@ -139,13 +138,10 @@ if pane then
   })
 end
 
--- The moves sit on the keyboard layout's keys, Ctrl+\ and the arrows stay put
-keyboard.follow(function(follow_map)
-  follow_map("n", keyboard.pane_left, function() move("h") end, "Go to the left window")
-  follow_map("n", keyboard.pane_down, function() move("j") end, "Go to the lower window")
-  follow_map("n", keyboard.pane_up, function() move("k") end, "Go to the upper window")
-  follow_map("n", keyboard.pane_right, function() move("l") end, "Go to the right window")
-end)
+map("n", "<C-h>", function() move("h") end, "Go to the left window")
+map("n", "<C-j>", function() move("j") end, "Go to the lower window")
+map("n", "<C-k>", function() move("k") end, "Go to the upper window")
+map("n", "<C-l>", function() move("l") end, "Go to the right window")
 map("n", "<C-\\>", function() move("p") end, "Go back to the last window")
 
 map("n", "<C-Up>", function() resize("k", 2) end, "Push the border up")

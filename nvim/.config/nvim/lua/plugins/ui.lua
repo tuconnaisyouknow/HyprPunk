@@ -2,7 +2,6 @@
 -- buffers' tabs, the keys' popup, and colors and markdown drawn in place
 
 local icons = require("hyprpunk.icons")
-local keyboard = require("hyprpunk.keyboard")
 local later = require("hyprpunk.later")
 local map = require("hyprpunk.map")
 
@@ -168,24 +167,9 @@ later(function()
   })
 end)
 
--- Shift + left and right go through the buffers in the bar's order; on a key that isn't
--- a letter there's no Shift, and the list (<leader>,) is left. Of the capitals they
--- hide, only J edits text, so joining lines moves under the leader when it's one of them.
-keyboard.follow(function(follow_map)
-  local buffer_keys = {
-    { keyboard.left, "<cmd>BufferLineCyclePrev<cr>", "Previous buffer" },
-    { keyboard.right, "<cmd>BufferLineCycleNext<cr>", "Next buffer" },
-  }
-  for _, buffer_key in ipairs(buffer_keys) do
-    local key = buffer_key[1]
-    if key:match("^%a$") then
-      follow_map("n", key:upper(), buffer_key[2], buffer_key[3])
-      if key:upper() == "J" then
-        follow_map("n", "<leader>J", "J", "Join the lines")
-      end
-    end
-  end
-end)
+-- H and L go through the buffers in the bar's order
+map("n", "H", "<cmd>BufferLineCyclePrev<cr>", "Previous buffer")
+map("n", "L", "<cmd>BufferLineCycleNext<cr>", "Next buffer")
 
 ---------------
 -- WHICH-KEY --

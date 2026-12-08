@@ -30,13 +30,9 @@ local function launch(program)
 end
 
 local menu = "qs -c hyprpunk ipc call launcher toggle"
-local keyboard = __require("keyboard_state")
 
 local binds = require("lib.bind")
--- On the home row the arrows can land on a letter a shortcut below uses: it moves aside
-local function bind(keys, ...)
-  return binds.bind(keyboard.beside_arrows(keys), ...)
-end
+local bind = binds.bind
 hyprpunk.bind = binds.bind
 hyprpunk.rebind = binds.rebind
 hyprpunk.unbind = binds.unbind
@@ -127,13 +123,13 @@ bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }),
   "Toggle floating mode for the focused window")
 bind(mainMod .. " + S", hl.dsp.layout("togglesplit"), "Toggle the split direction")
 
--- Vim-style arrows, on Vim's letters or on the home row (see keyboard_state.lua), and
--- the real arrows for whoever doesn't think in Vim. Add Shift to move the window instead.
+-- Vim's arrows, h j k l wherever the layout puts them, and the real arrows for whoever
+-- doesn't think in Vim. Add Shift to move the window instead.
 local directions = {
-  { keys = { keyboard.left, "left" },   direction = "l", delta = { x = -30, y = 0 }, focus = "Focus the window on the left",  move = "Move the active window left" },
-  { keys = { keyboard.right, "right" }, direction = "r", delta = { x = 30, y = 0 },  focus = "Focus the window on the right", move = "Move the active window right" },
-  { keys = { keyboard.up, "up" },       direction = "u", delta = { x = 0, y = -30 }, focus = "Focus the window above",        move = "Move the active window up" },
-  { keys = { keyboard.down, "down" },   direction = "d", delta = { x = 0, y = 30 },  focus = "Focus the window below",        move = "Move the active window down" },
+  { keys = { "h", "left" },  direction = "l", delta = { x = -30, y = 0 }, focus = "Focus the window on the left",  move = "Move the active window left" },
+  { keys = { "l", "right" }, direction = "r", delta = { x = 30, y = 0 },  focus = "Focus the window on the right", move = "Move the active window right" },
+  { keys = { "k", "up" },    direction = "u", delta = { x = 0, y = -30 }, focus = "Focus the window above",        move = "Move the active window up" },
+  { keys = { "j", "down" },  direction = "d", delta = { x = 0, y = 30 },  focus = "Focus the window below",        move = "Move the active window down" },
 }
 
 for _, way in ipairs(directions) do
@@ -228,13 +224,13 @@ bind("XF86AudioPause", hl.dsp.exec_cmd(togglePlayback), "Toggle media playback",
 bind("XF86AudioNext", hl.dsp.exec_cmd(nextTrack), "Play the next track", { locked = true })
 bind("XF86AudioPrev", hl.dsp.exec_cmd(previousTrack), "Play the previous track", { locked = true })
 
--- The same for keyboards without them, plus shuffle, on the Vim arrows so previous and
--- next stay left and right whatever the layout
-bind(mainMod .. " + SHIFT + CTRL + " .. keyboard.down, hl.dsp.exec_cmd(togglePlayback),
+-- The same for keyboards without them, plus shuffle, on Vim's arrows so previous and
+-- next sit left and right
+bind(mainMod .. " + SHIFT + CTRL + J", hl.dsp.exec_cmd(togglePlayback),
   "Toggle media playback", { locked = true })
-bind(mainMod .. " + SHIFT + CTRL + " .. keyboard.right, hl.dsp.exec_cmd(nextTrack), "Play the next track",
+bind(mainMod .. " + SHIFT + CTRL + L", hl.dsp.exec_cmd(nextTrack), "Play the next track",
   { locked = true })
-bind(mainMod .. " + SHIFT + CTRL + " .. keyboard.left, hl.dsp.exec_cmd(previousTrack), "Play the previous track",
+bind(mainMod .. " + SHIFT + CTRL + H", hl.dsp.exec_cmd(previousTrack), "Play the previous track",
   { locked = true })
-bind(mainMod .. " + SHIFT + CTRL + " .. keyboard.up, hl.dsp.exec_cmd(toggleShuffle),
+bind(mainMod .. " + SHIFT + CTRL + K", hl.dsp.exec_cmd(toggleShuffle),
   "Toggle shuffle mode", { locked = true })
