@@ -12,13 +12,9 @@ SearchPanel {
     readonly property string home: Quickshell.env("HOME")
     readonly property int rowHeight: 48
     readonly property int rowSpacing: 4
-    // $EDITOR on the path, in your terminal. A folder in Neovim opens its file picker.
-    readonly property string editScript: "if [ -d \"$1\" ] && [ \"${EDITOR:-nvim}\" = nvim ]; then exec nvim \"+lua Snacks.dashboard.pick('files', { cwd = '$1' })\"; fi; exec ${EDITOR:-nvim} \"$1\""
+    // $EDITOR on the file, in your terminal.
+    readonly property string editScript: "exec ${EDITOR:-nvim} \"$1\""
     readonly property var files: [{
-        "icon": "settings",
-        "name": "Hyprland",
-        "path": "~/.config/hypr/personal"
-    }, {
         "icon": "keyboard",
         "name": "Hyprland keybindings",
         "path": "~/.config/hypr/personal/keybindings.lua"
