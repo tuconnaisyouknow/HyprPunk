@@ -755,6 +755,10 @@ apply_themes() {
   gsettings set org.gnome.desktop.interface cursor-size 24
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
   gsettings set org.gnome.desktop.interface gtk-theme 'HyprPunk'
+
+  # GTK 3 lays this file over any theme. Older versions wrote their colors there, which
+  # would keep GTK 3 apps on that palette whatever the wallpaper.
+  rm -f -- "$HOME/.config/gtk-3.0/gtk.css"
 }
 
 # The login screens, one per subtheme. The wallpaper picks among them.
