@@ -303,18 +303,4 @@ PillPopup {
 
     }
 
-    // When the calendar covers the island, the privacy and recording dots move to its
-    // right, following its edge as it grows: the edge it's drawn with, or the gap
-    // between them would wobble as the card's left side snaps to whole pixels.
-    PrivacyDot {
-        parent: calendarPopup.cardLayer
-        x: Math.round(calendarPopup.cardRect.x + calendarPopup.cardRect.width + Metrics.spacing.normal)
-        y: Math.round(calendarPopup.bar.islandPill.top + calendarPopup.bar.islandPill.height / 2 - height / 2)
-        camera: Privacy.cameraInUse
-        microphone: Privacy.microphoneInUse
-        recording: Screenshot.recording
-        opacity: active ? calendarPopup.progress : 0
-        visible: calendarPopup.mapped && opacity > 0
-    }
-
 }

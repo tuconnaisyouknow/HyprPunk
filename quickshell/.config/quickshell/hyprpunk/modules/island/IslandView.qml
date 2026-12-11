@@ -551,6 +551,7 @@ Item {
             bar: view.bar
             shown: view.chipsShown
             notificationsShown: view.chipsShown && view.timeShown
+            privacyRoom: 1 - view.openAcross
             updatesShown: view.updatesShown && view.timeShown
             animated: view.animated
             interactive: view.interactive && clockFace.shown

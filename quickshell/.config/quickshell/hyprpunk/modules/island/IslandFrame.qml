@@ -1,20 +1,21 @@
 import QtQuick
 import qs.components
 import qs.modules.island
+import qs.services
 import qs.theme
 import qs.windows
 
 // The one card shape every card of the island is drawn in: the panels, the calendar, the
-// notifications and the AirPods card. It unfolds out of the island to the open card's size
-// and folds back once none is open, its width and height each going past and coming back
-// (Motion.unfold). When a card takes the island from another, the shape only glides to
+// notifications, the player and the AirPods card, and the other pills' cards when the
+// island is alone. It unfolds out of the island to the open card's size and folds back
+// once none is open, its width and height each going past and coming back (Motion.unfold). When a card takes the island from another, the shape only glides to
 // its size while the old content fades out and the new one in, rather than one card
 // folding back behind the other. The cards draw their content clipped to it.
 // It eases where it sits too: the island moves and changes height when it takes an OSD
 // (Bar.islandOsdShown), which happens as soon as the last card closes.
 // The island itself is hidden while a card covers it, so the shape shows its content
-// while it's still the island's (PillContent): nothing pops as a card grows out or folds
-// back.
+// while it's still the island's (PillContent), and the privacy dots beside it: nothing
+// pops as a card grows out or folds back.
 Card {
     id: frame
 
@@ -169,6 +170,19 @@ Card {
         share: frame.islandShare
         x: frame.width / 2 + frame.island.centerOffset - frame.island.width / 2
         y: frame.island.top
+    }
+
+    // A card covers the island and its chips: the privacy and recording dots leave them
+    // for the shape's right, following its edge as it grows, on the pills' line (the
+    // shape hangs from it and grows downwards). They cross over with the island's content.
+    PrivacyDot {
+        x: Math.round(frame.middle + shape.width / 2 + Metrics.spacing.normal)
+        y: Math.round(frame.island.top + Metrics.pillHeight / 2 - height / 2)
+        camera: Privacy.cameraInUse
+        microphone: Privacy.microphoneInUse
+        recording: Screenshot.recording
+        opacity: active ? 1 - frame.islandShare : 0
+        visible: frame.covering && opacity > 0
     }
 
     Anim {

@@ -17,6 +17,10 @@ Row {
     // too when theirs does: the lock keeps them out of sight.
     property bool shown: true
     property bool notificationsShown: shown
+    // How much of its place the privacy dot keeps: the open island leaves it to the bar,
+    // beside it, making way as it opens and giving it back as it closes, so the island
+    // doesn't wobble when the dot comes back on its own time.
+    property real privacyRoom: 1
     // The update packages waiting, which have no pill of their own (Bar.islandUpdates).
     property bool updatesShown: false
     property bool animated: true
@@ -40,6 +44,7 @@ Row {
         id: privacyChip
 
         shown: chips.shown && (Privacy.cameraInUse || Privacy.microphoneInUse)
+        room: chips.privacyRoom
         animated: chips.animated
         openWidth: 8
         openHeight: 8

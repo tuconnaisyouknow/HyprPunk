@@ -270,15 +270,17 @@ Item {
 
         }
 
-        // Same when an OSD takes the island over: they sit to its right. Not while it's open,
-        // where the OSD keeps to its bottom band and the time's chips stay.
+        // The privacy and recording dots, to the island's right on the pills' line, when it
+        // can't show them: an OSD has taken it over, or it's open, where the recording
+        // stays among its chips with its time and its stop. A card's shape carries them
+        // instead (IslandFrame), and they cross over as soon as one opens or closes.
         PrivacyDot {
             x: Math.round(centerGroup.x + island.x + island.width + Metrics.spacing.normal)
-            y: Math.round(centerGroup.y + island.y + island.height / 2 - height / 2)
+            y: Math.round(centerGroup.y + island.y + Metrics.pillHeight / 2 - height / 2)
             camera: Privacy.cameraInUse
             microphone: Privacy.microphoneInUse
-            recording: Screenshot.recording
-            opacity: active && bar.islandOsdShown && !island.open && !calendar.mapped ? 1 : 0
+            recording: Screenshot.recording && !island.open
+            opacity: active && (bar.islandOsdShown || island.open) && bar.islandFrame.owner === null ? 1 : 0
             visible: opacity > 0
 
             Behavior on opacity {

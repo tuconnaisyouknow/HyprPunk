@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell.Widgets
 import qs.components
 import qs.config
-import qs.services
 import qs.state
 import qs.theme
 import qs.windows
@@ -199,18 +198,6 @@ Card {
 
         }
 
-    }
-
-    // The card covers the island, so the privacy and recording dots move to its right,
-    // following its edge as it grows.
-    PrivacyDot {
-        x: Math.round(card.x + card.width + 8)
-        y: Math.round(panel.island.top + panel.island.height / 2 - height / 2)
-        camera: Privacy.cameraInUse
-        microphone: Privacy.microphoneInUse
-        recording: Screenshot.recording
-        opacity: active ? panel.progress : 0
-        visible: opacity > 0
     }
 
     Behavior on progress {

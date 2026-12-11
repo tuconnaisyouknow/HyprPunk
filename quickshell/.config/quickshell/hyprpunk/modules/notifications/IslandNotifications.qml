@@ -149,18 +149,6 @@ Card {
 
     }
 
-    // The card covers the island, so the privacy and recording dots move to its right,
-    // following its edge as it grows.
-    PrivacyDot {
-        x: Math.round(card.x + card.width + Metrics.spacing.normal)
-        y: Math.round(popups.island.top + popups.island.height / 2 - height / 2)
-        camera: Privacy.cameraInUse
-        microphone: Privacy.microphoneInUse
-        recording: Screenshot.recording
-        opacity: active ? popups.progress : 0
-        visible: opacity > 0
-    }
-
     Behavior on progress {
         Anim {
             token: Motion.unfold.content
